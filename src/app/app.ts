@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { focusHeadingOnNavigation } from './core/focus-heading';
+import { SiteFooter } from './core/site-footer';
+import { SiteHeader } from './core/site-header';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, SiteFooter, SiteHeader],
   templateUrl: './app.html',
+  host: { class: 'flex min-h-dvh flex-col' },
 })
 export class App {
-  protected readonly title = signal('angular-timeline');
+  constructor() {
+    focusHeadingOnNavigation();
+  }
+
+  /** Handled here because `<base href="/">` would turn `#main` into a link to the home page. */
+  protected skipToContent(event: Event, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+  }
 }

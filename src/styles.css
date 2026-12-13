@@ -1,3 +1,111 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@theme {
+  /* Only the colours below exist, so every pairing stays within the palette. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-ground: light-dark(#ffffff, #18202f);
+  --color-panel: light-dark(#edf1f7, #253046);
+  --color-ink: light-dark(#18202f, #eef2f8);
+  --color-muted: light-dark(#4c586c, #adb8ca);
+  --color-focus: light-dark(#1d5fc4, #8fbaff);
+
+  --font-sans: 'Archivo', system-ui, sans-serif;
+}
+
+/* Inline, so the utilities read the --era of the nearest [data-era] element. */
+@theme inline {
+  --color-era: var(--era);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    /* Stops the layout shifting sideways between short and long pages. */
+    scrollbar-gutter: stable;
+    --era: var(--color-ink);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* Focused by script after navigation, not by tabbing, so a ring would only confuse. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  /* Each era's colour has a reason: AngularJS is retired, Angular 2 shipped with the red shield,
+     and Ivy is green. */
+  [data-era='angularjs'] {
+    --era: light-dark(#56627a, #a9b6cc);
+  }
+
+  [data-era='rewrite'] {
+    --era: light-dark(#c3002f, #ff8095);
+  }
+
+  [data-era='ivy'] {
+    --era: light-dark(#17713f, #6fd097);
+  }
+
+  [data-era='standalone'] {
+    --era: light-dark(#1d5fc4, #8fbaff);
+  }
+
+  [data-era='signals'] {
+    --era: light-dark(#8420c4, #d7a3ff);
+  }
+}
+
+/* Code colours. The names match TokenKind in src/app/content/snippet.ts. */
+@layer components {
+  .tok-comment {
+    color: light-dark(#56627a, #a9b6cc);
+  }
+
+  .tok-keyword {
+    color: light-dark(#8420c4, #d7a3ff);
+  }
+
+  .tok-string,
+  .tok-string-expression {
+    color: light-dark(#17713f, #6fd097);
+  }
+
+  .tok-constant,
+  .tok-link {
+    color: light-dark(#1d5fc4, #8fbaff);
+  }
+
+  .tok-function,
+  .tok-tag {
+    color: light-dark(#b00034, #ff8fa2);
+  }
+
+  .tok-parameter {
+    color: light-dark(#8a4b00, #f2b56b);
+  }
+}

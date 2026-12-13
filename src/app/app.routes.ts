@@ -1,3 +1,45 @@
-import { Routes } from '@angular/router';
+import { CanMatchFn, Routes } from '@angular/router';
+import { findTopic } from './content/topics';
+import { isVersionId, versionName } from './content/versions';
 
-export const routes: Routes = [];
+// Unknown IDs fall through to the not-found page.
+const versionExists: CanMatchFn = (_route, segments) => isVersionId(segments[1].path);
+const topicExists: CanMatchFn = (_route, segments) => findTopic(segments[1].path) !== undefined;
+
+export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./features/timeline/timeline').then((m) => m.Timeline),
+  },
+  {
+    path: 'version/:id',
+    canMatch: [versionExists],
+    title: ({ params }) => (isVersionId(params['id']) ? versionName(params['id']) : ''),
+    loadComponent: () =>
+      import('./features/version-detail/version-detail').then((m) => m.VersionDetail),
+  },
+  {
+    path: 'features',
+    pathMatch: 'full',
+    title: 'Features',
+    loadComponent: () => import('./features/feature-evolution/topic-list').then((m) => m.TopicList),
+  },
+  {
+    path: 'features/:topic',
+    canMatch: [topicExists],
+    title: ({ params }) => findTopic(params['topic'])?.title ?? '',
+    loadComponent: () =>
+      import('./features/feature-evolution/topic-detail').then((m) => m.TopicDetail),
+  },
+  {
+    path: 'compare',
+    title: 'Compare versions',
+    loadComponent: () => import('./features/compare/compare').then((m) => m.Compare),
+  },
+  {
+    path: '**',
+    title: 'Page not found',
+    loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
+  },
+];

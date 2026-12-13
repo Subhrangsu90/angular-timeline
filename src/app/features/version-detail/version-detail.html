@@ -1,0 +1,46 @@
+@if (version(); as version) {
+  <article [attr.data-era]="version.era">
+    <header class="border-l-8 border-era pl-5 sm:pl-8">
+      <h1
+        tabindex="-1"
+        class="text-4xl font-black text-balance text-era font-stretch-125% sm:text-7xl"
+      >
+        {{ versionName(version.id) }}
+      </h1>
+      <p class="mt-4 max-w-prose text-xl">{{ version.theme }}</p>
+      <p class="mt-2 text-muted">
+        Released
+        <time [attr.datetime]="version.released">{{ version.released | date: 'd MMMM y' }}</time>
+        in the {{ era()?.name }} era
+      </p>
+    </header>
+
+    <p class="mt-10 max-w-prose rounded-2xl bg-panel p-5">
+      The full story of this version isn’t written yet. Until then, the
+      <a class="underline" routerLink="/">timeline</a> shows where it fits.
+    </p>
+  </article>
+
+  <nav aria-label="Other versions" class="mt-12 flex flex-wrap justify-between gap-6">
+    @if (neighbours().previous; as previous) {
+      <a class="group" [attr.data-era]="previous.era" [routerLink]="['/version', previous.id]">
+        <span class="block text-sm text-muted">Previous version</span>
+        <span class="text-xl font-bold text-era group-hover:underline">{{
+          versionName(previous.id)
+        }}</span>
+      </a>
+    }
+    @if (neighbours().next; as next) {
+      <a
+        class="group ml-auto text-right"
+        [attr.data-era]="next.era"
+        [routerLink]="['/version', next.id]"
+      >
+        <span class="block text-sm text-muted">Next version</span>
+        <span class="text-xl font-bold text-era group-hover:underline">{{
+          versionName(next.id)
+        }}</span>
+      </a>
+    }
+  </nav>
+}

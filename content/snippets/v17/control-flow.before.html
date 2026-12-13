@@ -1,0 +1,9 @@
+<ul *ngIf="users.length > 0; else empty">
+  <li *ngFor="let user of users; trackBy: trackById">
+    {{ user.name }}
+  </li>
+</ul>
+
+<ng-template #empty>
+  <p>No users yet.</p>
+</ng-template>

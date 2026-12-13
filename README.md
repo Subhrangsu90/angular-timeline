@@ -1,5 +1,19 @@
 # AngularTimeline
 
+The history of Angular, version by version: what each release introduced, why, and how the code changed. See [docs/PLAN.md](docs/PLAN.md) for the plan and its progress.
+
+## Code examples
+
+Code examples are plain files named `content/snippets/v<version>/<name>.<before|after>.<html|ts|js|json|sh>`. After adding or changing one, run:
+
+```bash
+npm run snippets
+```
+
+This highlights the code and writes typed data to `src/app/content/generated`, which is not committed. It also runs on `npm install` and before `npm start`, `npm run build` and `npm test`. If you call `ng` directly, run it yourself first.
+
+## About this project
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
 
 ## Development server

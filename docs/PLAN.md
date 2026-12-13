@@ -1,0 +1,238 @@
+# Angular Timeline: project plan
+
+**Status:** approved, phase 1 (foundation) in review
+**Last updated:** 2026-12-13
+
+## 1. Goal
+
+A website that explains the history of Angular, from AngularJS to the current version. For every major version it answers three questions:
+
+1. **What** was introduced?
+2. **Why** was it introduced? What problem did developers have before?
+3. **How** does the code look before and after?
+
+**Audience:** developers learning Angular, upgrading an old app, or preparing for interviews.
+
+### Out of scope for the first release
+
+- Running old Angular code in the browser
+- User accounts, comments or a backend
+- Every minor and patch release. Minor versions appear only when they introduced something important, such as `HttpClient` in 4.3.
+- Translations
+
+## 2. Pages
+
+| Route | Page | Contents |
+|---|---|---|
+| `/` | Timeline | All versions grouped by era, with search and category filters |
+| `/version/:id` | Version detail | The full story of one version, with previous and next links |
+| `/features` | Feature list | All topics that have an evolution page |
+| `/features/:topic` | Feature evolution | How one topic changed across versions |
+| `/compare?from=&to=` | Compare | Everything that changed between two versions |
+| `**` | Not found | Link back to the timeline |
+
+### Version page layout
+
+1. **Header:** version, release date, era, one-sentence theme
+2. **Why this release:** the situation before it, in two or three short paragraphs
+3. **What's new:** 3 to 6 features, each with what it is, why it was added, and before/after code
+4. **Breaking changes and deprecations**
+5. **How to upgrade:** the `ng update` command and link to the official update guide
+6. **Sources:** official blog post and changelog
+
+### Feature evolution topics
+
+| Topic | Path through the versions |
+|---|---|
+| Components | NgModules (2) → standalone preview (14) → stable (15) → default (19) |
+| Forms | Template-driven and reactive (2) → typed (14) → Signal Forms experimental (21) → stable (22) |
+| Templates | `*ngIf` (2) → `else` (4) → `@if` (17) → `*ngIf` deprecated (20) |
+| Change detection | Zone.js (2) → zoneless experimental (18) → stable (20.2) → default (21) → OnPush default (22) |
+| State | RxJS (2) → signals (16) → `linkedSignal`, `resource` (19) |
+| HTTP | `Http` (2) → `HttpClient` (4.3) → `httpResource` (19.2) → Fetch by default (22) |
+| Services | `providers` array (2) → `providedIn` (6) → `@Service` (22) |
+| Rendering | Hydration (16) → `@defer` (17) → incremental hydration (19) → default (22) |
+| Compiler | View Engine (4) → Ivy default (9) → View Engine removed (13) |
+
+## 3. Version content
+
+Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.0.0 in its changelog. Each feature is marked with how far it has been checked:
+
+- ✔ confirmed in an official Angular, Angular CLI, Angular Components or AngularJS changelog
+- ◐ confirmed only through articles or search summaries
+- ○ not checked yet
+
+**A version page cannot be published until all its features are ✔ or confirmed in an official Angular blog post or angular.dev page.**
+
+### Era 1: AngularJS
+
+| Version | Released | Introduced | Why | Code example |
+|---|---|---|---|---|
+| 1.x | 2012-06-13 | Two-way binding, directives, dependency injection ○ | Replace manual jQuery DOM updates | jQuery form → `ng-model` |
+
+### Era 2: The rewrite (v2 to v8)
+
+| Version | Released | Introduced | Why | Code example |
+|---|---|---|---|---|
+| 2 | 2016-09-15 | Components, TypeScript, NgModules, RxJS ○ | AngularJS struggled with large apps and mobile | Controller + `$scope` → `@Component` |
+| 3 | Skipped ○ | Nothing | The router package was already at 3.x, so numbers were aligned at 4 | None |
+| 4 | 2017-03-23 | `*ngIf; else` ✔, separate animations package ✔, `HttpClient` in 4.3 ✔ | Smaller bundles and a better HTTP API | Two `*ngIf`s → `*ngIf; else` |
+| 5 | 2017-11-01 | `updateOn: 'blur'` and `'submit'` ✔, build optimizer ○ | Avoid validating on every keystroke, faster builds | `updateOn` on a form control |
+| 6 | 2018-05-03 | Tree-shakable `providedIn` ✔, `ng update`, `ng add`, Angular Elements ○ | Easier upgrades and removal of unused services | `providers: []` → `providedIn: 'root'` |
+| 7 | 2018-10-18 | CDK virtual scroll ✔, drag and drop ✔, CLI prompts ○ | Large lists were slow, common UI was hard to build | Long `*ngFor` → `*cdkVirtualFor` |
+| 8 | 2019-05-28 | `import()` for lazy routes, string form deprecated ✔, differential loading, Ivy preview ○ | Use standard JavaScript and send less code to modern browsers | String `loadChildren` → `import()` |
+
+### Era 3: Ivy (v9 to v13)
+
+| Version | Released | Introduced | Why | Code example |
+|---|---|---|---|---|
+| 9 | 2020-02-06 | Ivy by default ✔, `providedIn: 'any'` and `'platform'` ✔ | Smaller output, faster builds, clearer errors | `entryComponents` → not needed |
+| 10 | 2020-06-24 | New default browser list ◐, strict project option, CommonJS warnings ○ | Catch problems earlier, drop old browsers | `ng new --strict` config |
+| 11 | 2020-11-11 | Font inlining ◐, simpler HMR option ○ | Faster first load and development | `ng serve --hmr` |
+| 12 | 2021-05-12 | `??` in templates ✔, production builds by default ✔, View Engine deprecated ◐ | Safer defaults, less template code | Ternary null check → `??` |
+| 13 | 2021-11-03 | View Engine removed ◐, IE11 support removed ✔, dynamic components without factories ✔, persistent build cache ◐ | Remove the cost of legacy support | `ComponentFactoryResolver` → `createComponent(Cmp)` |
+
+### Era 4: Standalone (v14 to v15)
+
+| Version | Released | Introduced | Why | Code example |
+|---|---|---|---|---|
+| 14 | 2022-06-02 | Typed forms ✔, standalone components ✔ in preview ◐, functional guards in 14.2 ✔, wider use of `inject()` ○ | Form values were `any`, NgModules added boilerplate | `FormGroup` with `any` → typed `FormGroup` |
+| 15 | 2022-11-16 | Standalone stable ◐, `hostDirectives` ◐, `NgOptimizedImage` stable ○ (added in 14.2 ✔) | Simpler structure, reusable behaviour, faster images | `AppModule` → `bootstrapApplication()` |
+
+### Era 5: Signals (v16 to v22)
+
+| Version | Released | Introduced | Why | Code example |
+|---|---|---|---|---|
+| 16 | 2023-05-03 | Signals ✔, required inputs ✔, `DestroyRef` and `takeUntilDestroyed` ✔, hydration preview ○ | Update only what changed, less subscription cleanup | `BehaviorSubject` → `signal()` + `computed()` |
+| 17 | 2023-11-08 | `@if`, `@for`, `@switch` ✔, `@defer` ✔, core signals stable ✔, esbuild for new apps ✔, hydration stable ◐, `input()` in 17.1 ✔, `output()` in 17.3 ✔ | Clearer templates, built-in lazy loading, faster builds | `*ngFor` + `trackBy` → `@for` + `track` |
+| 18 | 2024-05-22 | Experimental zoneless ✔, control flow and `@defer` stable ◐, i18n hydration ✔, event replay ○ | Remove Zone.js overhead | `provideExperimentalZonelessChangeDetection()` |
+| 19 | 2024-11-19 | Standalone by default ✔, `linkedSignal` ✔, experimental `resource` ✔, incremental hydration API ✔, per-route render modes ✔, `httpResource` in 19.2 ✔ | Less boilerplate, async data in signals | `effect()` that resets state → `linkedSignal()` |
+| 20 | 2025-05-28 | `linkedSignal` and `toSignal` stable ✔, incremental hydration stable ✔, `*ngIf`/`*ngFor` deprecated ✔, zoneless stable in 20.2 ✔, `effect` stable ○ | Complete the signals foundation | Zone.js setup → `provideZonelessChangeDetection()` |
+| 21 | 2025-11-19 | Zoneless by default ✔, Vitest for new projects ✔, `HttpClient` provided by default ✔, Signal Forms ✔ experimental ◐, Angular Aria preview ◐ | Modern defaults, accessible UI patterns | Reactive form → `form()` signal form |
+| 22 | 2026-06-03 | Signal Forms stable ✔, OnPush by default ✔, `@Service` ✔, `injectAsync` ✔, Fetch by default ✔, incremental hydration by default ✔, `resource` and Angular Aria stable ◐, `@boundary` in 22.2 ✔ | Make the signal-first style the default | `@Injectable({providedIn: 'root'})` → `@Service()` |
+
+v22 is the current major version; the latest release is 22.3.3. Angular now ships one major version every 12 months, and v23 is scheduled for about June 2027. Adding it should only need new content files.
+
+## 4. Technical design
+
+### Stack
+
+Angular 22, Tailwind CSS 4, Angular SSR and Vitest are already set up. Angular Aria is already installed and will be used for tabs and search. **Shiki** is the only new dependency, used only during the build.
+
+### Data model
+
+```ts
+type VersionId = '1' | '2' | '4' | '5' /* … */ | '22';
+type Era = 'angularjs' | 'rewrite' | 'ivy' | 'standalone' | 'signals';
+type Category =
+  | 'components' | 'templates' | 'forms' | 'reactivity' | 'http'
+  | 'routing' | 'rendering' | 'di' | 'tooling' | 'testing';
+type Stability = 'experimental' | 'preview' | 'stable' | 'deprecated' | 'removed';
+
+/** Small: loaded with the timeline. */
+interface VersionSummary {
+  id: VersionId;
+  released: string; // ISO date
+  era: Era;
+  theme: string;
+  categories: readonly Category[];
+}
+
+/** Large: lazy-loaded for each version page. */
+interface VersionDetail {
+  id: VersionId;
+  background: readonly string[];
+  features: readonly Feature[];
+  breakingChanges: readonly Change[];
+  deprecations: readonly Change[];
+  sources: readonly Source[];
+}
+
+interface Feature {
+  id: string;
+  title: string;
+  since: string; // '17' or '17.1'
+  stability: Stability; // status in that version
+  category: Category;
+  what: string;
+  why: string;
+  before?: SnippetId;
+  after: SnippetId;
+  sources: readonly Source[]; // at least one official source
+}
+```
+
+`Change` and `Source` are small supporting types in `src/app/content/models.ts`. `SnippetId` is generated from the snippet file names, so a wrong ID fails the build. Version 3 is shown as a note on the timeline, not as a page.
+
+### Code examples
+
+1. Snippets are plain files in `content/snippets/`, outside `src/`, so the Angular compiler ignores old syntax.
+2. `npm run snippets` uses Shiki to turn them into token data. It runs automatically on `npm install` and before `npm start`, `npm run build` and `npm test`.
+3. The code viewer renders tokens as `<span>` elements. This avoids `innerHTML`, whose sanitizer would remove Shiki's inline styles.
+4. Token colours are CSS classes, so light and dark themes can both meet contrast requirements.
+
+### Folder structure
+
+```text
+content/snippets/v17/control-flow.before.html
+scripts/highlight.mjs
+src/app/
+  core/       layout, theme service, page metadata
+  content/    models, version index, one detail file per version
+  features/   timeline, version-detail, feature-evolution, compare
+  shared/     code-viewer, before-after, badge, source-list
+```
+
+### Rendering
+
+- The timeline, version and feature pages are prerendered. `getPrerenderParams` supplies the list of versions and topics.
+- `/compare` renders in the browser, because its content depends on the query string.
+- Unknown addresses are rendered on the server so they return a real 404 status.
+- Each route is lazy-loaded.
+
+## 5. Build phases
+
+| Phase | Work | Done when |
+|---|---|---|
+| **1. Foundation** | Models, routes, layout, light and dark theme, snippet script; remove the starter page | All routes open and the build and tests pass |
+| **2. First slice** | Timeline, version page, code viewer, content for **v2, v17 and v22** | The three pages are complete and the format is approved |
+| **3. Content** | Remaining versions, one era at a time | Every version has sources and no ○ or ◐ items remain |
+| **4. Exploration** | Search, filters, feature evolution, compare | Each tool works by keyboard and has tests |
+| **5. Quality** | Accessibility, mobile, page metadata, performance | The checks in section 6 pass |
+
+Phase 2 covers three very different versions on purpose. Changing the format after three pages is cheap; after twenty it is not.
+
+## 6. Quality checks
+
+- No AXE violations, and WCAG AA contrast in both themes
+- Everything usable by keyboard, with focus moved to the page heading after navigation
+- Before and after code labelled in text, not only by colour
+- Works from 320 px wide; only code blocks scroll sideways
+- Unit tests for filters, search, compare logic and the code viewer
+- A content test that fails if a feature has no official source, a snippet is missing, or an ID is duplicated
+- `ng build` prerenders every version page without errors
+
+## 7. Risks
+
+| Risk | What we do about it |
+|---|---|
+| Wrong historical facts | Use the ✔ ◐ ○ marks and require official sources |
+| Old code examples contain mistakes, since this project can't compile them | Base them on the archived docs for that version and keep them short |
+| Writing the content takes longer than the code | Work era by era; unfinished versions show only a summary |
+| Preview and stable features get confused | `stability` is a required field and shown as a badge |
+
+## 8. Decisions needed
+
+| Question | Proposed answer |
+|---|---|
+| Is the site in English only? | Yes, in simple English |
+| Is AngularJS one page or several? | One page, because the focus is modern Angular |
+| Where will it be hosted? | Decide in phase 5. Only the 404 page uses a server, and a static host can replace it |
+
+## 9. Sources
+
+- [Angular changelog](https://github.com/angular/angular/blob/main/CHANGELOG.md) and [older entries](https://github.com/angular/angular/blob/main/CHANGELOG_ARCHIVE.md)
+- [Angular CLI changelog](https://github.com/angular/angular-cli/blob/main/CHANGELOG.md)
+- [Release schedule and support policy](https://angular.dev/reference/releases)
+- [Angular update guide](https://angular.dev/update)
+- Angular blog: [current](https://blog.angular.dev) and [older posts](https://blog.angular.io)
