@@ -1,0 +1,13 @@
+<form name="signUp">
+  <input
+    name="email"
+    type="email"
+    ng-model="email"
+    required
+  />
+
+  <div ng-messages="signUp.email.$error">
+    <p ng-message="required">Enter your email address.</p>
+    <p ng-message="email">This is not an email address.</p>
+  </div>
+</form>

@@ -1,7 +1,7 @@
 # Angular Timeline: project plan
 
-**Status:** phase 1 (foundation) done, phase 2 (first slice) in review
-**Last updated:** 2026-12-13
+**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 8 written, next 9 to 13
+**Last updated:** 2026-12-14
 
 ## 1. Goal
 
@@ -68,7 +68,7 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
-| 1.x | 2012-06-13 | Two-way binding, directives, dependency injection ○ | Replace manual jQuery DOM updates | jQuery form → `ng-model` |
+| 1.x | 2012-06-13 | Two-way binding, directives, dependency injection ✔, CSS animations in 1.2 ✔, one-time binding, `ng-model-options` and `ngMessages` in 1.3 ✔, `.component()` in 1.5 ✔. Unstable 1.1 releases: `controller as`, `ng-if`, `track by` and more ✔ | Replace manual jQuery DOM updates | jQuery form → `ng-model` |
 
 ### Era 2: Rewrite (v2 to v8)
 
@@ -76,11 +76,11 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 |---|---|---|---|---|
 | 2 | 2016-09-15 | Components ✔, NgModules ✔, dependency injection by type ✔, change detection with zones ✔, ahead-of-time compilation ✔. Experimental: `Http`, animations, `TestBed`, i18n, server platform, web workers ✔ | Scopes were hard to follow, and changes outside AngularJS needed `$apply()` | Controller + `$scope` → `@Component` |
 | 3 | Skipped ◐ | Nothing | The router package was already at 3.x, so numbers were aligned at 4 | None |
-| 4 | 2017-03-23 | `*ngIf; else` ✔, separate animations package ✔, `HttpClient` in 4.3 ✔ | Smaller bundles and a better HTTP API | Two `*ngIf`s → `*ngIf; else` |
-| 5 | 2017-11-01 | `updateOn: 'blur'` and `'submit'` ✔, build optimizer ○ | Avoid validating on every keystroke, faster builds | `updateOn` on a form control |
-| 6 | 2018-05-03 | Tree-shakable `providedIn` ✔, `ng update`, `ng add`, Angular Elements ○ | Easier upgrades and removal of unused services | `providers: []` → `providedIn: 'root'` |
-| 7 | 2018-10-18 | CDK virtual scroll ✔, drag and drop ✔, CLI prompts ○ | Large lists were slow, common UI was hard to build | Long `*ngFor` → `*cdkVirtualFor` |
-| 8 | 2019-05-28 | `import()` for lazy routes, string form deprecated ✔, differential loading, Ivy preview ○ | Use standard JavaScript and send less code to modern browsers | String `loadChildren` → `import()` |
+| 4 | 2017-03-23 | `*ngIf; else` ✔, View Engine ✔, `ParamMap`, typed `InjectionToken`, `compareWith` ✔. Experimental: separate animations package, `renderModuleFactory`, `query` and `stagger` in 4.2, `HttpClient` and interceptors in 4.3 ✔ | Smaller bundles and a better HTTP API | Two `*ngIf`s → `*ngIf; else` |
+| 5 | 2017-11-01 | `updateOn: 'blur'` and `'submit'` ✔, build optimizer by default ✔, arrow functions in providers, stricter template check, `Injector.create()`, `ngZone: 'noop'` ✔. Experimental: service worker, `TransferState`, locale data ✔ | Avoid validating on every keystroke, faster builds | `updateOn` on a form control |
+| 6 | 2018-05-03 | Tree-shakable `providedIn` ✔, `ng update`, `ng add`, workspaces ✔, RxJS 6 ✔, `keyvalue` and scroll position in 6.1 ✔. Experimental: Angular Elements, the `enableIvy` option ✔ | Easier upgrades and removal of unused services | `providers: []` → `providedIn: 'root'` |
+| 7 | 2018-10-18 | CDK virtual scroll ✔, drag and drop ✔, CLI prompts ✔, bundle budgets in new apps ✔, guards return a `UrlTree` in 7.1 ✔, navigation state in 7.2 ✔. Experimental: slots in Elements ✔ | Large lists were slow, common UI was hard to build | Long `*ngFor` → `*cdkVirtualFor` |
+| 8 | 2019-05-28 | `import()` for lazy routes, string form deprecated ✔, differential loading ✔, `static` queries ✔, web workers, builders API, `markAllAsTouched()` ✔, `ng deploy` in 8.3 ✔. Preview: Ivy ✔. Experimental: Bazel ✔ | Use standard JavaScript and send less code to modern browsers | String `loadChildren` → `import()` |
 
 ### Era 3: Ivy (v9 to v13)
 

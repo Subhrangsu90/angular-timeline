@@ -1,0 +1,9 @@
+<input id="name" />
+<p>Hello <span id="greeting"></span></p>
+
+<script>
+  // Every change needs its own code to reach the page.
+  $('#name').on('input', function () {
+    $('#greeting').text($(this).val());
+  });
+</script>

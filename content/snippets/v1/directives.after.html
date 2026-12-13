@@ -1,0 +1,13 @@
+<my-price amount="20"></my-price>
+
+<script>
+  var app = angular.module('shop', []);
+
+  app.directive('myPrice', function () {
+    return {
+      restrict: 'E',
+      scope: { amount: '@' },
+      template: '<b class="price">€{{ amount }}</b>',
+    };
+  });
+</script>

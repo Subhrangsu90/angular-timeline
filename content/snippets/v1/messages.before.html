@@ -1,0 +1,20 @@
+<form name="signUp">
+  <input
+    name="email"
+    type="email"
+    ng-model="email"
+    required
+  />
+
+  <p ng-show="signUp.email.$error.required">
+    Enter your email address.
+  </p>
+  <p
+    ng-show="
+      signUp.email.$error.email &&
+      !signUp.email.$error.required
+    "
+  >
+    This is not an email address.
+  </p>
+</form>

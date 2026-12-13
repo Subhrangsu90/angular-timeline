@@ -1,0 +1,6 @@
+<!-- sameId = (a, b) => a && b && a.id === b.id -->
+<select [(ngModel)]="selectedUser" [compareWith]="sameId">
+  <option *ngFor="let user of users" [ngValue]="user">
+    {{ user.name }}
+  </option>
+</select>

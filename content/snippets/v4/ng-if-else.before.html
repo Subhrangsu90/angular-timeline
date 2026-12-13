@@ -1,0 +1,6 @@
+<div *ngIf="user$ | async">
+  <h2>{{ (user$ | async)?.name }}</h2>
+  <p>{{ (user$ | async)?.email }}</p>
+</div>
+
+<p *ngIf="!(user$ | async)">Loading…</p>

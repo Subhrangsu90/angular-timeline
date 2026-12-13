@@ -1,0 +1,16 @@
+<li class="hero" ng-repeat="hero in heroes">{{ hero }}</li>
+
+<style>
+  /* ngAnimate adds and removes these classes. */
+  .hero.ng-enter,
+  .hero.ng-leave {
+    transition: opacity 0.3s;
+  }
+  .hero.ng-enter,
+  .hero.ng-leave.ng-leave-active {
+    opacity: 0;
+  }
+  .hero.ng-enter.ng-enter-active {
+    opacity: 1;
+  }
+</style>

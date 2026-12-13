@@ -1,0 +1,6 @@
+<!-- Only the rows you can see are in the page -->
+<cdk-virtual-scroll-viewport itemSize="50" class="viewport">
+  <div *cdkVirtualFor="let row of rows" class="row">
+    {{ row }}
+  </div>
+</cdk-virtual-scroll-viewport>

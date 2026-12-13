@@ -1,0 +1,12 @@
+<!-- Wait until typing stops for 300 ms. -->
+<input
+  ng-model="query"
+  ng-change="search()"
+  ng-model-options="{ debounce: 300 }"
+/>
+
+<!-- Or wait until the user leaves the field. -->
+<input
+  ng-model="email"
+  ng-model-options="{ updateOn: 'blur' }"
+/>

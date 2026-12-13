@@ -1,0 +1,7 @@
+<!-- Objects are compared by identity. A user that comes
+     from another request never matches an option. -->
+<select [(ngModel)]="selectedUser">
+  <option *ngFor="let user of users" [ngValue]="user">
+    {{ user.name }}
+  </option>
+</select>

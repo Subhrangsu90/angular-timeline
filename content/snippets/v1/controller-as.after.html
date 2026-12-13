@@ -1,0 +1,7 @@
+<div ng-controller="CartCtrl as cart">
+  <p>{{ cart.total }}</p>
+
+  <div ng-controller="CouponCtrl as coupon">
+    <p>{{ cart.total }} with {{ coupon.code }}</p>
+  </div>
+</div>
