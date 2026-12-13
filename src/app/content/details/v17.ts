@@ -1,0 +1,336 @@
+import { Source, VersionDetail } from '../models';
+
+const changelog: Source = {
+  title: 'Angular changelog',
+  url: 'https://github.com/angular/angular/blob/main/CHANGELOG.md',
+  kind: 'changelog',
+};
+const cliChangelog: Source = {
+  title: 'Angular CLI changelog',
+  url: 'https://github.com/angular/angular-cli/blob/main/CHANGELOG.md',
+  kind: 'changelog',
+};
+const roadmap: Source = {
+  title: 'Angular roadmap at 17.0.0',
+  url: 'https://github.com/angular/angular/blob/17.0.0/aio/content/guide/roadmap.md',
+  kind: 'docs',
+};
+
+export const v17: VersionDetail = {
+  id: '17',
+  background: [
+    'Templates used directives such as `*ngIf` and `*ngFor` for conditions and lists. `*ngFor` worked without a `trackBy` function, and leaving it out was the most common cause of performance bugs in Angular apps.',
+    'Loading part of a page later took code: you had to import the component, create it and decide when. Server rendering came from a separate package, and builds ran on Webpack.',
+    'Signals had arrived in Angular 16 as a preview. Angular 17 made the core of them stable and moved these other jobs into the framework and its CLI.',
+  ],
+  features: [
+    {
+      id: 'control-flow',
+      title: 'Built-in control flow',
+      since: '17',
+      stability: 'preview',
+      later: { stability: 'stable', since: '18' },
+      category: 'templates',
+      what: 'Conditions and loops are now part of the template language: `@if`, `@for` and `@switch`. Nothing has to be imported, and `@for` has an `@empty` block for empty lists.',
+      why: '`@for` requires a `track` expression, so you can no longer forget it, and it uses a faster algorithm to update the page. `@switch` also narrows types, which the old directive could not do.',
+      before: 'v17/control-flow.before',
+      after: 'v17/control-flow.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Built-in control flow',
+          url: 'https://v17.angular.io/guide/control_flow',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'defer',
+      title: 'Deferrable views',
+      since: '17',
+      stability: 'preview',
+      later: { stability: 'stable', since: '18' },
+      category: 'rendering',
+      what: 'Wrap part of a template in `@defer` and Angular loads the standalone components, directives and pipes inside it later. A trigger decides when, for example `on viewport`, and other blocks cover the waiting and error states.',
+      why: 'It makes the first download smaller without any loading code. Before this, the same result needed a dynamic import, a view container and your own trigger.',
+      before: 'v17/defer.before',
+      after: 'v17/defer.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Deferrable views',
+          url: 'https://v17.angular.io/guide/defer',
+          kind: 'docs',
+        },
+        roadmap,
+      ],
+    },
+    {
+      id: 'signals',
+      title: 'Core signals become stable',
+      since: '17',
+      stability: 'stable',
+      category: 'reactivity',
+      what: '`signal()` and `computed()` leave developer preview, while `effect()` stays in it. The `mutate()` method is removed, so you now change a value with `set()` or `update()`.',
+      why: 'Signals track where each value is used, so Angular knows what depends on a change. Storing a new value, instead of changing the old one, keeps every change visible.',
+      before: 'v17/signals.before',
+      after: 'v17/signals.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Signals',
+          url: 'https://v17.angular.io/guide/signals',
+          kind: 'docs',
+        },
+        changelog,
+        roadmap,
+      ],
+    },
+    {
+      id: 'build',
+      title: 'A new build system',
+      since: '17',
+      stability: 'stable',
+      category: 'tooling',
+      what: 'New apps are built with esbuild and served with Vite through the `application` builder. Existing apps keep Webpack until you choose to switch.',
+      why: 'Both first builds and rebuilds are faster. One builder also covers browser code, server rendering and prerendering, which used to need separate setups.',
+      before: 'v17/build.before',
+      after: 'v17/build.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: The new build system',
+          url: 'https://v17.angular.io/guide/esbuild',
+          kind: 'docs',
+        },
+        cliChangelog,
+      ],
+    },
+    {
+      id: 'ssr',
+      title: 'Server rendering in the CLI',
+      since: '17',
+      stability: 'stable',
+      category: 'rendering',
+      what: 'Server rendering moves from the separate Universal project to `@angular/ssr`, and `ng new --ssr` sets it up. Hydration also leaves developer preview and is turned on for you.',
+      why: 'Without hydration, the browser threw away the HTML from the server and built the page again, which could flicker. Hydration reuses that HTML. The Angular team reported 40 to 50% better Largest Contentful Paint.',
+      before: 'v17/ssr.before',
+      after: 'v17/ssr.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Server-side rendering',
+          url: 'https://v17.angular.io/guide/ssr',
+          kind: 'docs',
+        },
+        {
+          title: 'Angular 17 guide: Hydration',
+          url: 'https://v17.angular.io/guide/hydration',
+          kind: 'docs',
+        },
+        roadmap,
+      ],
+    },
+    {
+      id: 'signal-inputs',
+      title: 'Signal inputs',
+      since: '17.1',
+      stability: 'preview',
+      later: { stability: 'stable', since: '19' },
+      category: 'components',
+      what: 'The `input()` function declares an input that is a read-only signal. Use `input.required()` when the parent must set it.',
+      why: 'With `@Input`, you had to react to a new value in `ngOnChanges` or a setter. A signal input works directly with `computed()`, so derived values stay up to date on their own.',
+      before: 'v17/signal-inputs.before',
+      after: 'v17/signal-inputs.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Signal inputs',
+          url: 'https://v17.angular.io/guide/signal-inputs',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'model-inputs',
+      title: 'Two-way binding with model()',
+      since: '17.2',
+      stability: 'preview',
+      later: { stability: 'stable', since: '19' },
+      category: 'components',
+      what: '`model()` declares an input that the component can also write to. A parent binds to it with `[(on)]`, and Angular passes the new value back.',
+      why: 'Two-way binding used to need an `@Input`, an `@Output` with a matching name, and code to keep them in step. One line now does all of it.',
+      before: 'v17/model-inputs.before',
+      after: 'v17/model-inputs.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Model inputs',
+          url: 'https://v17.angular.io/guide/model-inputs',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'signal-queries',
+      title: 'Signal queries',
+      since: '17.2',
+      stability: 'preview',
+      later: { stability: 'stable', since: '19' },
+      category: 'components',
+      what: '`viewChild()`, `viewChildren()`, `contentChild()` and `contentChildren()` find elements and components, and return the result as a signal.',
+      why: 'You can use the result in `computed()` and `effect()`. Types are safer too: with `viewChild.required()` there is no `undefined` to handle.',
+      before: 'v17/signal-queries.before',
+      after: 'v17/signal-queries.after',
+      sources: [
+        {
+          title: 'Angular 17 guide: Signal queries',
+          url: 'https://v17.angular.io/guide/signal-queries',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'output-function',
+      title: 'The output() function',
+      since: '17.3',
+      stability: 'preview',
+      later: { stability: 'stable', since: '19' },
+      category: 'components',
+      what: '`output()` declares an event that a component sends to its parent. You still call `emit()` to send a value.',
+      why: 'It matches `input()` and `model()`, so a component can declare everything in the same way, without decorators.',
+      before: 'v17/output-function.before',
+      after: 'v17/output-function.after',
+      sources: [
+        {
+          title: 'Angular guide at 17.3: Function-based outputs',
+          url: 'https://github.com/angular/angular/blob/17.3.12/adev/src/content/guide/components/output-function.md',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'view-transitions',
+      title: 'View transitions in the router',
+      since: '17',
+      stability: 'experimental',
+      later: { stability: 'stable', since: '22.3' },
+      category: 'routing',
+      what: '`withViewTransitions()` lets the browser animate the change from one page to the next. Browsers without the View Transitions API show the new page as usual.',
+      why: 'The browser can now do this work itself. The router only has to tell it when the old page leaves and the new one arrives.',
+      before: 'v17/view-transitions.before',
+      after: 'v17/view-transitions.after',
+      sources: [
+        {
+          title: 'Angular 17 API: withViewTransitions',
+          url: 'https://v17.angular.io/api/router/withViewTransitions',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'async-animations',
+      title: 'Animations that load later',
+      since: '17',
+      stability: 'preview',
+      later: { stability: 'stable', since: '18' },
+      category: 'rendering',
+      what: '`provideAnimationsAsync()` downloads the animation code separately, after the app has started.',
+      why: 'The animation code is not needed to show the first page, so leaving it out makes the first download smaller. Angular 20.2 deprecated it in favour of `animate.enter` and `animate.leave`.',
+      before: 'v17/async-animations.before',
+      after: 'v17/async-animations.after',
+      sources: [
+        {
+          title: 'Angular 17 API: provideAnimationsAsync',
+          url: 'https://v17.angular.io/api/platform-browser/animations/async/provideAnimationsAsync',
+          kind: 'docs',
+        },
+        changelog,
+      ],
+    },
+    {
+      id: 'web-test-runner',
+      title: 'Tests with Web Test Runner',
+      since: '17.1',
+      stability: 'experimental',
+      later: { stability: 'removed', since: '22' },
+      category: 'testing',
+      what: 'A new builder runs `ng test` with Web Test Runner, in a real browser, instead of Karma.',
+      why: 'The team wanted to modernise `ng test` and move away from Karma. This builder never became stable, and was removed together with the Jest one.',
+      before: 'v17/web-test-runner.before',
+      after: 'v17/web-test-runner.after',
+      sources: [cliChangelog, roadmap],
+    },
+  ],
+  smallApis: [
+    {
+      title: 'Phases for `afterRender()`',
+      detail:
+        'Tell Angular whether your callback reads or writes the DOM, so it can group the work.',
+      since: '17',
+      stability: 'preview',
+    },
+    {
+      title: '`outputFromObservable()` and `outputToObservable()`',
+      detail: 'Turn an observable into an output, and an output into an observable.',
+      since: '17.3',
+      stability: 'preview',
+    },
+    {
+      title: '`getDeferBlocks()`',
+      detail: 'Finds the `@defer` blocks of a component in a test, so you can show each state.',
+      since: '17',
+      stability: 'preview',
+    },
+    {
+      title: '`TestBed.flushEffects()`',
+      detail: 'Runs waiting effects at once in a test.',
+      since: '17',
+      stability: 'preview',
+    },
+  ],
+  breakingChanges: [
+    {
+      title: 'Node.js 16 and TypeScript below 5.2 are not supported',
+      detail: 'The minimum versions are now Node.js 18.13 and TypeScript 5.2.',
+    },
+    {
+      title: '`mutate()` is removed from signals',
+      detail: 'It changed a value in place.',
+      replacement: 'Use `update()` and return a new object or array.',
+    },
+    {
+      title: '`ngSwitch` compares with `===`',
+      detail: 'It used `==` before, so the number 1 no longer matches the string “1”.',
+      replacement: 'Make sure both sides have the same type.',
+    },
+    {
+      title: 'Component styles are removed with the component',
+      detail:
+        'When the last copy of a component is destroyed, its CSS leaves the page too. Other elements that relied on those styles lose them.',
+      replacement: 'Move shared styles to a global stylesheet.',
+    },
+  ],
+  deprecations: [
+    {
+      title: '`browserTarget` in CLI builders',
+      detail: 'This is the option in `angular.json` that names the build to use.',
+      replacement: 'Use `buildTarget`.',
+    },
+    {
+      title: '`ChangeDetectorRef.checkNoChanges()`',
+      detail: 'Application code should not call it.',
+      replacement: 'Use `ComponentFixture` in tests.',
+    },
+  ],
+  upgrade: {
+    summary:
+      'Update from Angular 16, one major version at a time. Control flow and the new build system are optional, so you can adopt them later.',
+    command: 'ng update @angular/core@17 @angular/cli@17',
+    guide: {
+      title: 'Official update guide, 16 to 17',
+      url: 'https://angular.dev/update-guide?v=16.0-17.0',
+      kind: 'docs',
+    },
+  },
+  sources: [changelog, cliChangelog, roadmap],
+};

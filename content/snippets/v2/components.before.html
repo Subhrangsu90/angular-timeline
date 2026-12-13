@@ -1,0 +1,20 @@
+<div ng-controller="HeroListCtrl">
+  <ul>
+    <li ng-repeat="hero in heroes">
+      <button ng-click="select(hero)">{{ hero }}</button>
+    </li>
+  </ul>
+  <p>Selected: {{ selected }}</p>
+</div>
+
+<script>
+  angular.module('app').controller('HeroListCtrl', [
+    '$scope',
+    function ($scope) {
+      $scope.heroes = ['Ada', 'Grace'];
+      $scope.select = function (hero) {
+        $scope.selected = hero;
+      };
+    },
+  ]);
+</script>

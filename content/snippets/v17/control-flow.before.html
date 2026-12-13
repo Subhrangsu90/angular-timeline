@@ -1,9 +1,7 @@
-<ul *ngIf="users.length > 0; else empty">
+<!-- trackById is a method in the component class. -->
+<ul>
   <li *ngFor="let user of users; trackBy: trackById">
     {{ user.name }}
   </li>
+  <li *ngIf="users.length === 0">No users yet.</li>
 </ul>
-
-<ng-template #empty>
-  <p>No users yet.</p>
-</ng-template>

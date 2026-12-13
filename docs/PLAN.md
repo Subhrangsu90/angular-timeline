@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** approved, phase 1 (foundation) in review
+**Status:** phase 1 (foundation) done, phase 2 (first slice) in review
 **Last updated:** 2026-12-13
 
 ## 1. Goal
@@ -34,11 +34,11 @@ A website that explains the history of Angular, from AngularJS to the current ve
 ### Version page layout
 
 1. **Header:** version, release date, era, one-sentence theme
-2. **Why this release:** the situation before it, in two or three short paragraphs
-3. **What's new:** 3 to 6 features, each with what it is, why it was added, and before/after code
+2. **Before this release:** the situation it was meant to improve, in two or three short paragraphs
+3. **What's new:** the main stable features, plus **every** feature that arrived as experimental or in developer preview. Each has what it is, why it was added, code, and a status tag. Unstable features also say what came next: stable since, removed in, or not stable yet. Small unstable APIs get one tagged line each
 4. **Breaking changes and deprecations**
 5. **How to upgrade:** the `ng update` command and link to the official update guide
-6. **Sources:** official blog post and changelog
+6. **Sources:** changelog, official docs, and the announcement where it can be read
 
 ### Feature evolution topics
 
@@ -58,11 +58,11 @@ A website that explains the history of Angular, from AngularJS to the current ve
 
 Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.0.0 in its changelog. Each feature is marked with how far it has been checked:
 
-- ✔ confirmed in an official Angular, Angular CLI, Angular Components or AngularJS changelog
+- ✔ confirmed in an official changelog or official documentation, including the archived docs of old versions
 - ◐ confirmed only through articles or search summaries
 - ○ not checked yet
 
-**A version page cannot be published until all its features are ✔ or confirmed in an official Angular blog post or angular.dev page.**
+**A version page cannot be published until all its features are ✔ and no unstable feature is missing.** The complete list of unstable features comes from the `@experimental` and `@developerPreview` marks in the published `@angular/*` packages of that version, compared with the version before, plus the CLI changelog. Angular Material is out of scope. The Angular blog blocks automated reading, so it is linked only after a person has checked it.
 
 ### Era 1: AngularJS
 
@@ -70,12 +70,12 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 |---|---|---|---|---|
 | 1.x | 2012-06-13 | Two-way binding, directives, dependency injection ○ | Replace manual jQuery DOM updates | jQuery form → `ng-model` |
 
-### Era 2: The rewrite (v2 to v8)
+### Era 2: Rewrite (v2 to v8)
 
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
-| 2 | 2016-09-15 | Components, TypeScript, NgModules, RxJS ○ | AngularJS struggled with large apps and mobile | Controller + `$scope` → `@Component` |
-| 3 | Skipped ○ | Nothing | The router package was already at 3.x, so numbers were aligned at 4 | None |
+| 2 | 2016-09-15 | Components ✔, NgModules ✔, dependency injection by type ✔, change detection with zones ✔, ahead-of-time compilation ✔. Experimental: `Http`, animations, `TestBed`, i18n, server platform, web workers ✔ | Scopes were hard to follow, and changes outside AngularJS needed `$apply()` | Controller + `$scope` → `@Component` |
+| 3 | Skipped ◐ | Nothing | The router package was already at 3.x, so numbers were aligned at 4 | None |
 | 4 | 2017-03-23 | `*ngIf; else` ✔, separate animations package ✔, `HttpClient` in 4.3 ✔ | Smaller bundles and a better HTTP API | Two `*ngIf`s → `*ngIf; else` |
 | 5 | 2017-11-01 | `updateOn: 'blur'` and `'submit'` ✔, build optimizer ○ | Avoid validating on every keystroke, faster builds | `updateOn` on a form control |
 | 6 | 2018-05-03 | Tree-shakable `providedIn` ✔, `ng update`, `ng add`, Angular Elements ○ | Easier upgrades and removal of unused services | `providers: []` → `providedIn: 'root'` |
@@ -104,12 +104,12 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
 | 16 | 2023-05-03 | Signals ✔, required inputs ✔, `DestroyRef` and `takeUntilDestroyed` ✔, hydration preview ○ | Update only what changed, less subscription cleanup | `BehaviorSubject` → `signal()` + `computed()` |
-| 17 | 2023-11-08 | `@if`, `@for`, `@switch` ✔, `@defer` ✔, core signals stable ✔, esbuild for new apps ✔, hydration stable ◐, `input()` in 17.1 ✔, `output()` in 17.3 ✔ | Clearer templates, built-in lazy loading, faster builds | `*ngFor` + `trackBy` → `@for` + `track` |
+| 17 | 2023-11-08 | `@if`, `@for`, `@switch` ✔, `@defer` ✔, core signals stable ✔, esbuild for new apps ✔, hydration stable ✔, `input()` in 17.1 ✔, `model()` and signal queries in 17.2 ✔, `output()` in 17.3 ✔, view transitions, async animations and Web Test Runner, not stable ✔ | Clearer templates, built-in lazy loading, faster builds | `*ngFor` + `trackBy` → `@for` + `track` |
 | 18 | 2024-05-22 | Experimental zoneless ✔, control flow and `@defer` stable ◐, i18n hydration ✔, event replay ○ | Remove Zone.js overhead | `provideExperimentalZonelessChangeDetection()` |
 | 19 | 2024-11-19 | Standalone by default ✔, `linkedSignal` ✔, experimental `resource` ✔, incremental hydration API ✔, per-route render modes ✔, `httpResource` in 19.2 ✔ | Less boilerplate, async data in signals | `effect()` that resets state → `linkedSignal()` |
 | 20 | 2025-05-28 | `linkedSignal` and `toSignal` stable ✔, incremental hydration stable ✔, `*ngIf`/`*ngFor` deprecated ✔, zoneless stable in 20.2 ✔, `effect` stable ○ | Complete the signals foundation | Zone.js setup → `provideZonelessChangeDetection()` |
 | 21 | 2025-11-19 | Zoneless by default ✔, Vitest for new projects ✔, `HttpClient` provided by default ✔, Signal Forms ✔ experimental ◐, Angular Aria preview ◐ | Modern defaults, accessible UI patterns | Reactive form → `form()` signal form |
-| 22 | 2026-06-03 | Signal Forms stable ✔, OnPush by default ✔, `@Service` ✔, `injectAsync` ✔, Fetch by default ✔, incremental hydration by default ✔, `resource` and Angular Aria stable ◐, `@boundary` in 22.2 ✔ | Make the signal-first style the default | `@Injectable({providedIn: 'root'})` → `@Service()` |
+| 22 | 2026-06-03 | Signal Forms stable ✔, OnPush by default ✔, `@Service` ✔, `injectAsync` ✔, Fetch by default ✔, incremental hydration by default ✔, `resource` and Angular Aria stable ✔, `@boundary` and route resources in 22.2 ✔, route error pages in 22.3 ✔, experimental `debounced` and WebMCP ✔ | Make the signal-first style the default | `@Injectable({providedIn: 'root'})` → `@Service()` |
 
 v22 is the current major version; the latest release is 22.3.3. Angular now ships one major version every 12 months, and v23 is scheduled for about June 2027. Adding it should only need new content files.
 
@@ -136,23 +136,27 @@ interface VersionSummary {
   era: Era;
   theme: string;
   categories: readonly Category[];
+  note?: { text: string; source: Source }; // shown after it on the timeline
 }
 
 /** Large: lazy-loaded for each version page. */
 interface VersionDetail {
   id: VersionId;
   background: readonly string[];
-  features: readonly Feature[];
+  features: readonly Feature[]; // includes all experimental and preview features
+  smallApis: readonly SmallApi[]; // unstable APIs that need only one line
   breakingChanges: readonly Change[];
   deprecations: readonly Change[];
+  upgrade: Upgrade; // summary, optional command, link to the guide
   sources: readonly Source[];
 }
 
 interface Feature {
   id: string;
   title: string;
-  since: string; // '17' or '17.1'
+  since: string; // the release this change arrived in: '17' or '17.1'
   stability: Stability; // status in that version
+  later?: { stability: 'stable' | 'removed'; since: string }; // what became of it
   category: Category;
   what: string;
   why: string;
@@ -162,7 +166,7 @@ interface Feature {
 }
 ```
 
-`Change` and `Source` are small supporting types in `src/app/content/models.ts`. `SnippetId` is generated from the snippet file names, so a wrong ID fails the build. Version 3 is shown as a note on the timeline, not as a page.
+`Change`, `SmallApi`, `Upgrade` and `Source` are small supporting types in `src/app/content/models.ts`. `SnippetId` is generated from the snippet file names, so a wrong ID fails the build. In the text fields, words between backticks are shown as code. Version 3 is shown as a note on the timeline, not as a page.
 
 ### Code examples
 
@@ -180,7 +184,7 @@ src/app/
   core/       layout, theme service, page metadata
   content/    models, version index, one detail file per version
   features/   timeline, version-detail, feature-evolution, compare
-  shared/     code-viewer, before-after, badge, source-list
+  shared/     code-viewer, before-after, prose, stability-badge, source-list
 ```
 
 ### Rendering

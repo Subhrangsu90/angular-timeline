@@ -35,6 +35,16 @@
             >
           </a>
         </li>
+        @if (version.note; as note) {
+          <li
+            class="grid grid-cols-[4.5rem_1fr] gap-x-4 py-3 pr-4 pl-4 sm:grid-cols-[7rem_1fr] sm:pl-6"
+          >
+            <p class="col-start-2 max-w-prose text-muted">
+              {{ note.text }}
+              <a class="underline" [href]="note.source.url">{{ note.source.title }}</a>
+            </p>
+          </li>
+        }
       }
     </ol>
   </section>

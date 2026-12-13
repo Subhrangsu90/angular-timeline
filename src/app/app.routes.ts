@@ -1,10 +1,14 @@
-import { CanMatchFn, Routes } from '@angular/router';
+import { CanMatchFn, ResolveFn, Routes } from '@angular/router';
 import { findTopic } from './content/topics';
+import { loadVersionContent, VersionContent } from './content/version-content';
 import { isVersionId, versionName } from './content/versions';
 
 // Unknown IDs fall through to the not-found page.
 const versionExists: CanMatchFn = (_route, segments) => isVersionId(segments[1].path);
 const topicExists: CanMatchFn = (_route, segments) => findTopic(segments[1].path) !== undefined;
+
+const versionContent: ResolveFn<VersionContent | null> = ({ params }) =>
+  loadVersionContent(params['id']);
 
 export const routes: Routes = [
   {
@@ -16,6 +20,7 @@ export const routes: Routes = [
     path: 'version/:id',
     canMatch: [versionExists],
     title: ({ params }) => (isVersionId(params['id']) ? versionName(params['id']) : ''),
+    resolve: { content: versionContent },
     loadComponent: () =>
       import('./features/version-detail/version-detail').then((m) => m.VersionDetail),
   },

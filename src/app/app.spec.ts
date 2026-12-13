@@ -48,6 +48,54 @@ describe('App', () => {
     expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
   });
 
+  it('tells the full story of a version', async () => {
+    const { element } = await open('/version/17');
+    const jumpLink = element.querySelector('a[href="/version/17#defer"]');
+    const heading = element.querySelector('h3#defer');
+
+    expect(jumpLink?.textContent).toBe('Deferrable views');
+    expect(heading?.textContent?.trim()).toBe('Deferrable views');
+    expect(
+      element.querySelector('pre[aria-label="After: Deferrable views"]')?.textContent,
+    ).toContain('@defer (on viewport)');
+    expect(element.querySelector('#deprecations')).not.toBeNull();
+  });
+
+  it('tags features that weren’t stable, and says what became of them', async () => {
+    const { element } = await open('/version/17');
+    const link = element.querySelector('a[href="/version/17#view-transitions"]');
+    const section = (id: string) => element.querySelector(`#${id}`)?.parentElement?.textContent;
+
+    expect(link?.parentElement?.textContent).toContain('Experimental');
+    expect(section('view-transitions')).toContain('Experimental in 17');
+    expect(section('view-transitions')).toContain('Stable since 22.3');
+    expect(section('web-test-runner')).toContain('Removed in 22');
+    expect(section('signals')).toContain('Stable in 17');
+    expect(section('signals')).not.toContain('Stable since');
+  });
+
+  it('says when a feature still isn’t stable', async () => {
+    const { element } = await open('/version/22');
+
+    expect(element.querySelector('#boundary')?.parentElement?.textContent).toContain(
+      'Not stable yet',
+    );
+  });
+
+  it('leaves out sections that have nothing in them', async () => {
+    const { element } = await open('/version/2');
+
+    expect(element.querySelector('#breaking-changes')).not.toBeNull();
+    expect(element.querySelector('#deprecations')).toBeNull();
+  });
+
+  it('says so when the full story isn’t written', async () => {
+    const { element } = await open('/version/1');
+
+    expect(element.querySelector('article')?.textContent).toContain('isn’t written yet');
+    expect(element.querySelector('#whats-new')).toBeNull();
+  });
+
   it('marks the current section in the main navigation', async () => {
     const { element } = await open('/features');
     const current = element.querySelectorAll('nav[aria-label="Main"] [aria-current="page"]');

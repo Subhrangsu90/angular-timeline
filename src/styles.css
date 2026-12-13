@@ -19,6 +19,7 @@
   --color-focus: light-dark(#1d5fc4, #8fbaff);
 
   --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
 }
 
 /* Inline, so the utilities read the --era of the nearest [data-era] element. */
@@ -45,6 +46,11 @@
   body {
     background: var(--color-ground);
     color: var(--color-ink);
+  }
+
+  /* Some code fonts draw `===` or `=>` as one symbol. Readers need to see what to type. */
+  code {
+    font-variant-ligatures: none;
   }
 
   :focus-visible {

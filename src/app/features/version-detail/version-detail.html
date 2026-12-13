@@ -15,10 +15,96 @@
       </p>
     </header>
 
-    <p class="mt-10 max-w-prose rounded-2xl bg-panel p-5">
-      The full story of this version isn’t written yet. Until then, the
-      <a class="underline" routerLink="/">timeline</a> shows where it fits.
-    </p>
+    @if (content(); as content) {
+      <section class="mt-14" aria-labelledby="background">
+        <h2 id="background" class="text-3xl font-extrabold font-stretch-125%">
+          Before this release
+        </h2>
+        @for (paragraph of content.detail.background; track $index) {
+          <p class="mt-4 max-w-prose text-lg"><app-prose [text]="paragraph" /></p>
+        }
+      </section>
+
+      <section class="mt-16" aria-labelledby="whats-new">
+        <h2 id="whats-new" class="text-3xl font-extrabold font-stretch-125%">What’s new</h2>
+        <ul class="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-2">
+          @for (feature of content.detail.features; track feature.id) {
+            <li class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <a class="underline" [routerLink]="[]" [fragment]="feature.id">{{ feature.title }}</a>
+              @if (feature.stability !== 'stable') {
+                <app-stability-badge [stability]="feature.stability" />
+              }
+            </li>
+          }
+        </ul>
+        @if (hasUnstableFeatures()) {
+          <p class="mt-5 max-w-prose text-muted">
+            A developer preview works fully, but can still change. An experimental feature can
+            change a lot, or never become stable.
+            <a class="underline" href="https://angular.dev/reference/releases#developer-preview"
+              >How Angular defines these labels</a
+            >
+          </p>
+        }
+        @for (feature of content.detail.features; track feature.id) {
+          <app-feature-section
+            class="mt-8 block"
+            [feature]="feature"
+            [snippets]="content.snippets"
+          />
+        }
+      </section>
+
+      @if (content.detail.smallApis.length) {
+        <section class="mt-20" aria-labelledby="small-apis">
+          <h2 id="small-apis" class="text-3xl font-extrabold font-stretch-125%">
+            Smaller unstable APIs
+          </h2>
+          <app-small-api-list class="mt-6 block" [apis]="content.detail.smallApis" />
+        </section>
+      }
+
+      @if (content.detail.breakingChanges.length) {
+        <section class="mt-20" aria-labelledby="breaking-changes">
+          <h2 id="breaking-changes" class="text-3xl font-extrabold font-stretch-125%">
+            Breaking changes
+          </h2>
+          <app-change-list class="mt-6 block" [changes]="content.detail.breakingChanges" />
+        </section>
+      }
+
+      @if (content.detail.deprecations.length) {
+        <section class="mt-16" aria-labelledby="deprecations">
+          <h2 id="deprecations" class="text-3xl font-extrabold font-stretch-125%">Deprecated</h2>
+          <app-change-list class="mt-6 block" [changes]="content.detail.deprecations" />
+        </section>
+      }
+
+      <section class="mt-16" aria-labelledby="upgrade">
+        <h2 id="upgrade" class="text-3xl font-extrabold font-stretch-125%">How to upgrade</h2>
+        <p class="mt-4 max-w-prose"><app-prose [text]="content.detail.upgrade.summary" /></p>
+        @if (content.detail.upgrade.command; as command) {
+          <p class="mt-4 rounded-2xl bg-panel p-4 sm:p-5">
+            <code class="font-mono text-sm">{{ command }}</code>
+          </p>
+        }
+        <p class="mt-4">
+          <a class="underline" [href]="content.detail.upgrade.guide.url">{{
+            content.detail.upgrade.guide.title
+          }}</a>
+        </p>
+      </section>
+
+      <section class="mt-16" aria-labelledby="sources">
+        <h2 id="sources" class="text-3xl font-extrabold font-stretch-125%">Sources</h2>
+        <app-source-list class="mt-4 block" [sources]="content.detail.sources" />
+      </section>
+    } @else {
+      <p class="mt-10 max-w-prose rounded-2xl bg-panel p-5">
+        The full story of this version isn’t written yet. Until then, the
+        <a class="underline" routerLink="/">timeline</a> shows where it fits.
+      </p>
+    }
   </article>
 
   <nav aria-label="Other versions" class="mt-12 flex flex-wrap justify-between gap-6">

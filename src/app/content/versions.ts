@@ -9,7 +9,7 @@ export const ERAS: readonly Era[] = [
   },
   {
     id: 'rewrite',
-    name: 'The rewrite',
+    name: 'Rewrite',
     summary: 'A new framework built from components and TypeScript.',
   },
   {
@@ -44,6 +44,14 @@ export const VERSIONS: readonly VersionSummary[] = [
     era: 'rewrite',
     theme: 'A full rewrite around components and TypeScript',
     categories: ['components', 'di', 'tooling'],
+    note: {
+      text: 'There is no Angular 3. The router package was already at version 3, so every package moved to 4 together.',
+      source: {
+        title: 'InfoQ on the move to Angular 4',
+        url: 'https://www.infoq.com/news/2016/12/angular-4',
+        kind: 'article',
+      },
+    },
   },
   {
     id: '4',

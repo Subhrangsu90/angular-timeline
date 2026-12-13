@@ -59,26 +59,37 @@ export interface VersionSummary {
   readonly era: EraId;
   readonly theme: string;
   readonly categories: readonly Category[];
+  /** Shown on the timeline after this version, for example to explain a skipped number. */
+  readonly note?: { readonly text: string; readonly source: Source };
 }
 
-/** Large: lazy-loaded for each version page. */
+/**
+ * Large: lazy-loaded for each version page. In sentences and in the titles of changes, text between
+ * backticks is shown as code.
+ */
 export interface VersionDetail {
   readonly id: VersionId;
   /** Paragraphs that describe the situation before this release. */
   readonly background: readonly string[];
+  /** Includes every experimental or preview feature that arrived in this version. */
   readonly features: readonly Feature[];
+  /** Unstable APIs too small for a feature of their own. */
+  readonly smallApis: readonly SmallApi[];
   readonly breakingChanges: readonly Change[];
   readonly deprecations: readonly Change[];
+  readonly upgrade: Upgrade;
   readonly sources: readonly Source[];
 }
 
 export interface Feature {
   readonly id: string;
   readonly title: string;
-  /** The release that added it, for example `17` or `17.1`. */
+  /** The release this change arrived in, for example `17` or `17.1`. */
   readonly since: string;
   /** Its status in this version, not its status today. */
   readonly stability: Stability;
+  /** What happened to it since, if it wasn't stable yet. Leave it out while it still isn't. */
+  readonly later?: { readonly stability: 'stable' | 'removed'; readonly since: string };
   readonly category: Category;
   readonly what: string;
   readonly why: string;
@@ -87,11 +98,24 @@ export interface Feature {
   readonly sources: readonly Source[];
 }
 
+export interface SmallApi {
+  readonly title: string;
+  readonly detail: string;
+  readonly since: string;
+  readonly stability: Stability;
+}
+
 export interface Change {
   readonly title: string;
   readonly detail: string;
   /** What to use or do instead. */
   readonly replacement?: string;
+}
+
+export interface Upgrade {
+  readonly summary: string;
+  readonly command?: string;
+  readonly guide: Source;
 }
 
 export interface Source {

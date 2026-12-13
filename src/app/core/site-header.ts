@@ -7,7 +7,7 @@ import { ThemePicker } from './theme-picker';
   imports: [RouterLink, RouterLinkActive, ThemePicker],
   template: `
     <header
-      class="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-2 gap-y-3 sm:gap-x-8 px-5 py-5 sm:px-8"
+      class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-2 gap-y-3 sm:gap-x-8 px-5 py-5 sm:px-8"
     >
       <a routerLink="/" class="font-extrabold sm:text-lg font-stretch-125%">Angular Timeline</a>
 
