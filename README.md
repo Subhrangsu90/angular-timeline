@@ -2,6 +2,8 @@
 
 The history of Angular, version by version: what each release introduced, why, and how the code changed. See [docs/PLAN.md](docs/PLAN.md) for the plan and its progress.
 
+The site is online at <https://angular-timeline.vercel.app>. Vercel publishes every push to `master`.
+
 ## Code examples
 
 Code examples are plain files named `content/snippets/v<version>/<name>.<before|after>.<html|ts|js|json|scss|sh>`. After adding or changing one, run:
@@ -42,13 +44,15 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+To build the site run:
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This writes every page as a static file to `dist/angular-timeline/browser`, and adds the 404 page, the sitemap and `robots.txt`. Calling `ng build` directly leaves those three out.
+
+If the address of the site changes, change it in `src/app/core/page-metadata.ts`.
 
 ## Running unit tests
 

@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** phases 1 to 5 done: every version is written, you can search, filter, compare and follow a feature over time, and the checks in section 6 pass. Next: choose where to host the site (section 8)
+**Status:** phases 1 to 5 done: every version is written, you can search, filter, compare and follow a feature over time, the checks in section 6 pass, and the site is online at <https://angular-timeline.vercel.app>. Next: a new content file when v23 arrives
 **Last updated:** 2026-12-15
 
 ## 1. Goal
@@ -117,7 +117,7 @@ v22 is the current major version; the latest release is 22.3.3. Angular now ship
 
 ### Stack
 
-Angular 22, Tailwind CSS 4, Angular SSR and Vitest are already set up. The search uses Signal Forms. All controls are native fields and lists, so Angular Aria is installed but not used. **Shiki** is the only new dependency, used only during the build.
+Angular 22, Tailwind CSS 4, Angular SSR (only to prerender during the build) and Vitest are already set up. The search uses Signal Forms. All controls are native fields and lists, so Angular Aria is installed but not used. **Shiki** is the only new dependency, used only during the build.
 
 ### Data model
 
@@ -187,7 +187,8 @@ The steps of the topic pages are in `src/app/content/evolutions.ts`. A step poin
 
 ```text
 content/snippets/v17/control-flow.before.html
-scripts/       highlight.mjs (code), content-index.mjs (search index, topic pages)
+scripts/       highlight.mjs (code), content-index.mjs (search index, topic pages),
+               finish-build.mjs (404 page, sitemap, robots.txt)
 src/app/
   core/       layout, theme service, page metadata
   content/    models, version index, one detail file per version, topic steps
@@ -199,9 +200,14 @@ src/app/
 
 - The timeline, version and feature pages are prerendered. `getPrerenderParams` supplies the list of versions and topics.
 - `/compare` is prerendered with only its form. The comparison appears in the browser, because it depends on the query string.
-- Unknown addresses are rendered on the server so they return a real 404 status.
+- The build makes only static files; there is no server. Unknown addresses get `404.html` with a real 404 status.
 - Each route is lazy-loaded.
-- Every page has its own title and description, set by `src/app/core/page-metadata.ts`. Pages have no canonical address, sitemap or preview image yet: those need the address of the site.
+- Every page has its own title, description and canonical address, set by `src/app/core/page-metadata.ts`. That file holds the address of the site; the sitemap and `robots.txt` take it from the built pages.
+- All pages share one preview image, `public/share.png`. Its numbers stop at 22, so it needs a new version for v23.
+
+### Hosting
+
+The site is on Vercel, which builds and publishes every push to `master`. `vercel.json` sets the build command and the output folder, and lets browsers keep files with a hash in their name for a year. It turns off Vercel’s Angular preset, because that preset answers unknown addresses with the timeline and the status 200.
 
 ## 5. Build phases
 
@@ -228,7 +234,7 @@ Phase 2 covers three very different versions on purpose. Changing the format aft
 Results on 2026-12-15:
 
 - AXE finds no violations on any page, in both themes, at 1280 and 320 px. Text at 200% on a 360 px screen, wider text spacing and high-contrast mode also work.
-- Lighthouse for phones, with compressed files: 100 for accessibility, best practices and search engines on the five pages tested. Performance is 94 to 96, and 83 on version 20, the longest page. Measured before the speed work, serving files without compression cost 10 to 23 points, so the host must compress them. The Express server in `src/server.ts` doesn’t do that yet.
+- Lighthouse for phones, with compressed files: 100 for accessibility, best practices and search engines on the five pages tested. Performance is 94 to 96, and 83 on version 20, the longest page. Measured before the speed work, serving files without compression cost 10 to 23 points. Vercel compresses them.
 
 ## 7. Risks
 
@@ -245,7 +251,7 @@ Results on 2026-12-15:
 |---|---|
 | Is the site in English only? | Yes, in simple English |
 | Is AngularJS one page or several? | One page, because the focus is modern Angular |
-| Where will it be hosted? | Decide in phase 5. Only the 404 page uses a server, and a static host can replace it |
+| Where will it be hosted? | On Vercel, as static files: <https://angular-timeline.vercel.app> |
 
 ## 9. Sources
 

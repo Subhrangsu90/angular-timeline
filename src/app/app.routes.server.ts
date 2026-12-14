@@ -17,5 +17,10 @@ export const serverRoutes: ServerRoute[] = [
   },
   // Only the form. The comparison depends on the query string, which is unknown at build time.
   { path: 'compare', renderMode: RenderMode.Prerender },
-  { path: '**', renderMode: RenderMode.Server },
+  // One page for every unknown address. scripts/finish-build.mjs turns it into 404.html.
+  {
+    path: '**',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => [{ '**': '404' }],
+  },
 ];

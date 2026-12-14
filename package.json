@@ -7,11 +7,11 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:angular-timeline": "node dist/angular-timeline/server/server.mjs",
     "snippets": "node scripts/highlight.mjs && node scripts/content-index.mjs",
     "prepare": "npm run snippets",
     "prestart": "npm run snippets",
     "prebuild": "npm run snippets",
+    "postbuild": "node scripts/finish-build.mjs",
     "prewatch": "npm run snippets",
     "pretest": "npm run snippets"
   },
@@ -27,7 +27,6 @@
     "@angular/platform-server": "^22.1.0",
     "@angular/router": "^22.1.0",
     "@angular/ssr": "^22.1.6",
-    "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zod": "^4.6.7"
@@ -37,7 +36,6 @@
     "@angular/cli": "^22.1.6",
     "@angular/compiler-cli": "^22.1.0",
     "@tailwindcss/postcss": "^4.1.12",
-    "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",
     "jsdom": "^28.0.0",
     "postcss": "^8.5.3",

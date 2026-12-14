@@ -59,6 +59,24 @@ describe('App', () => {
     );
   });
 
+  it('names the address of each page, without the search or comparison', async () => {
+    const address = () =>
+      document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null;
+    const shared = () =>
+      document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content ?? null;
+    const site = 'https://angular-timeline.vercel.app';
+
+    const { router } = await open('/compare?from=14&to=17#whats-new');
+    expect([address(), shared()]).toEqual([`${site}/compare`, `${site}/compare`]);
+
+    await router.navigateByUrl('/nowhere');
+    expect([address(), shared()]).toEqual([null, null]);
+
+    await router.navigateByUrl('/?q=signals');
+    expect([address(), shared()]).toEqual([`${site}/`, `${site}/`]);
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+  });
+
   it('lists every version on the timeline', async () => {
     const { element } = await open('/');
 
