@@ -1,0 +1,4 @@
+<!-- Shows mon, tue, fri: the order of the object. -->
+@for (day of hours | keyvalue: null; track day.key) {
+  <p>{{ day.key }}: {{ day.value }}</p>
+}

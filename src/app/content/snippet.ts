@@ -12,7 +12,7 @@ export type TokenKind =
   | 'string-expression'
   | 'tag';
 
-export type SnippetLanguage = 'html' | 'ts' | 'js' | 'json' | 'sh';
+export type SnippetLanguage = 'html' | 'ts' | 'js' | 'json' | 'scss' | 'sh';
 
 /** A run of text that shares one kind. A tuple keeps the generated files small. */
 export type Token = readonly [kind: TokenKind, text: string];

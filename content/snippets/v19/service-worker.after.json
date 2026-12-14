@@ -1,0 +1,15 @@
+{
+  "index": "/index.html",
+  "applicationMaxAge": "7d",
+  "dataGroups": [
+    {
+      "name": "news",
+      "urls": ["/api/news"],
+      "cacheConfig": {
+        "maxSize": 20,
+        "maxAge": "1d",
+        "refreshAhead": "2h"
+      }
+    }
+  ]
+}

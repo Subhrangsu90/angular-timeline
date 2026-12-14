@@ -34,7 +34,7 @@ const proseOf = ({
 
 describe('loadVersionContent', () => {
   it('returns null for a version without a full story, and for an unknown one', async () => {
-    expect(await loadVersionContent('19')).toBeNull();
+    expect(await loadVersionContent('20')).toBeNull();
     expect(await loadVersionContent('3')).toBeNull();
   });
 

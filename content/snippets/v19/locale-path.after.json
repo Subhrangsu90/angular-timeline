@@ -1,0 +1,11 @@
+{
+  "i18n": {
+    "sourceLocale": { "code": "en", "subPath": "" },
+    "locales": {
+      "fr-BE": {
+        "translation": "src/i18n/messages.fr-BE.xlf",
+        "subPath": "fr"
+      }
+    }
+  }
+}

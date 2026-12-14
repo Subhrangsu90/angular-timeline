@@ -1,0 +1,12 @@
+<!-- The server sends the finished reviews.
+     Their code loads at the first click. -->
+@defer (hydrate on interaction) {
+  <app-reviews />
+} @placeholder {
+  <p>Reviews</p>
+}
+
+<!-- This part never needs code for the first page. -->
+@defer (hydrate never) {
+  <app-footer />
+}

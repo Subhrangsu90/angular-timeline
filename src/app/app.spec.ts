@@ -90,7 +90,7 @@ describe('App', () => {
   });
 
   it('says so when the full story isn’t written', async () => {
-    const { element } = await open('/version/19');
+    const { element } = await open('/version/20');
 
     expect(element.querySelector('article')?.textContent).toContain('isn’t written yet');
     expect(element.querySelector('#whats-new')).toBeNull();

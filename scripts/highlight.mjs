@@ -14,6 +14,7 @@ const grammars = {
   ts: 'angular-ts',
   js: 'javascript',
   json: 'json',
+  scss: 'scss',
   sh: 'shellscript',
 };
 const fileName = /^(?<name>[a-z0-9-]+)\.(?<side>before|after)\.(?<ext>[a-z]+)$/;

@@ -4,7 +4,7 @@ The history of Angular, version by version: what each release introduced, why, a
 
 ## Code examples
 
-Code examples are plain files named `content/snippets/v<version>/<name>.<before|after>.<html|ts|js|json|sh>`. After adding or changing one, run:
+Code examples are plain files named `content/snippets/v<version>/<name>.<before|after>.<html|ts|js|json|scss|sh>`. After adding or changing one, run:
 
 ```bash
 npm run snippets

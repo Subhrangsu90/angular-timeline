@@ -1,0 +1,5 @@
+<!-- hours = { mon: '9–17', tue: '9–17', fri: '9–13' }
+     Shows fri, mon, tue: sorted by key. -->
+@for (day of hours | keyvalue; track day.key) {
+  <p>{{ day.key }}: {{ day.value }}</p>
+}
