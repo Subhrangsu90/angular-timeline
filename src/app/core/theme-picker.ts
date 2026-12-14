@@ -13,7 +13,7 @@ interface ThemeOption {
       <legend class="sr-only">Theme</legend>
       @for (option of options; track option.value) {
         <label
-          class="cursor-pointer rounded-full px-2 sm:px-3 py-1.5 text-sm text-muted hover:text-ink has-checked:bg-panel has-checked:font-semibold has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+          class="cursor-pointer rounded-full px-2 sm:px-3 py-1.5 text-sm text-muted hover:text-ink has-checked:bg-panel has-checked:font-semibold has-checked:text-ink forced-colors:has-checked:underline has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
         >
           <input
             class="sr-only"

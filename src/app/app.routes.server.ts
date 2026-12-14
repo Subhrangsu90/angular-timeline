@@ -15,7 +15,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => TOPICS.map(({ id }) => ({ topic: id })),
   },
-  // Its content depends on the query string, which is unknown at build time.
-  { path: 'compare', renderMode: RenderMode.Client },
+  // Only the form. The comparison depends on the query string, which is unknown at build time.
+  { path: 'compare', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Server },
 ];

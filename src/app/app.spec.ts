@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, TitleStrategy, withComponentInputBinding } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
-import { PageTitle } from './core/page-title';
+import { PageMetadata } from './core/page-metadata';
 import { VersionDetail } from './features/version-detail/version-detail';
 
 describe('App', () => {
@@ -10,7 +10,7 @@ describe('App', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes, withComponentInputBinding()),
-        { provide: TitleStrategy, useExisting: PageTitle },
+        { provide: TitleStrategy, useExisting: PageMetadata },
       ],
     });
     const fixture = TestBed.createComponent(App);
@@ -41,6 +41,22 @@ describe('App', () => {
     expect(page.element.querySelectorAll('h1')).toHaveLength(1);
     expect(page.heading()?.textContent).toContain(heading);
     expect(document.title).toBe(title);
+  });
+
+  it('describes each page for search engines, also after a click', async () => {
+    const description = () =>
+      document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content;
+    const { router } = await open('/version/17');
+    expect(description()).toMatch(/^Angular 17 \(2023\): Built-in control flow/);
+
+    await router.navigateByUrl('/features/forms');
+    expect(description()).toMatch(/^Forms in Angular, step by step\./);
+
+    await router.navigateByUrl('/');
+    expect(description()).toMatch(/^The history of Angular, version by version/);
+    expect(document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content).toBe(
+      'Angular Timeline',
+    );
   });
 
   it('lists every version on the timeline', async () => {

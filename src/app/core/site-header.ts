@@ -19,11 +19,11 @@ const samePath: IsActiveMatchOptions = {
       <a routerLink="/" class="font-extrabold sm:text-lg font-stretch-125%">Angular Timeline</a>
 
       <nav aria-label="Main" class="order-last w-full sm:order-none sm:w-auto">
-        <ul class="flex gap-6">
+        <ul class="flex flex-wrap gap-x-6">
           @for (link of links; track link.path) {
             <li>
               <a
-                class="block border-b-2 border-transparent py-1.5 text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink"
+                class="block py-1.5 text-muted decoration-2 underline-offset-8 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
                 [routerLink]="link.path"
                 routerLinkActive
                 ariaCurrentWhenActive="page"

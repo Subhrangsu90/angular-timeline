@@ -56,6 +56,8 @@
   body {
     background: var(--color-ground);
     color: var(--color-ink);
+    /* Only for very large text: a long word breaks instead of leaving the screen. */
+    overflow-wrap: break-word;
   }
 
   /* Some code fonts draw `===` or `=>` as one symbol. Readers need to see what to type. */

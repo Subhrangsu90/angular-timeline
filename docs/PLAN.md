@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** phases 1 to 4 done: every version is written, and you can search, filter, compare and follow a feature over time. Next: phase 5 (quality)
+**Status:** phases 1 to 5 done: every version is written, you can search, filter, compare and follow a feature over time, and the checks in section 6 pass. Next: choose where to host the site (section 8)
 **Last updated:** 2026-12-15
 
 ## 1. Goal
@@ -181,6 +181,7 @@ The steps of the topic pages are in `src/app/content/evolutions.ts`. A step poin
 2. `npm run snippets` uses Shiki to turn them into token data, and then builds the search index and the topic pages. It runs automatically on `npm install` and before `npm start`, `npm run build` and `npm test`.
 3. The code viewer renders tokens as `<span>` elements. This avoids `innerHTML`, whose sanitizer would remove Shiki's inline styles.
 4. Token colours are CSS classes, so light and dark themes can both meet contrast requirements.
+5. The browser doesn’t hydrate the tokens (`hydrate never`), and it skips the layout of code that isn’t on the screen. Long version pages have thousands of tokens that never change.
 
 ### Folder structure
 
@@ -197,9 +198,10 @@ src/app/
 ### Rendering
 
 - The timeline, version and feature pages are prerendered. `getPrerenderParams` supplies the list of versions and topics.
-- `/compare` renders in the browser, because its content depends on the query string.
+- `/compare` is prerendered with only its form. The comparison appears in the browser, because it depends on the query string.
 - Unknown addresses are rendered on the server so they return a real 404 status.
 - Each route is lazy-loaded.
+- Every page has its own title and description, set by `src/app/core/page-metadata.ts`. Pages have no canonical address, sitemap or preview image yet: those need the address of the site.
 
 ## 5. Build phases
 
@@ -222,6 +224,11 @@ Phase 2 covers three very different versions on purpose. Changing the format aft
 - Unit tests for filters, search, compare logic and the code viewer
 - A content test that fails if a feature has no official source, a snippet is missing, or an ID is duplicated
 - `ng build` prerenders every version page without errors
+
+Results on 2026-12-15:
+
+- AXE finds no violations on any page, in both themes, at 1280 and 320 px. Text at 200% on a 360 px screen, wider text spacing and high-contrast mode also work.
+- Lighthouse for phones, with compressed files: 100 for accessibility, best practices and search engines on the five pages tested. Performance is 94 to 96, and 83 on version 20, the longest page. Measured before the speed work, serving files without compression cost 10 to 23 points, so the host must compress them. The Express server in `src/server.ts` doesn’t do that yet.
 
 ## 7. Risks
 

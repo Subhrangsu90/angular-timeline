@@ -20,11 +20,11 @@
     <h2 [id]="'era-' + era.id" class="text-2xl font-bold text-era">{{ era.name }}</h2>
     <p class="mt-1 text-muted">{{ era.summary }}</p>
 
-    <ol class="mt-5 border-l-8 border-era">
+    <ol class="@container mt-5 border-l-8 border-era">
       @for (version of era.versions; track version.id) {
         <li>
           <a
-            class="group grid grid-cols-[4.5rem_1fr] items-baseline gap-x-4 rounded-r-2xl py-3 pr-4 pl-4 hover:bg-panel sm:grid-cols-[7rem_1fr_auto] sm:pl-6"
+            class="group grid items-baseline gap-x-4 rounded-r-2xl py-3 pr-4 pl-4 hover:bg-panel @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr_auto] @min-[36rem]:pl-6"
             [routerLink]="['/version', version.id]"
           >
             <span
@@ -36,24 +36,24 @@
               <span class="sr-only">{{ versionName(version.id) }}: </span>{{ version.theme }}
             </span>
             <time
-              class="col-start-2 text-sm text-muted sm:col-start-3"
+              class="text-sm text-muted @min-[14rem]:col-start-2 @min-[36rem]:col-start-3"
               [attr.datetime]="version.released"
               >{{ version.released | date: 'MMMM y' }}</time
             >
           </a>
           @if (version.results?.length && version.results; as results) {
             <div
-              class="grid grid-cols-[4.5rem_1fr] gap-x-4 pr-4 pb-5 pl-4 sm:grid-cols-[7rem_1fr] sm:pl-6"
+              class="grid gap-x-4 pr-4 pb-5 pl-4 @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr] @min-[36rem]:pl-6"
             >
-              <app-result-list class="col-start-2 min-w-0" [results]="results" />
+              <app-result-list class="min-w-0 @min-[14rem]:col-start-2" [results]="results" />
             </div>
           }
         </li>
         @if (!version.results && version.note; as note) {
           <li
-            class="grid grid-cols-[4.5rem_1fr] gap-x-4 py-3 pr-4 pl-4 sm:grid-cols-[7rem_1fr] sm:pl-6"
+            class="grid gap-x-4 py-3 pr-4 pl-4 @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr] @min-[36rem]:pl-6"
           >
-            <p class="col-start-2 max-w-prose text-muted">
+            <p class="max-w-prose text-muted @min-[14rem]:col-start-2">
               {{ note.text }}
               <a class="underline" [href]="note.source.url">{{ note.source.title }}</a>
             </p>

@@ -1,4 +1,5 @@
-import { Component, computed, inject, input, resource } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, input, PLATFORM_ID, resource } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { VERSION_IDS } from '../../content/models';
 import { loadDetails } from '../../content/version-content';
@@ -21,6 +22,7 @@ export class Compare {
 
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /** The address is the only place that holds the choice. */
   protected readonly range = computed(() => readRange(this.from(), this.to()));
@@ -31,7 +33,8 @@ export class Compare {
   );
 
   protected readonly details = resource({
-    params: () => versionsIn(this.range()),
+    // The server doesn’t know the query string, so it would load the wrong versions.
+    params: () => (this.isBrowser ? versionsIn(this.range()) : undefined),
     loader: ({ params }) => loadDetails(params),
   });
   private readonly versions = computed(() =>

@@ -6,6 +6,14 @@ const lineBreak: Token = ['plain', '\n'];
 /**
  * Shows highlighted code. Long lines scroll inside the block, so it can take focus to be scrolled
  * with the keyboard.
+ *
+ * A page can have thousands of tokens, and they never change. `hydrate never` leaves the ones from
+ * the server as they are, which makes long pages ready much sooner. After a click inside the app
+ * there is nothing from the server: then the plain text is there at once, and the colours follow.
+ * Both have the same size, so nothing moves.
+ *
+ * The browser also skips the layout of code that isn’t on the screen. It knows the exact size from the
+ * number of columns and lines, so the page keeps its height and links still jump to the right place.
  */
 @Component({
   selector: 'app-code-viewer',
@@ -16,7 +24,7 @@ const lineBreak: Token = ['plain', '\n'];
       tabindex="0"
       role="group"
       [attr.aria-label]="label()"
-    ><code>@for (token of tokens(); track $index) {<span [class]="'tok-' + token[0]">{{ token[1] }}</span>}</code></pre>
+    ><code class="block w-max [content-visibility:auto]" [style.contain-intrinsic-size]="size()">@defer (on immediate; hydrate never) {@for (token of tokens(); track $index) {<span [class]="'tok-' + token[0]">{{ token[1] }}</span>}} @placeholder {{{ text() }}}</code></pre>
   `,
 })
 export class CodeViewer {
@@ -27,4 +35,13 @@ export class CodeViewer {
   protected readonly tokens = computed(() =>
     this.snippet().lines.flatMap((line, i) => (i === 0 ? line : [lineBreak, ...line])),
   );
+  protected readonly text = computed(() =>
+    this.tokens()
+      .map(([, text]) => text)
+      .join(''),
+  );
+  protected readonly size = computed(() => {
+    const lines = this.text().split('\n');
+    return `${Math.max(...lines.map(({ length }) => length))}ch ${lines.length}lh`;
+  });
 }

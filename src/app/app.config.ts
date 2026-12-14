@@ -7,7 +7,7 @@ import {
   withInMemoryScrolling,
 } from '@angular/router';
 import { routes } from './app.routes';
-import { PageTitle } from './core/page-title';
+import { PageMetadata } from './core/page-metadata';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,6 +18,6 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     provideClientHydration(),
-    { provide: TitleStrategy, useExisting: PageTitle },
+    { provide: TitleStrategy, useExisting: PageMetadata },
   ],
 };

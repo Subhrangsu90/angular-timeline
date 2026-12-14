@@ -35,118 +35,121 @@
   </button>
 }
 
-@if (comparison(); as comparison) {
-  <nav aria-label="On this page" class="mt-4">
-    <ul class="flex flex-wrap gap-x-6 gap-y-2">
-      <li>
-        <a class="underline" [routerLink]="[]" fragment="upgrade" queryParamsHandling="preserve"
-          >How to upgrade</a
-        >
-      </li>
-      @if (comparison.breakingChanges.length) {
+<!-- Keeps the footer out of sight while the comparison loads, so it doesn’t jump. -->
+<div class="min-h-dvh">
+  @if (comparison(); as comparison) {
+    <nav aria-label="On this page" class="mt-4">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
         <li>
-          <a
-            class="underline"
-            [routerLink]="[]"
-            fragment="breaking-changes"
-            queryParamsHandling="preserve"
-            >Breaking changes</a
+          <a class="underline" [routerLink]="[]" fragment="upgrade" queryParamsHandling="preserve"
+            >How to upgrade</a
           >
         </li>
-      }
-      @if (comparison.deprecations.length) {
-        <li>
-          <a
-            class="underline"
-            [routerLink]="[]"
-            fragment="deprecations"
-            queryParamsHandling="preserve"
-            >Deprecated</a
-          >
-        </li>
-      }
-      <li>
-        <a class="underline" [routerLink]="[]" fragment="whats-new" queryParamsHandling="preserve"
-          >New features</a
-        >
-      </li>
-    </ul>
-  </nav>
-
-  <section class="mt-8" aria-labelledby="upgrade">
-    <h2 id="upgrade" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
-      How to upgrade
-    </h2>
-    @if (comparison.upgrades.length > 1) {
-      <p class="mt-3 max-w-prose text-muted">
-        Go one version at a time, and test your app after each step.
-      </p>
-    }
-    <ol class="mt-6">
-      @for (upgrade of comparison.upgrades; track upgrade.version) {
-        <li
-          class="border-l-8 border-era pb-8 pl-5 sm:pl-8"
-          [attr.data-era]="findVersion(upgrade.version)?.era"
-        >
-          <h3 class="text-xl font-bold text-era">{{ versionName(upgrade.version) }}</h3>
-          <p class="mt-2 max-w-prose"><app-prose [text]="upgrade.summary" /></p>
-          @if (upgrade.command; as command) {
-            <p class="mt-3 max-w-prose rounded-2xl bg-panel p-4">
-              <code class="font-mono text-sm wrap-break-word">{{ command }}</code>
-            </p>
-          }
-          <p class="mt-3">
-            <a class="underline" [href]="upgrade.guide.url">{{ upgrade.guide.title }}</a>
-          </p>
-        </li>
-      }
-    </ol>
-  </section>
-
-  @if (comparison.breakingChanges.length) {
-    <section class="mt-6" aria-labelledby="breaking-changes">
-      <h2
-        id="breaking-changes"
-        tabindex="-1"
-        class="pt-6 text-3xl font-extrabold font-stretch-125%"
-      >
-        Breaking changes
-      </h2>
-      <app-changes-by-version class="mt-6 block" [groups]="comparison.breakingChanges" />
-    </section>
-  }
-
-  @if (comparison.deprecations.length) {
-    <section class="mt-6" aria-labelledby="deprecations">
-      <h2 id="deprecations" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
-        Deprecated
-      </h2>
-      <app-changes-by-version class="mt-6 block" [groups]="comparison.deprecations" />
-    </section>
-  }
-
-  <section class="mt-6" aria-labelledby="whats-new">
-    <h2 id="whats-new" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
-      New features
-    </h2>
-    @for (category of comparison.categories; track category.id) {
-      <h3 class="mt-8 text-xl font-bold">{{ category.name }}</h3>
-      <ul class="mt-3 space-y-3">
-        @for (item of category.features; track item.feature) {
-          <li
-            class="flex flex-wrap items-center gap-x-3 gap-y-1"
-            [attr.data-era]="findVersion(item.version)?.era"
-          >
+        @if (comparison.breakingChanges.length) {
+          <li>
             <a
               class="underline"
-              [routerLink]="['/version', item.version]"
-              [fragment]="item.feature.id"
-              >{{ item.feature.title }}</a
+              [routerLink]="[]"
+              fragment="breaking-changes"
+              queryParamsHandling="preserve"
+              >Breaking changes</a
             >
-            <app-feature-status [status]="item.feature" />
           </li>
         }
+        @if (comparison.deprecations.length) {
+          <li>
+            <a
+              class="underline"
+              [routerLink]="[]"
+              fragment="deprecations"
+              queryParamsHandling="preserve"
+              >Deprecated</a
+            >
+          </li>
+        }
+        <li>
+          <a class="underline" [routerLink]="[]" fragment="whats-new" queryParamsHandling="preserve"
+            >New features</a
+          >
+        </li>
       </ul>
+    </nav>
+
+    <section class="mt-8" aria-labelledby="upgrade">
+      <h2 id="upgrade" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
+        How to upgrade
+      </h2>
+      @if (comparison.upgrades.length > 1) {
+        <p class="mt-3 max-w-prose text-muted">
+          Go one version at a time, and test your app after each step.
+        </p>
+      }
+      <ol class="mt-6">
+        @for (upgrade of comparison.upgrades; track upgrade.version) {
+          <li
+            class="border-l-8 border-era pb-8 pl-5 sm:pl-8"
+            [attr.data-era]="findVersion(upgrade.version)?.era"
+          >
+            <h3 class="text-xl font-bold text-era">{{ versionName(upgrade.version) }}</h3>
+            <p class="mt-2 max-w-prose"><app-prose [text]="upgrade.summary" /></p>
+            @if (upgrade.command; as command) {
+              <p class="mt-3 max-w-prose rounded-2xl bg-panel p-4">
+                <code class="font-mono text-sm wrap-break-word">{{ command }}</code>
+              </p>
+            }
+            <p class="mt-3">
+              <a class="underline" [href]="upgrade.guide.url">{{ upgrade.guide.title }}</a>
+            </p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    @if (comparison.breakingChanges.length) {
+      <section class="mt-6" aria-labelledby="breaking-changes">
+        <h2
+          id="breaking-changes"
+          tabindex="-1"
+          class="pt-6 text-3xl font-extrabold font-stretch-125%"
+        >
+          Breaking changes
+        </h2>
+        <app-changes-by-version class="mt-6 block" [groups]="comparison.breakingChanges" />
+      </section>
     }
-  </section>
-}
+
+    @if (comparison.deprecations.length) {
+      <section class="mt-6" aria-labelledby="deprecations">
+        <h2 id="deprecations" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
+          Deprecated
+        </h2>
+        <app-changes-by-version class="mt-6 block" [groups]="comparison.deprecations" />
+      </section>
+    }
+
+    <section class="mt-6" aria-labelledby="whats-new">
+      <h2 id="whats-new" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
+        New features
+      </h2>
+      @for (category of comparison.categories; track category.id) {
+        <h3 class="mt-8 text-xl font-bold">{{ category.name }}</h3>
+        <ul class="mt-3 space-y-3">
+          @for (item of category.features; track item.feature) {
+            <li
+              class="flex flex-wrap items-center gap-x-3 gap-y-1"
+              [attr.data-era]="findVersion(item.version)?.era"
+            >
+              <a
+                class="underline"
+                [routerLink]="['/version', item.version]"
+                [fragment]="item.feature.id"
+                >{{ item.feature.title }}</a
+              >
+              <app-feature-status [status]="item.feature" />
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>
