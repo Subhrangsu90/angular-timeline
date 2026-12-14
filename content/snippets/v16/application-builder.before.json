@@ -1,0 +1,11 @@
+{
+  "build": {
+    "builder": "@angular-devkit/build-angular:browser"
+  },
+  "server": {
+    "builder": "@angular-devkit/build-angular:server"
+  },
+  "prerender": {
+    "builder": "@nguniversal/builders:prerender"
+  }
+}

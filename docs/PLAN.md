@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 15 written, next 16
+**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 17 written, next 18
 **Last updated:** 2026-12-14
 
 ## 1. Goal
@@ -103,7 +103,7 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
-| 16 | 2023-05-03 | Signals ✔, required inputs ✔, `DestroyRef` and `takeUntilDestroyed` ✔, hydration preview ○ | Update only what changed, less subscription cleanup | `BehaviorSubject` → `signal()` + `computed()` |
+| 16 | 2023-05-03 | Required inputs ✔, `DestroyRef` ✔, route values as inputs ✔, `provideServerRendering()` and `mergeApplicationConfig()` ✔, `runInInjectionContext()` ✔, guard helpers ✔, `provideServiceWorker()` ✔, CSP nonce ✔, `provideZoneChangeDetection()` ✔, standard decorators ✔, input `transform` in 16.1 ✔, `NgComponentOutlet` inputs in 16.2 ✔. Preview: signals, `effect()`, RxJS interop, `takeUntilDestroyed` ✔, hydration with its request cache ✔, esbuild with `ng serve` ✔, `ng new --standalone` ✔, `withFetch()` in 16.1 ✔, `afterRender()` and the `application` builder in 16.2 ✔. Experimental: Jest ✔ | Update only what changed, less subscription cleanup | `BehaviorSubject` → `signal()` + `computed()` |
 | 17 | 2023-11-08 | `@if`, `@for`, `@switch` ✔, `@defer` ✔, core signals stable ✔, esbuild for new apps ✔, hydration stable ✔, `input()` in 17.1 ✔, `model()` and signal queries in 17.2 ✔, `output()` in 17.3 ✔, view transitions, async animations and Web Test Runner, not stable ✔ | Clearer templates, built-in lazy loading, faster builds | `*ngFor` + `trackBy` → `@for` + `track` |
 | 18 | 2024-05-22 | Experimental zoneless ✔, control flow and `@defer` stable ◐, i18n hydration ✔, event replay ○ | Remove Zone.js overhead | `provideExperimentalZonelessChangeDetection()` |
 | 19 | 2024-11-19 | Standalone by default ✔, `linkedSignal` ✔, experimental `resource` ✔, incremental hydration API ✔, per-route render modes ✔, `httpResource` in 19.2 ✔ | Less boilerplate, async data in signals | `effect()` that resets state → `linkedSignal()` |
