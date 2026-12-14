@@ -1,0 +1,5 @@
+<!-- Warning NG8021: the picture loads at once, so
+     "prefetch on idle" can never do anything. -->
+@defer (on immediate; prefetch on idle) {
+  <app-big-picture />
+}

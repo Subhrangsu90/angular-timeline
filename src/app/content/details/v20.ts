@@ -755,7 +755,7 @@ export const v20: VersionDetail = {
     {
       title: '`provideCheckNoChangesConfig()`',
       detail:
-        'Finds values that changed without telling Angular. This helps when you move away from Zone.js. The old name was `provideExperimentalCheckNoChangesForDebug()`. Stable since 21.1.',
+        'Finds values that changed without telling Angular. This helps when you move away from Zone.js. The old name was `provideExperimentalCheckNoChangesForDebug()`. It is still a preview today.',
       since: '20',
       stability: 'preview',
     },

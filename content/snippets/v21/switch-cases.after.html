@@ -1,0 +1,9 @@
+@switch (status()) {
+  @case ('new')
+  @case ('paid') {
+    <p>We work on your order.</p>
+  }
+  @case ('sent') {
+    <p>Your order is on its way.</p>
+  }
+}

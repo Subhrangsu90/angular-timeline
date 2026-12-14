@@ -3,6 +3,7 @@ import { provideRouter, Router, TitleStrategy, withComponentInputBinding } from 
 import { App } from './app';
 import { routes } from './app.routes';
 import { PageTitle } from './core/page-title';
+import { VersionDetail } from './features/version-detail/version-detail';
 
 describe('App', () => {
   async function open(url: string) {
@@ -90,7 +91,11 @@ describe('App', () => {
   });
 
   it('says so when the full story isn’t written', async () => {
-    const { element } = await open('/version/21');
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(VersionDetail);
+    fixture.componentRef.setInput('id', '22');
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
 
     expect(element.querySelector('article')?.textContent).toContain('isn’t written yet');
     expect(element.querySelector('#whats-new')).toBeNull();

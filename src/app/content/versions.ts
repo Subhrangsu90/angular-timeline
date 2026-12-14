@@ -47,9 +47,9 @@ export const VERSIONS: readonly VersionSummary[] = [
     note: {
       text: 'There is no Angular 3. The router package was already at version 3, so every package moved to 4 together.',
       source: {
-        title: 'InfoQ on the move to Angular 4',
-        url: 'https://www.infoq.com/news/2016/12/angular-4',
-        kind: 'article',
+        title: 'Angular blog, December 2016 (Internet Archive)',
+        url: 'https://web.archive.org/web/20171224235925/http://angularjs.blogspot.com/2016/12/ok-let-me-explain-its-going-to-be.html',
+        kind: 'blog',
       },
     },
   },

@@ -1,6 +1,7 @@
 import { snippetLoaders } from './generated/snippet-index';
 import { VersionDetail } from './models';
 import { detailLoaders, loadVersionContent } from './version-content';
+import { VERSIONS } from './versions';
 
 /** IDs the version page gives to its own sections. A feature must not reuse one. */
 const pageSections = [
@@ -33,9 +34,12 @@ const proseOf = ({
 ];
 
 describe('loadVersionContent', () => {
-  it('returns null for a version without a full story, and for an unknown one', async () => {
-    expect(await loadVersionContent('21')).toBeNull();
+  it('returns null for an unknown version', async () => {
     expect(await loadVersionContent('3')).toBeNull();
+  });
+
+  it('tells the full story of every version', () => {
+    expect(Object.keys(detailLoaders).sort()).toEqual(VERSIONS.map(({ id }) => id).sort());
   });
 
   it('covers every version that has snippets', () => {
