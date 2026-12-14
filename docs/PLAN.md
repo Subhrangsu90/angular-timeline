@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 8 written, next 9 to 13
+**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 15 written, next 16
 **Last updated:** 2026-12-14
 
 ## 1. Goal
@@ -86,18 +86,18 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
-| 9 | 2020-02-06 | Ivy by default ✔, `providedIn: 'any'` and `'platform'` ✔ | Smaller output, faster builds, clearer errors | `entryComponents` → not needed |
-| 10 | 2020-06-24 | New default browser list ◐, strict project option, CommonJS warnings ○ | Catch problems earlier, drop old browsers | `ng new --strict` config |
-| 11 | 2020-11-11 | Font inlining ◐, simpler HMR option ○ | Faster first load and development | `ng serve --hmr` |
-| 12 | 2021-05-12 | `??` in templates ✔, production builds by default ✔, View Engine deprecated ◐ | Safer defaults, less template code | Ternary null check → `??` |
-| 13 | 2021-11-03 | View Engine removed ◐, IE11 support removed ✔, dynamic components without factories ✔, persistent build cache ◐ | Remove the cost of legacy support | `ComponentFactoryResolver` → `createComponent(Cmp)` |
+| 9 | 2020-02-06 | Ivy by default ✔, no `entryComponents` ✔, `strictTemplates` ✔, ahead-of-time builds in development ✔, one build for all languages ✔, component harnesses, `TestBed.inject()` ✔, `providedIn: 'any'` and `'platform'` ✔, `ng` in the console, `ngZoneEventCoalescing` ✔. Experimental: `--experimentalRollupPass` ✔ | Smaller output, faster builds, clearer errors | `entryComponents` → not needed |
+| 10 | 2020-06-24 | Full `--strict` option ✔, shorter browser list ✔, CommonJS warnings ✔, `CanLoad` redirects ✔, `$localize` texts, several translation files, `waitForAsync` and token queries in 10.1 ✔ | Catch problems earlier, drop old browsers | `ng new --strict` config |
+| 11 | 2020-11-11 | Font inlining ✔, `ng serve --hmr` without extra code ✔, resolver schematic, `SwUpdate.unrecoverable` ✔, critical CSS and Trusted Types in 11.1 ✔, Tailwind in 11.2 ✔. Preview: Webpack 5, partial compilation and the Ivy language service ✔ | Faster first load and development | `ng serve --hmr` |
+| 12 | 2021-05-12 | `??` in templates ✔, production builds by default ✔, strict by default, Webpack 5, `inlineStyleLanguage`, `HttpContext`, `min` and `max`, Ivy libraries ✔, shorter template syntax and test teardown in 12.1, `addValidators()` in 12.2 ✔, View Engine deprecated ✔. Experimental: WebAssembly and builder functions ✔. Preview: `NG_PERSISTENT_BUILD_CACHE` ✔ | Safer defaults, less template code | Ternary null check → `??` |
+| 13 | 2021-11-03 | View Engine removed ✔, IE11 support removed ✔, dynamic components without factories ✔, persistent build cache ✔, `FormControlStatus`, `versionUpdates`, disabled links, `canceledNavigationResolution` ✔, template warnings, `initialValueIsDefault` and safe calls in 13.2 ✔, `NgOptimizedImage` in 13.4 ✔ | Remove the cost of legacy support | `ComponentFactoryResolver` → `createComponent(Cmp)` |
 
 ### Era 4: Standalone (v14 to v15)
 
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
-| 14 | 2022-06-02 | Typed forms ✔, standalone components ✔ in preview ◐, functional guards in 14.2 ✔, wider use of `inject()` ○ | Form values were `any`, NgModules added boilerplate | `FormGroup` with `any` → typed `FormGroup` |
-| 15 | 2022-11-16 | Standalone stable ◐, `hostDirectives` ◐, `NgOptimizedImage` stable ○ (added in 14.2 ✔) | Simpler structure, reusable behaviour, faster images | `AppModule` → `bootstrapApplication()` |
+| 14 | 2022-06-02 | Typed forms, `FormRecord` and `nonNullable` ✔, `inject()` in components ✔, route titles ✔, `protected` members in templates ✔, `ariaCurrentWhenActive` ✔, errors for unknown elements in tests ✔, `ng completion` ✔, `canMatch`, `setInput()` and five template warnings in 14.1 ✔, functional guards in 14.2 ✔. Preview: standalone components, `bootstrapApplication()`, `loadComponent`, route `providers`, `provideRouter()` and `NgOptimizedImage` in 14.2 ✔. Experimental: esbuild builder ✔ | Form values were `any`, NgModules added boilerplate | `FormGroup` with `any` → typed `FormGroup` |
+| 15 | 2022-11-16 | Standalone stable ✔, `provideHttpClient()` and functional interceptors ✔, `hostDirectives` ✔, `NgOptimizedImage` stable ✔, default exports in lazy routes ✔, `DATE_PIPE_DEFAULT_OPTIONS` ✔, `isFormArray()` ✔, import quick fix ✔, smaller new projects ✔, clearer stack traces ✔, MDC-based Material ✔, self-closing tags, `--functional` and `runInInjectionContext()` in 15.1 ✔, standalone migration and `RouterTestingHarness` in 15.2 ✔. Preview: image `fill` ✔. Experimental: esbuild `--watch` ✔ | Simpler structure, reusable behaviour, faster images | `AppModule` → `bootstrapApplication()` |
 
 ### Era 5: Signals (v16 to v22)
 

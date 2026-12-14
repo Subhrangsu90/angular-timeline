@@ -18,6 +18,13 @@ export const detailLoaders: Partial<Record<VersionId, () => Promise<VersionDetai
   '6': () => import('./details/v6').then((m) => m.v6),
   '7': () => import('./details/v7').then((m) => m.v7),
   '8': () => import('./details/v8').then((m) => m.v8),
+  '9': () => import('./details/v9').then((m) => m.v9),
+  '10': () => import('./details/v10').then((m) => m.v10),
+  '11': () => import('./details/v11').then((m) => m.v11),
+  '12': () => import('./details/v12').then((m) => m.v12),
+  '13': () => import('./details/v13').then((m) => m.v13),
+  '14': () => import('./details/v14').then((m) => m.v14),
+  '15': () => import('./details/v15').then((m) => m.v15),
   '17': () => import('./details/v17').then((m) => m.v17),
   '22': () => import('./details/v22').then((m) => m.v22),
 };

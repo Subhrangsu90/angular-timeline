@@ -1,0 +1,13 @@
+<!-- Also active on /heroes?page=2 -->
+<a
+  routerLink="/heroes"
+  routerLinkActive="active"
+  [routerLinkActiveOptions]="{
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored'
+  }"
+>
+  Heroes
+</a>

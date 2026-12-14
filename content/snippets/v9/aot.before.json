@@ -1,0 +1,12 @@
+{
+  "build": {
+    "options": {
+      "aot": false
+    },
+    "configurations": {
+      "production": {
+        "aot": true
+      }
+    }
+  }
+}

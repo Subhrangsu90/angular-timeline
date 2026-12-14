@@ -1,0 +1,8 @@
+# .browserslistrc in a new Angular 10 app
+last 1 Chrome version
+last 1 Firefox version
+last 2 Edge major versions
+last 2 Safari major version
+last 2 iOS major versions
+Firefox ESR
+not IE 9-11

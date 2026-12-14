@@ -1,0 +1,13 @@
+{
+  "i18n": {
+    "sourceLocale": "en-US",
+    "locales": {
+      "fr": {
+        "translation": [
+          "src/locale/app.fr.xlf",
+          "src/locale/shop.fr.xlf"
+        ]
+      }
+    }
+  }
+}
