@@ -2,14 +2,14 @@ import { Component, computed, input } from '@angular/core';
 import { Feature } from '../../content/models';
 import { Snippet } from '../../content/snippet';
 import { BeforeAfter } from '../../shared/before-after';
+import { FeatureStatus } from '../../shared/feature-status';
 import { Prose } from '../../shared/prose';
 import { SourceList } from '../../shared/source-list';
-import { StabilityBadge } from '../../shared/stability-badge';
 
 /** One feature: what it is, why it was added, and how the code changed. */
 @Component({
   selector: 'app-feature-section',
-  imports: [BeforeAfter, Prose, SourceList, StabilityBadge],
+  imports: [BeforeAfter, FeatureStatus, Prose, SourceList],
   template: `
     <section [attr.aria-labelledby]="feature().id">
       <!--
@@ -19,12 +19,7 @@ import { StabilityBadge } from '../../shared/stability-badge';
       <h3 class="pt-6 text-2xl font-bold" tabindex="-1" [id]="feature().id">
         {{ feature().title }}
       </h3>
-      <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <app-stability-badge [stability]="feature().stability" [since]="feature().since" />
-        @if (later(); as later) {
-          <span class="text-sm text-muted">{{ later }}</span>
-        }
-      </p>
+      <p class="mt-3"><app-feature-status [status]="feature()" /></p>
 
       <p class="mt-4 max-w-prose"><app-prose [text]="feature().what" /></p>
       <h4 class="mt-5 font-semibold">Why it was added</h4>
@@ -47,17 +42,6 @@ import { StabilityBadge } from '../../shared/stability-badge';
 export class FeatureSection {
   readonly feature = input.required<Feature>();
   readonly snippets = input.required<Readonly<Record<string, Snippet>>>();
-
-  /** What became of a feature that wasn’t stable when it arrived. */
-  protected readonly later = computed(() => {
-    const { stability, later } = this.feature();
-    if (later) {
-      return later.stability === 'stable'
-        ? `Stable since ${later.since}`
-        : `Removed in ${later.since}`;
-    }
-    return stability === 'stable' ? '' : 'Not stable yet';
-  });
 
   protected readonly before = computed(() => {
     const id = this.feature().before;

@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:angular-timeline": "node dist/angular-timeline/server/server.mjs",
-    "snippets": "node scripts/highlight.mjs",
+    "snippets": "node scripts/highlight.mjs && node scripts/content-index.mjs",
     "prepare": "npm run snippets",
     "prestart": "npm run snippets",
     "prebuild": "npm run snippets",

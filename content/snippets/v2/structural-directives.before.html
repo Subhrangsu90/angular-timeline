@@ -1,0 +1,7 @@
+<p ng-if="heroes.length === 0">No heroes yet.</p>
+
+<ul>
+  <li ng-repeat="hero in heroes track by hero.id">
+    {{ hero.name }}
+  </li>
+</ul>

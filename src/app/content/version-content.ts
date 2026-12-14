@@ -34,6 +34,12 @@ export const detailLoaders: Partial<Record<VersionId, () => Promise<VersionDetai
   '22': () => import('./details/v22').then((m) => m.v22),
 };
 
+/** Versions without a full story are left out. */
+export async function loadDetails(ids: readonly VersionId[]): Promise<readonly VersionDetail[]> {
+  const details = await Promise.all(ids.map((id) => detailLoaders[id]?.()));
+  return details.filter((detail) => detail !== undefined);
+}
+
 export async function loadVersionContent(id: string): Promise<VersionContent | null> {
   const loadDetail = isVersionId(id) ? detailLoaders[id] : undefined;
   if (!loadDetail) {

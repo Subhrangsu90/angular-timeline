@@ -1,0 +1,13 @@
+<p *ngIf="heroes.length === 0">No heroes yet.</p>
+
+<!-- trackById is a method in the component class. -->
+<ul>
+  <li *ngFor="let hero of heroes; trackBy: trackById">
+    {{ hero.name }}
+  </li>
+</ul>
+
+<!-- The long form of the first line: -->
+<template [ngIf]="heroes.length === 0">
+  <p>No heroes yet.</p>
+</template>

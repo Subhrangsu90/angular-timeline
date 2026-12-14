@@ -7,7 +7,7 @@ import { Prose } from '../../shared/prose';
 import { StabilityBadge } from '../../shared/stability-badge';
 import { SourceList } from '../../shared/source-list';
 import { SmallApiList } from './small-api-list';
-import { ChangeList } from './change-list';
+import { ChangeList } from '../../shared/change-list';
 import { FeatureSection } from './feature-section';
 
 @Component({

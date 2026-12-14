@@ -1,6 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemePicker } from './theme-picker';
+
+const samePath: IsActiveMatchOptions = {
+  paths: 'exact',
+  queryParams: 'ignored',
+  matrixParams: 'ignored',
+  fragment: 'ignored',
+};
 
 @Component({
   selector: 'app-site-header',
@@ -20,7 +27,7 @@ import { ThemePicker } from './theme-picker';
                 [routerLink]="link.path"
                 routerLinkActive
                 ariaCurrentWhenActive="page"
-                [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                [routerLinkActiveOptions]="link.active"
                 >{{ link.label }}</a
               >
             </li>
@@ -34,8 +41,9 @@ import { ThemePicker } from './theme-picker';
 })
 export class SiteHeader {
   protected readonly links = [
-    { path: '/', label: 'Timeline' },
-    { path: '/features', label: 'Features' },
-    { path: '/compare', label: 'Compare' },
+    // Every path starts with "/", so this one must match exactly, with or without a search.
+    { path: '/', label: 'Timeline', active: samePath },
+    { path: '/features', label: 'Features', active: { exact: false } },
+    { path: '/compare', label: 'Compare', active: { exact: false } },
   ];
 }

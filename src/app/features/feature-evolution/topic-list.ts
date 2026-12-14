@@ -1,17 +1,21 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { evolutionPaths } from '../../content/generated/evolution-index';
 import { TOPICS } from '../../content/topics';
+import { findVersion } from '../../content/versions';
 
 @Component({
   selector: 'app-topic-list',
   imports: [RouterLink],
   template: `
-    <h1 tabindex="-1" class="text-4xl font-extrabold font-stretch-125%">Features over time</h1>
+    <h1 tabindex="-1" class="text-4xl font-extrabold font-stretch-125% sm:text-5xl">
+      Features over time
+    </h1>
     <p class="mt-5 max-w-prose text-lg text-muted">
       Follow one part of Angular from its first version to today.
     </p>
 
-    <ul class="mt-10 grid gap-x-10 gap-y-2 sm:grid-cols-2">
+    <ul class="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
       @for (topic of topics; track topic.id) {
         <li>
           <a
@@ -20,6 +24,12 @@ import { TOPICS } from '../../content/topics';
           >
             <span class="text-xl font-bold group-hover:underline">{{ topic.title }}</span>
             <span class="mt-1 block text-muted">{{ topic.summary }}</span>
+            <span class="mt-2 flex flex-wrap gap-x-4 text-xl font-black tabular-nums">
+              <span class="sr-only">Versions</span>
+              @for (version of topic.versions; track version.id) {
+                <span class="text-era" [attr.data-era]="version.era">{{ version.id }}</span>
+              }
+            </span>
           </a>
         </li>
       }
@@ -27,5 +37,11 @@ import { TOPICS } from '../../content/topics';
   `,
 })
 export class TopicList {
-  protected readonly topics = TOPICS;
+  protected readonly topics = TOPICS.map((topic) => ({
+    ...topic,
+    versions: [...new Set(evolutionPaths[topic.id])].map((id) => ({
+      id,
+      era: findVersion(id)?.era,
+    })),
+  }));
 }

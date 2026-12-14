@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** phases 1, 2 and 3 done: every version is written. Next: phase 4 (search, filters, feature evolution, compare)
+**Status:** phases 1 to 4 done: every version is written, and you can search, filter, compare and follow a feature over time. Next: phase 5 (quality)
 **Last updated:** 2026-12-15
 
 ## 1. Goal
@@ -24,7 +24,7 @@ A website that explains the history of Angular, from AngularJS to the current ve
 
 | Route | Page | Contents |
 |---|---|---|
-| `/` | Timeline | All versions grouped by era, with search and category filters |
+| `/?q=&category=&unstable=` | Timeline | All versions grouped by era, with a search, a category filter and a filter for experimental and preview features |
 | `/version/:id` | Version detail | The full story of one version, with previous and next links |
 | `/features` | Feature list | All topics that have an evolution page |
 | `/features/:topic` | Feature evolution | How one topic changed across versions |
@@ -46,13 +46,13 @@ A website that explains the history of Angular, from AngularJS to the current ve
 |---|---|
 | Components | NgModules (2) → standalone preview (14) → stable (15) → default (19) |
 | Forms | Template-driven and reactive (2) → typed (14) → Signal Forms experimental (21) → stable (22) |
-| Templates | `*ngIf` (2) → `else` (4) → `@if` (17) → `*ngIf` deprecated (20) |
+| Templates | `*ngIf` (2) → `else` (4) → `@if` (17) → stable (18) → `*ngIf` deprecated (20) |
 | Change detection | Zone.js (2) → zoneless experimental (18) → stable (20.2) → default (21) → OnPush default (22) |
-| State | RxJS (2) → signals (16) → `linkedSignal`, `resource` (19) |
-| HTTP | `Http` (2) → `HttpClient` (4.3) → `httpResource` (19.2) → Fetch by default (22) |
-| Services | `providers` array (2) → `providedIn` (6) → `@Service` (22) |
-| Rendering | Hydration (16) → `@defer` (17) → incremental hydration (19) → default (22) |
-| Compiler | View Engine (4) → Ivy default (9) → View Engine removed (13) |
+| State | RxJS (2) → signals (16) → core stable (17) → `linkedSignal`, `resource` (19) → toolkit stable (20) → `resource` stable (22) |
+| HTTP | `Http` (2) → `HttpClient` (4.3) → functions (15) → `httpResource` (19.2) → no set-up (21) → Fetch by default (22) |
+| Services | `providers` array (2) → `providedIn` (6) → `inject()` in components (14) → `@Service` (22) |
+| Rendering | Server platform (2) → hydration (16) → `@defer` (17) → incremental hydration (19) → default (22) |
+| Compiler | Ahead-of-time option (2) → View Engine (4) → Ivy preview (8) → Ivy default (9) → Ivy libraries (12) → View Engine removed (13) |
 
 ## 3. Version content
 
@@ -74,7 +74,7 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 
 | Version | Released | Introduced | Why | Code example |
 |---|---|---|---|---|
-| 2 | 2016-09-15 | Components ✔, NgModules ✔, dependency injection by type ✔, change detection with zones ✔, ahead-of-time compilation ✔. Experimental: `Http`, animations, `TestBed`, i18n, server platform, web workers ✔ | Scopes were hard to follow, and changes outside AngularJS needed `$apply()` | Controller + `$scope` → `@Component` |
+| 2 | 2016-09-15 | Components ✔, NgModules ✔, structural directives ✔, template-driven and reactive forms ✔, dependency injection by type ✔, change detection with zones ✔, ahead-of-time compilation ✔. Experimental: `Http`, animations, `TestBed`, i18n, server platform, web workers ✔ | Scopes were hard to follow, and changes outside AngularJS needed `$apply()` | Controller + `$scope` → `@Component` |
 | 3 | Skipped ✔ | Nothing | The router package was already at 3.x, so numbers were aligned at 4 | None |
 | 4 | 2017-03-23 | `*ngIf; else` ✔, View Engine ✔, `ParamMap`, typed `InjectionToken`, `compareWith` ✔. Experimental: separate animations package, `renderModuleFactory`, `query` and `stagger` in 4.2, `HttpClient` and interceptors in 4.3 ✔ | Smaller bundles and a better HTTP API | Two `*ngIf`s → `*ngIf; else` |
 | 5 | 2017-11-01 | `updateOn: 'blur'` and `'submit'` ✔, build optimizer by default ✔, arrow functions in providers, stricter template check, `Injector.create()`, `ngZone: 'noop'` ✔. Experimental: service worker, `TransferState`, locale data ✔ | Avoid validating on every keystroke, faster builds | `updateOn` on a form control |
@@ -117,7 +117,7 @@ v22 is the current major version; the latest release is 22.3.3. Angular now ship
 
 ### Stack
 
-Angular 22, Tailwind CSS 4, Angular SSR and Vitest are already set up. Angular Aria is already installed and will be used for tabs and search. **Shiki** is the only new dependency, used only during the build.
+Angular 22, Tailwind CSS 4, Angular SSR and Vitest are already set up. The search uses Signal Forms. All controls are native fields and lists, so Angular Aria is installed but not used. **Shiki** is the only new dependency, used only during the build.
 
 ### Data model
 
@@ -135,7 +135,6 @@ interface VersionSummary {
   released: string; // ISO date
   era: Era;
   theme: string;
-  categories: readonly Category[];
   note?: { text: string; source: Source }; // shown after it on the timeline
 }
 
@@ -168,10 +167,18 @@ interface Feature {
 
 `Change`, `SmallApi`, `Upgrade` and `Source` are small supporting types in `src/app/content/models.ts`. `SnippetId` is generated from the snippet file names, so a wrong ID fails the build. In the text fields, words between backticks are shown as code. Version 3 is shown as a note on the timeline, not as a page.
 
+The steps of the topic pages are in `src/app/content/evolutions.ts`. A step points to a feature, for example `14/standalone`, and takes its status and code from there. A wrong name stops the build.
+
+### Search and compare
+
+1. `scripts/content-index.mjs` reads all version files and writes one short entry for each feature, small API, breaking change and deprecation. The browser loads this index only when somebody searches.
+2. Every word of a search must match the title, the version, the code or an uncommon word of the description. A result says which word matched if the title doesn’t show it.
+3. The search and the two compared versions are in the address, so they can be shared and the Back button works.
+
 ### Code examples
 
 1. Snippets are plain files in `content/snippets/`, outside `src/`, so the Angular compiler ignores old syntax.
-2. `npm run snippets` uses Shiki to turn them into token data. It runs automatically on `npm install` and before `npm start`, `npm run build` and `npm test`.
+2. `npm run snippets` uses Shiki to turn them into token data, and then builds the search index and the topic pages. It runs automatically on `npm install` and before `npm start`, `npm run build` and `npm test`.
 3. The code viewer renders tokens as `<span>` elements. This avoids `innerHTML`, whose sanitizer would remove Shiki's inline styles.
 4. Token colours are CSS classes, so light and dark themes can both meet contrast requirements.
 
@@ -179,12 +186,12 @@ interface Feature {
 
 ```text
 content/snippets/v17/control-flow.before.html
-scripts/highlight.mjs
+scripts/       highlight.mjs (code), content-index.mjs (search index, topic pages)
 src/app/
   core/       layout, theme service, page metadata
-  content/    models, version index, one detail file per version
+  content/    models, version index, one detail file per version, topic steps
   features/   timeline, version-detail, feature-evolution, compare
-  shared/     code-viewer, before-after, prose, stability-badge, source-list
+  shared/     code-viewer, before-after, change-list, prose, feature-status, stability-badge, source-list
 ```
 
 ### Rendering

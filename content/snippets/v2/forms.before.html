@@ -1,0 +1,11 @@
+<form name="signUp" ng-submit="save()">
+  <input
+    type="email"
+    name="email"
+    ng-model="user.email"
+    required
+  />
+  <p ng-show="signUp.email.$touched && signUp.email.$invalid">
+    Enter your email address.
+  </p>
+</form>

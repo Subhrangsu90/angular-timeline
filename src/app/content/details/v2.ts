@@ -92,6 +92,48 @@ export const v2: VersionDetail = {
       ],
     },
     {
+      id: 'structural-directives',
+      title: '*ngIf, *ngFor and ngSwitch',
+      since: '2',
+      stability: 'stable',
+      category: 'templates',
+      what: '`*ngIf` adds or removes a part of the page, and `*ngFor` repeats a part for each item of a list. The star is a short form: Angular puts a `<template>` around the element. You can write your own directives that work in the same way.',
+      why: 'A part that is only hidden with CSS still costs memory, and Angular still checks it. `*ngIf` takes it out of the page completely. The star saves you from writing the `<template>` yourself.',
+      before: 'v2/structural-directives.before',
+      after: 'v2/structural-directives.after',
+      sources: [
+        {
+          title: 'Angular 2 guide: Structural directives',
+          url: 'https://v2.angular.io/docs/ts/latest/guide/structural-directives.html',
+          kind: 'docs',
+        },
+        upgradeGuide,
+      ],
+    },
+    {
+      id: 'forms',
+      title: 'Two ways to build a form',
+      since: '2',
+      stability: 'stable',
+      category: 'forms',
+      what: 'In a template-driven form, `[(ngModel)]` connects each field to your data, and Angular makes the objects behind the form. In a reactive form, you make a `FormGroup` with its controls in the class and connect the template to it.',
+      why: 'A template-driven form needs less code in the class and feels like AngularJS. A reactive form is easier to test, because its values are always up to date in your code. You can use both in one app.',
+      before: 'v2/forms.before',
+      after: 'v2/forms.after',
+      sources: [
+        {
+          title: 'Angular 2 guide: Forms',
+          url: 'https://v2.angular.io/docs/ts/latest/guide/forms.html',
+          kind: 'docs',
+        },
+        {
+          title: 'Angular 2 guide: Reactive forms',
+          url: 'https://v2.angular.io/docs/ts/latest/guide/reactive-forms.html',
+          kind: 'docs',
+        },
+      ],
+    },
+    {
       id: 'aot',
       title: 'Ahead-of-time compilation',
       since: '2',

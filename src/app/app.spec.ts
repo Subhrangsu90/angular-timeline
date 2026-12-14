@@ -49,6 +49,131 @@ describe('App', () => {
     expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
   });
 
+  it('searches while the visitor types, and keeps the search in the address', async () => {
+    const { element, fixture, router } = await open('/');
+    const field = element.querySelector<HTMLInputElement>('input[type="search"]')!;
+
+    field.value = 'typed forms ';
+    field.dispatchEvent(new Event('input'));
+
+    await vi.waitFor(() => expect(router.url).toBe('/?q=typed%20forms'));
+    await vi.waitFor(() => {
+      const links = element.querySelectorAll('main a[href="/version/14#typed-forms"]');
+      expect(links).toHaveLength(1);
+    });
+    await fixture.whenStable();
+    expect(field.value).toBe('typed forms ');
+    expect(element.querySelector('search [role="status"]')?.textContent).toMatch(
+      /^\d+ results? in \d+ versions?$/,
+    );
+    expect(element.querySelector('main a[href="/version/9"]')).toBeNull();
+  });
+
+  it('opens a search from the address, and clears it', async () => {
+    const { element, fixture, router } = await open('/?category=forms&unstable=true');
+    const fields = element.querySelectorAll<HTMLInputElement>('search input, search select');
+
+    expect([...fields].map(({ value }) => value)).toContain('forms');
+    expect(element.querySelector<HTMLInputElement>('[type="checkbox"]')?.checked).toBe(true);
+    expect(element.querySelector('main a[href="/version/21#signal-forms"]')).not.toBeNull();
+    expect(element.querySelector('main a[href="/version/22#signal-forms"]')).toBeNull();
+
+    const button = element.querySelector<HTMLButtonElement>('search button')!;
+    expect(button.textContent?.trim()).toBe('Clear filters');
+    button.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/');
+    expect(document.activeElement).toBe(fields[0]);
+    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
+  });
+
+  it('starts again when the visitor opens the timeline from the menu', async () => {
+    const { element, fixture } = await open('/?q=signals');
+    const link = element.querySelector<HTMLAnchorElement>('nav[aria-label="Main"] a[href="/"]')!;
+    expect(link.getAttribute('aria-current')).toBe('page');
+
+    link.click();
+    await fixture.whenStable();
+
+    expect(element.querySelector<HTMLInputElement>('input[type="search"]')?.value).toBe('');
+    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
+  });
+
+  it('says so when a search finds nothing', async () => {
+    const { element } = await open('/?q=xyzzy');
+
+    expect(element.querySelector('search [role="status"]')?.textContent).toContain('Nothing found');
+    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(0);
+  });
+
+  it('shows how a topic changed, step by step', async () => {
+    const { element } = await open('/features/forms');
+    const steps = [...element.querySelectorAll('app-evolution-step')];
+
+    expect(steps.map((step) => step.querySelector('h2')?.id)).toEqual([
+      'step-1',
+      'step-2',
+      'step-3',
+      'step-4',
+    ]);
+    expect(element.querySelector('nav a[href="/features/forms#step-3"]')).not.toBeNull();
+    expect(steps[2].textContent).toContain('Experimental in 21');
+    expect(steps[2].textContent).toContain('Stable since 22');
+    expect(steps[2].querySelector('pre')?.textContent).toContain('form(this.booking');
+    expect(steps[2].querySelector('a[href="/version/21#signal-forms"]')).not.toBeNull();
+    expect(element.querySelector('#today')).not.toBeNull();
+  });
+
+  it('compares two versions from the address', async () => {
+    const { element } = await open('/compare?from=14&to=17');
+    const headings = (selector: string) =>
+      [...element.querySelectorAll(selector)].map((heading) => heading.textContent?.trim());
+
+    expect(element.querySelector('[role="status"]')?.textContent).toMatch(
+      /^From Angular 14 to Angular 17: \d+ new features, \d+ breaking changes and \d+ deprecations\.$/,
+    );
+    expect(headings('section[aria-labelledby="upgrade"] h3')).toEqual([
+      'Angular 15',
+      'Angular 16',
+      'Angular 17',
+    ]);
+    expect(element.querySelector('main a[href="/version/17#control-flow"]')).not.toBeNull();
+    expect(element.querySelector('main a[href="/version/14#typed-forms"]')).toBeNull();
+    expect(
+      [...element.querySelectorAll('nav[aria-label="On this page"] a')].map((a) =>
+        a.getAttribute('href'),
+      ),
+    ).toEqual(
+      ['upgrade', 'breaking-changes', 'deprecations', 'whats-new'].map(
+        (id) => `/compare?from=14&to=17#${id}`,
+      ),
+    );
+  });
+
+  it('changes the comparison with the two lists', async () => {
+    const { element, fixture, router } = await open('/compare?from=14&to=17');
+    const [from, to] = element.querySelectorAll('select');
+    expect([from.value, to.value]).toEqual(['14', '17']);
+
+    from.value = '19';
+    from.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/compare?from=19&to=22');
+    expect([...to.options].map(({ value }) => value)).toEqual(['20', '21', '22']);
+    expect(to.value).toBe('22');
+
+    to.value = '20';
+    to.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/compare?from=19&to=20');
+    expect(element.querySelector('[role="status"]')?.textContent).toContain(
+      'From Angular 19 to Angular 20',
+    );
+  });
+
   it('tells the full story of a version', async () => {
     const { element } = await open('/version/17');
     const jumpLink = element.querySelector('a[href="/version/17#defer"]');

@@ -1,4 +1,6 @@
 import { CanMatchFn, ResolveFn, Routes } from '@angular/router';
+import { evolutionLoaders } from './content/generated/evolution-index';
+import { EvolutionContent } from './content/models';
 import { findTopic } from './content/topics';
 import { loadVersionContent, VersionContent } from './content/version-content';
 import { isVersionId, versionName } from './content/versions';
@@ -6,6 +8,11 @@ import { isVersionId, versionName } from './content/versions';
 // Unknown IDs fall through to the not-found page.
 const versionExists: CanMatchFn = (_route, segments) => isVersionId(segments[1].path);
 const topicExists: CanMatchFn = (_route, segments) => findTopic(segments[1].path) !== undefined;
+
+const evolution: ResolveFn<EvolutionContent | null> = ({ params }) => {
+  const topic = findTopic(params['topic']);
+  return topic ? evolutionLoaders[topic.id]() : null;
+};
 
 const versionContent: ResolveFn<VersionContent | null> = ({ params }) =>
   loadVersionContent(params['id']);
@@ -34,6 +41,7 @@ export const routes: Routes = [
     path: 'features/:topic',
     canMatch: [topicExists],
     title: ({ params }) => findTopic(params['topic'])?.title ?? '',
+    resolve: { evolution },
     loadComponent: () =>
       import('./features/feature-evolution/topic-detail').then((m) => m.TopicDetail),
   },
