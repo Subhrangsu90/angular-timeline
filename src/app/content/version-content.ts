@@ -29,6 +29,7 @@ export const detailLoaders: Partial<Record<VersionId, () => Promise<VersionDetai
   '17': () => import('./details/v17').then((m) => m.v17),
   '18': () => import('./details/v18').then((m) => m.v18),
   '19': () => import('./details/v19').then((m) => m.v19),
+  '20': () => import('./details/v20').then((m) => m.v20),
   '22': () => import('./details/v22').then((m) => m.v22),
 };
 

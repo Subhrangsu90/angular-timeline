@@ -1,0 +1,5 @@
+@if (member$ | async; as member) {
+  <p>Hello {{ member.name }}</p>
+} @else if (guest$ | async; as guest) {
+  <p>Hello {{ guest.name }}, join us?</p>
+}

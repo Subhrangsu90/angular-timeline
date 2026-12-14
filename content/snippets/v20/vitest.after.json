@@ -1,0 +1,11 @@
+// angular.json, after: npm install vitest jsdom --save-dev
+{
+  "test": {
+    "builder": "@angular/build:unit-test",
+    "options": {
+      "tsConfig": "tsconfig.spec.json",
+      "runner": "vitest",
+      "buildTarget": "::development"
+    }
+  }
+}
