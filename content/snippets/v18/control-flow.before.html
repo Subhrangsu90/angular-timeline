@@ -1,0 +1,5 @@
+<p *ngIf="user; else guest">Hello, {{ user.name }}</p>
+
+<ng-template #guest>
+  <a routerLink="/login">Log in</a>
+</ng-template>

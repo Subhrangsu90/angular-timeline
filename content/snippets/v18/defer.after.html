@@ -1,0 +1,9 @@
+<button #open>Show the chart</button>
+
+@defer (on interaction(open); prefetch on idle) {
+  <app-chart />
+} @loading (minimum 500ms) {
+  <p>The chart is loading.</p>
+} @placeholder {
+  <p>Click the button to see the chart.</p>
+}

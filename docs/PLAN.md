@@ -1,6 +1,6 @@
 # Angular Timeline: project plan
 
-**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 17 written, next 18
+**Status:** phases 1 and 2 done. Phase 3 (remaining versions) in progress: versions 1 to 18 written, next 19
 **Last updated:** 2026-12-14
 
 ## 1. Goal
@@ -105,7 +105,7 @@ Release dates for v2 to v22 come from the npm registry. The AngularJS date is 1.
 |---|---|---|---|---|
 | 16 | 2023-05-03 | Required inputs ✔, `DestroyRef` ✔, route values as inputs ✔, `provideServerRendering()` and `mergeApplicationConfig()` ✔, `runInInjectionContext()` ✔, guard helpers ✔, `provideServiceWorker()` ✔, CSP nonce ✔, `provideZoneChangeDetection()` ✔, standard decorators ✔, input `transform` in 16.1 ✔, `NgComponentOutlet` inputs in 16.2 ✔. Preview: signals, `effect()`, RxJS interop, `takeUntilDestroyed` ✔, hydration with its request cache ✔, esbuild with `ng serve` ✔, `ng new --standalone` ✔, `withFetch()` in 16.1 ✔, `afterRender()` and the `application` builder in 16.2 ✔. Experimental: Jest ✔ | Update only what changed, less subscription cleanup | `BehaviorSubject` → `signal()` + `computed()` |
 | 17 | 2023-11-08 | `@if`, `@for`, `@switch` ✔, `@defer` ✔, core signals stable ✔, esbuild for new apps ✔, hydration stable ✔, `input()` in 17.1 ✔, `model()` and signal queries in 17.2 ✔, `output()` in 17.3 ✔, view transitions, async animations and Web Test Runner, not stable ✔ | Clearer templates, built-in lazy loading, faster builds | `*ngFor` + `trackBy` → `@for` + `track` |
-| 18 | 2024-05-22 | Experimental zoneless ✔, control flow and `@defer` stable ◐, i18n hydration ✔, event replay ○ | Remove Zone.js overhead | `provideExperimentalZonelessChangeDetection()` |
+| 18 | 2024-05-22 | Control flow and `@defer` stable ✔, updates outside the zone ✔, default content in `ng-content` ✔, form control `events` ✔, `redirectTo` as a function and `RedirectCommand` ✔, `HTTP_TRANSFER_CACHE_ORIGIN_MAP` ✔, `HOST_TAG_NAME` ✔, Material 3 ✔, migration to the new build ✔, `public` folder ✔, `browserUrl`, `routerLink` with `UrlTree`, NG8111 and editor suggestions in 18.1 ✔, `inject()` and lazy route migrations, `defaultQueryParamsHandling` and import loaders in 18.2 ✔. Preview: event replay ✔, i18n hydration ✔, `@let` and render phases in 18.1 ✔. Experimental: zoneless ✔, `ExperimentalPendingTasks` ✔ | Remove Zone.js overhead | `provideExperimentalZonelessChangeDetection()` |
 | 19 | 2024-11-19 | Standalone by default ✔, `linkedSignal` ✔, experimental `resource` ✔, incremental hydration API ✔, per-route render modes ✔, `httpResource` in 19.2 ✔ | Less boilerplate, async data in signals | `effect()` that resets state → `linkedSignal()` |
 | 20 | 2025-05-28 | `linkedSignal` and `toSignal` stable ✔, incremental hydration stable ✔, `*ngIf`/`*ngFor` deprecated ✔, zoneless stable in 20.2 ✔, `effect` stable ○ | Complete the signals foundation | Zone.js setup → `provideZonelessChangeDetection()` |
 | 21 | 2025-11-19 | Zoneless by default ✔, Vitest for new projects ✔, `HttpClient` provided by default ✔, Signal Forms ✔ experimental ◐, Angular Aria preview ◐ | Modern defaults, accessible UI patterns | Reactive form → `form()` signal form |

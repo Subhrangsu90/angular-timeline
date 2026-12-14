@@ -1,0 +1,9 @@
+@for (item of items; track item.id) {
+  @let total = item.price * item.amount;
+
+  <p>{{ item.name }}: {{ total }} €</p>
+
+  @if (total > 100) {
+    <p>Free delivery</p>
+  }
+}
