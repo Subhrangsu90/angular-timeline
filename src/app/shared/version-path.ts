@@ -8,17 +8,19 @@ import { findVersion } from '../content/versions';
  */
 @Component({
   selector: 'app-version-path',
+  // A 1px gap keeps two neighbouring versions apart. On a phone a place is only 13 to 16px wide,
+  // so the numbers are smaller and condensed there, and two digits still fit in one place.
   template: `
     <span class="sr-only">Changed in {{ spoken() }}</span>
     <span
-      class="relative grid items-center"
+      class="relative grid items-center gap-x-px"
       aria-hidden="true"
       [style.grid-template-columns]="columns"
     >
       <span class="absolute inset-x-0 top-1/2 h-px bg-line-strong"></span>
       @for (place of places(); track place.id) {
         <span
-          class="relative grid h-7.5 place-items-center bg-era-fill text-sm/none font-extrabold text-on-fill tabular-nums font-stretch-125% max-sm:z-1 max-sm:-mx-1 max-sm:h-6.5"
+          class="relative grid h-7.5 place-items-center bg-era-fill text-sm/none font-extrabold text-on-fill tabular-nums font-stretch-125% max-sm:h-6.5 max-sm:text-xs/none max-sm:font-stretch-62%"
           [attr.data-era]="place.era"
           [style.grid-column]="place.column"
           >{{ place.id }}</span

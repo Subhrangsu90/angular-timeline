@@ -21,8 +21,8 @@ export interface PageSection {
 
 /**
  * The section that is in the top third of the screen. Each ID belongs to a heading, and the
- * section around it is watched. Stays undefined on the server and above the first section. Call it
- * in an injection context.
+ * section around it is watched. Above the first section, it is the first one. Call it in an
+ * injection context.
  */
 export function watchCurrentSection(ids: Signal<readonly string[]>): Signal<string | undefined> {
   const document = inject(DOCUMENT);
@@ -65,7 +65,12 @@ export function watchCurrentSection(ids: Signal<readonly string[]>): Signal<stri
     onCleanup(() => observer.disconnect());
   });
 
-  return current.asReadonly();
+  // Above the first section, and on the server, the first section is the one about to be read.
+  // An ID from the page before is no longer on this one.
+  return computed(() => {
+    const id = current();
+    return id && ids().includes(id) ? id : ids()[0];
+  });
 }
 
 /**

@@ -167,7 +167,8 @@ const positionOf = (id: VersionId) => VERSIONS.findIndex((version) => version.id
     .rail--tall .era {
       flex-direction: column;
       justify-content: space-between;
-      min-width: 144px;
+      /* Room for the longest name of an era with only one or two versions: “Standalone”. */
+      min-width: 164px;
       min-height: 216px;
     }
 

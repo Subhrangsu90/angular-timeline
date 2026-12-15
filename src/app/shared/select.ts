@@ -75,7 +75,7 @@ let nextId = 0;
           @for (option of options(); track option.value) {
             <div
               ngOption
-              class="group flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 hover:bg-panel data-[active=true]:bg-panel aria-selected:font-semibold forced-colors:data-[active=true]:outline-2 forced-colors:data-[active=true]:-outline-offset-2"
+              class="group flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-2.5 hover:bg-panel data-[active=true]:bg-panel aria-selected:font-semibold forced-colors:data-[active=true]:outline-2 forced-colors:data-[active=true]:-outline-offset-2"
               [value]="option.value"
               [label]="option.label"
             >
