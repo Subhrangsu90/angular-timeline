@@ -57,7 +57,7 @@
     "prettier": "^3.8.1",
     "shiki": "^4.6.1",
     "tailwindcss": "^4.1.12",
-    "typescript": "~6.0.2",
+    "typescript": "~7.0.2",
     "vitest": "^4.0.8"
   }
 }
