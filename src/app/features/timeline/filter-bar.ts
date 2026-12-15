@@ -9,30 +9,66 @@ import { emptyFilter, isFiltered, TimelineFilter } from './search';
   imports: [FormField],
   template: `
     <search class="block">
-      <div class="flex flex-wrap items-end gap-x-5 gap-y-4">
-        <label class="grow basis-72">
-          <span class="mb-1 block font-semibold">Search for a feature, code or version</span>
-          <input #text type="search" autocomplete="off" class="field" [formField]="form.text" />
+      <!-- In one line on a wide screen. The box of options is narrower below that. -->
+      <div
+        class="grid items-end gap-x-6 gap-y-4 max-sm:gap-y-3 sm:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-[minmax(0,1fr)_260px_auto]"
+      >
+        <label class="min-w-0">
+          <span class="mb-1.5 block text-[15px]/5 font-semibold"
+            >Search for a feature, code or version</span
+          >
+          <span class="relative block">
+            <svg
+              class="pointer-events-none absolute top-3.5 left-3.5 icon text-muted"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="m13.2 13.2 3.8 3.8" />
+            </svg>
+            <!-- The placeholder shows the three kinds of search. The label above stays. -->
+            <input
+              #text
+              type="search"
+              autocomplete="off"
+              placeholder="Try signals, @if or 17"
+              class="field pl-11"
+              [formField]="form.text"
+            />
+          </span>
         </label>
-        <label class="grow basis-56 sm:grow-0">
-          <span class="mb-1 block font-semibold">Part of Angular</span>
-          <select class="field" [formField]="form.category">
-            <option value="">All parts</option>
-            @for (category of categories; track category.id) {
-              <option [value]="category.id">{{ category.name }}</option>
-            }
-          </select>
+        <label class="min-w-0">
+          <span class="mb-1.5 block text-[15px]/5 font-semibold">Part of Angular</span>
+          <span class="relative block">
+            <select class="field-select" [formField]="form.category">
+              <option value="">All parts</option>
+              @for (category of categories; track category.id) {
+                <option [value]="category.id">{{ category.name }}</option>
+              }
+            </select>
+            <svg
+              class="pointer-events-none absolute top-3.5 right-3 icon text-muted"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+            >
+              <path d="m5 8 5 5 5-5" />
+            </svg>
+          </span>
         </label>
-        <label class="flex min-h-11 items-center gap-2">
-          <input type="checkbox" class="size-5 accent-focus" [formField]="form.unstable" />
+        <label class="flex min-h-12 cursor-pointer items-center gap-2.5">
+          <input type="checkbox" class="m-0 size-5 accent-focus" [formField]="form.unstable" />
           Only experimental and preview
         </label>
       </div>
 
-      <div class="mt-4 flex min-h-11 flex-wrap items-center gap-x-5 gap-y-2">
+      <!-- Screen readers hear every change. When nothing is found, the page says so below. -->
+      <div
+        class="mt-3 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1 text-sm/5 text-muted"
+        [class.sr-only]="nothingFound()"
+      >
         <p role="status">{{ status() }}</p>
-        @if (isFiltered()) {
-          <button type="button" class="cursor-pointer underline" (click)="clear()">
+        @if (isFiltered() && !nothingFound()) {
+          <button type="button" class="cursor-pointer text-ink underline" (click)="clear()">
             Clear filters
           </button>
         }
@@ -44,6 +80,8 @@ export class FilterBar {
   readonly filter = model.required<TimelineFilter>();
   /** What the search found. Screen readers announce each change. */
   readonly status = input.required<string>();
+  /** The page shows its own message and button then. */
+  readonly nothingFound = input(false);
 
   protected readonly categories = CATEGORIES;
   protected readonly isFiltered = computed(() => isFiltered(this.filter()));
@@ -53,7 +91,8 @@ export class FilterBar {
 
   private readonly textField = viewChild.required<ElementRef<HTMLInputElement>>('text');
 
-  protected clear(): void {
+  /** Public, so the message for a search without results can clear it too. */
+  clear(): void {
     this.filter.set(emptyFilter);
     // The button is about to disappear, and focus must not disappear with it.
     this.textField().nativeElement.focus();

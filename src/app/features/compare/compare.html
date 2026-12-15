@@ -9,19 +9,37 @@
   <div class="mt-8 grid grid-cols-2 gap-4 max-sm:gap-3 sm:grid-cols-[repeat(2,minmax(0,260px))]">
     <label>
       <span class="mb-1.5 block text-[15px]/5 font-semibold">From</span>
-      <select #start class="field" (change)="chooseStart(start.value)">
-        @for (id of startOptions; track id) {
-          <option [value]="id" [selected]="id === range().from">{{ versionName(id) }}</option>
-        }
-      </select>
+      <span class="relative block">
+        <select #start class="field-select" (change)="chooseStart(start.value)">
+          @for (id of startOptions; track id) {
+            <option [value]="id" [selected]="id === range().from">{{ versionName(id) }}</option>
+          }
+        </select>
+        <svg
+          class="pointer-events-none absolute top-3.5 right-3 icon text-muted"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="m5 8 5 5 5-5" />
+        </svg>
+      </span>
     </label>
     <label>
       <span class="mb-1.5 block text-[15px]/5 font-semibold">To</span>
-      <select #end class="field" (change)="chooseEnd(end.value)">
-        @for (id of endOptions(); track id) {
-          <option [value]="id" [selected]="id === range().to">{{ versionName(id) }}</option>
-        }
-      </select>
+      <span class="relative block">
+        <select #end class="field-select" (change)="chooseEnd(end.value)">
+          @for (id of endOptions(); track id) {
+            <option [value]="id" [selected]="id === range().to">{{ versionName(id) }}</option>
+          }
+        </select>
+        <svg
+          class="pointer-events-none absolute top-3.5 right-3 icon text-muted"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="m5 8 5 5 5-5" />
+        </svg>
+      </span>
     </label>
   </div>
 

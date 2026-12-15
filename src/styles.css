@@ -52,16 +52,30 @@
 
 /* Text fields and lists of options. */
 @utility field {
-  min-height: 2.75rem;
+  min-height: 3rem;
   width: 100%;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
   background: var(--color-ground);
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
 
   &:hover {
     border-color: var(--color-ink);
   }
+}
+
+/* A field with a list of options. Put a chevron icon after it, at the right. */
+@utility field-select {
+  @apply field;
+  appearance: none;
+  padding-right: 2.5rem;
 }
 
 /* The page frame: content at most 1200px wide, with a 32px margin, or 16px on a phone. */

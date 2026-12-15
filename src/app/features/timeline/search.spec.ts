@@ -1,6 +1,7 @@
 import { searchIndex } from '../../content/generated/search-index';
 import { SearchEntry, VersionId } from '../../content/models';
 import {
+  describeNothingFound,
   emptyFilter,
   isFiltered,
   isSameFilter,
@@ -124,6 +125,29 @@ describe('search', () => {
 
     expect([...search(entries, ie11)]).toEqual([['13', []]]);
     expect(search(entries, { ...ie11, category: 'tooling' }).size).toBe(0);
+  });
+});
+
+describe('a search without results', () => {
+  it('repeats the search, and suggests the one filter to drop', () => {
+    const hint = (filter: Partial<TimelineFilter>) =>
+      describeNothingFound({ ...emptyFilter, ...filter });
+
+    expect(hint({ text: ' signls ', category: 'forms' })).toEqual({
+      title: 'Nothing found for “signls”',
+      hint: 'Try a shorter word, or search in all parts of Angular.',
+    });
+    expect(hint({ text: 'signls', unstable: true }).hint).toBe(
+      'Try a shorter word, or include stable features.',
+    );
+    expect(hint({ text: 'signls', category: 'forms', unstable: true }).hint).toBe(
+      'Try a shorter word, or fewer filters.',
+    );
+    expect(hint({ text: 'signls' }).hint).toBe('Try a shorter word, or a different one.');
+    expect(hint({ category: 'forms', unstable: true })).toEqual({
+      title: 'Nothing found',
+      hint: 'Try fewer filters.',
+    });
   });
 });
 

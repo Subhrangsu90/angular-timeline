@@ -180,10 +180,27 @@ describe('App', () => {
   });
 
   it('says so when a search finds nothing', async () => {
-    const { element } = await open('/?q=xyzzy');
+    const { element, fixture, router } = await open('/?q=xyzzy&category=forms');
+    const buttons = () =>
+      [...element.querySelectorAll<HTMLButtonElement>('main button')].filter(
+        (button) => button.textContent?.trim() === 'Clear filters',
+      );
 
-    expect(element.querySelector('search [role="status"]')?.textContent).toContain('Nothing found');
+    expect(element.querySelector('search [role="status"]')?.textContent).toBe(
+      'Nothing found for “xyzzy”. Try a shorter word, or search in all parts of Angular.',
+    );
+    expect(element.querySelector('main h2')?.textContent?.trim()).toBe('Nothing found for “xyzzy”');
     expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(0);
+    // One button, below the message.
+    expect(buttons()).toHaveLength(1);
+    expect(buttons()[0].closest('search')).toBeNull();
+
+    buttons()[0].click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/');
+    expect(document.activeElement).toBe(element.querySelector('input[type="search"]'));
+    expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(21);
   });
 
   it('shows how a topic changed, step by step', async () => {

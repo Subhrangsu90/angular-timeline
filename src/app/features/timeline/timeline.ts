@@ -8,6 +8,7 @@ import { count } from '../../shared/count';
 import { FilterBar } from './filter-bar';
 import { ResultList } from './result-list';
 import {
+  describeNothingFound,
   isFiltered,
   isSameFilter,
   QueryValue,
@@ -74,6 +75,11 @@ export class Timeline {
     })).filter(({ versions }) => versions.length);
   });
 
+  /** Only once the search has run, so the message doesn’t flash while the index loads. */
+  protected readonly nothingFound = computed(() =>
+    this.results()?.size === 0 ? describeNothingFound(this.filter()) : undefined,
+  );
+
   protected readonly status = computed(() => {
     if (!this.isFiltered()) {
       return '';
@@ -85,8 +91,9 @@ export class Timeline {
     if (!results) {
       return 'Searching…';
     }
-    if (!results.size) {
-      return 'Nothing found. Try a shorter word or fewer filters.';
+    const nothingFound = this.nothingFound();
+    if (nothingFound) {
+      return `${nothingFound.title}. ${nothingFound.hint}`;
     }
     const total = [...results.values()].reduce((sum, { length }) => sum + length, 0);
     const versions = count(results.size, 'version');

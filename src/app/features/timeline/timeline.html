@@ -19,11 +19,27 @@
 }
 
 <div class="page-wrap pt-10">
-  <app-filter-bar class="block" [status]="status()" [(filter)]="filter" />
+  <app-filter-bar
+    #filters
+    class="block"
+    [status]="status()"
+    [nothingFound]="!!nothingFound()"
+    [(filter)]="filter"
+  />
   @if (index.error()) {
-    <button type="button" class="cursor-pointer font-semibold underline" (click)="index.reload()">
+    <button type="button" class="button button-secondary mt-2" (click)="index.reload()">
       Try again
     </button>
+  }
+
+  @if (nothingFound(); as nothing) {
+    <div class="mt-7 border-t border-line py-10">
+      <h2 class="type-subheading">{{ nothing.title }}</h2>
+      <p class="mt-2 mb-5 text-muted">{{ nothing.hint }}</p>
+      <button type="button" class="button button-secondary" (click)="filters.clear()">
+        Clear filters
+      </button>
+    </div>
   }
 
   @for (era of eras(); track era.id) {

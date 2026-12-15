@@ -59,6 +59,25 @@ export function isFiltered(filter: TimelineFilter): boolean {
   return !isSameFilter(filter, emptyFilter);
 }
 
+/** What a search without results says: what was searched for, and the one thing to try next. */
+export function describeNothingFound(filter: TimelineFilter): { title: string; hint: string } {
+  const text = filter.text.trim();
+  const { category, unstable } = filter;
+  let hint: string;
+  if (!text) {
+    hint = 'Try fewer filters.';
+  } else if (category && unstable) {
+    hint = 'Try a shorter word, or fewer filters.';
+  } else if (category) {
+    hint = 'Try a shorter word, or search in all parts of Angular.';
+  } else if (unstable) {
+    hint = 'Try a shorter word, or include stable features.';
+  } else {
+    hint = 'Try a shorter word, or a different one.';
+  }
+  return { title: text ? `Nothing found for “${text}”` : 'Nothing found', hint };
+}
+
 /** Drops the “v” of “v17” and the ends of “signals” and “loading”, so all forms find the same. */
 function toWords(text: string): string[] {
   return text
