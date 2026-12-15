@@ -8,11 +8,27 @@ describe('ThemePicker', () => {
   async function render() {
     const fixture = TestBed.createComponent(ThemePicker);
     await fixture.whenStable();
-    const element: HTMLElement = fixture.nativeElement;
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
     return {
-      fixture,
-      option: (value: string) => element.querySelector<HTMLInputElement>(`[value="${value}"]`)!,
+      button,
+      label: () => button.getAttribute('aria-label'),
+      click: async () => {
+        button.click();
+        await fixture.whenStable();
+      },
     };
+  }
+
+  /** jsdom has no matchMedia, so a system that prefers the dark theme is faked. */
+  function systemPrefersDark() {
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: (query: string) => ({
+        matches: query === '(prefers-color-scheme: dark)',
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }),
+    });
   }
 
   beforeEach(() => {
@@ -20,48 +36,71 @@ describe('ThemePicker', () => {
     root.removeAttribute('data-theme');
   });
 
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    Reflect.deleteProperty(window, 'matchMedia');
+  });
 
-  it('follows the system by default', async () => {
-    const { option } = await render();
+  it('follows a light system by default, and offers the dark theme', async () => {
+    const { label } = await render();
 
-    expect(option('system').checked).toBe(true);
+    expect(label()).toBe('Switch to dark theme');
+    expect(root.hasAttribute('data-theme')).toBe(false);
+  });
+
+  it('follows a dark system, and offers the light theme', async () => {
+    systemPrefersDark();
+    const { label } = await render();
+
+    expect(label()).toBe('Switch to light theme');
   });
 
   it('starts from the stored choice', async () => {
     localStorage.setItem(THEME_STORAGE_KEY, 'dark');
-    const { option } = await render();
+    const { label } = await render();
 
-    expect(option('dark').checked).toBe(true);
+    expect(label()).toBe('Switch to light theme');
   });
 
   it('ignores a stored value it does not know', async () => {
     localStorage.setItem(THEME_STORAGE_KEY, 'sepia');
-    const { option } = await render();
+    const { label } = await render();
 
-    expect(option('system').checked).toBe(true);
+    expect(label()).toBe('Switch to dark theme');
   });
 
-  it('applies and stores a choice, then returns to the system theme', async () => {
-    const { option } = await render();
+  it('applies and stores the other theme, then returns to the system theme', async () => {
+    const { label, click } = await render();
 
-    option('dark').click();
+    await click();
     expect(root.getAttribute('data-theme')).toBe('dark');
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+    expect(label()).toBe('Switch to light theme');
 
-    option('system').click();
+    await click();
     expect(root.hasAttribute('data-theme')).toBe(false);
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('system');
+    expect(label()).toBe('Switch to dark theme');
+  });
+
+  it('switches a dark system to the light theme', async () => {
+    systemPrefersDark();
+    const { click } = await render();
+
+    await click();
+
+    expect(root.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
   });
 
   it('still applies a choice when storage is blocked', async () => {
-    const { option } = await render();
+    const { click } = await render();
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('blocked');
     });
 
-    option('light').click();
+    await click();
 
-    expect(root.getAttribute('data-theme')).toBe('light');
+    expect(root.getAttribute('data-theme')).toBe('dark');
   });
 });

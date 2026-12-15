@@ -33,6 +33,7 @@ export const v9: VersionDetail = {
     'Development and production also used different compilers by default. A mistake in a template could stay hidden until you built the app for production.',
     'Version 8 had a preview of Ivy, a new engine written to replace View Engine.',
   ],
+  highlights: ['ivy', 'strict-templates', 'test-harness'],
   features: [
     {
       id: 'ivy',

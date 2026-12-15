@@ -1,7 +1,16 @@
-import { afterNextRender, DOCUMENT, inject, Service, signal } from '@angular/core';
+import {
+  afterNextRender,
+  computed,
+  DestroyRef,
+  DOCUMENT,
+  inject,
+  Service,
+  signal,
+} from '@angular/core';
 
 export const THEME_PREFERENCES = ['system', 'light', 'dark'] as const;
 export type ThemePreference = (typeof THEME_PREFERENCES)[number];
+export type ColorScheme = Exclude<ThemePreference, 'system'>;
 
 /** The inline script in index.html reads this key too, so the page never flashes the wrong theme. */
 export const THEME_STORAGE_KEY = 'theme';
@@ -11,12 +20,46 @@ export const THEME_STORAGE_KEY = 'theme';
 export class Theme {
   private readonly document = inject(DOCUMENT);
   private readonly current = signal<ThemePreference>('system');
+  private readonly systemDark = signal(false);
 
   readonly preference = this.current.asReadonly();
 
+  /** The theme on the screen now: the reader's choice, or the system's when there is none. */
+  readonly scheme = computed<ColorScheme>(() => {
+    const preference = this.current();
+    if (preference !== 'system') {
+      return preference;
+    }
+    return this.systemDark() ? 'dark' : 'light';
+  });
+
   constructor() {
+    const destroyRef = inject(DestroyRef);
+
     // Prerendered HTML always says "system", so the stored choice is read only after hydration.
-    afterNextRender(() => this.current.set(this.readStored()));
+    afterNextRender(() => {
+      this.current.set(this.readStored());
+
+      // Some environments, such as test DOMs, have no matchMedia.
+      const media = this.document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)');
+      if (!media) {
+        return;
+      }
+      const update = () => this.systemDark.set(media.matches);
+      update();
+      media.addEventListener('change', update);
+      destroyRef.onDestroy(() => media.removeEventListener('change', update));
+    });
+  }
+
+  /**
+   * Switches to the other theme. When that is the system's theme, the page follows the system
+   * again, so two clicks always return to where the reader started.
+   */
+  toggle(): void {
+    const next: ColorScheme = this.scheme() === 'dark' ? 'light' : 'dark';
+    const system: ColorScheme = this.systemDark() ? 'dark' : 'light';
+    this.choose(next === system ? 'system' : next);
   }
 
   choose(preference: ThemePreference): void {

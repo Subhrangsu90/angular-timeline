@@ -38,6 +38,7 @@ export const v18: VersionDetail = {
     'The new control flow and `@defer` from version 17 were still previews.',
     'With server rendering, people saw the page early. But if they clicked before Angular was ready, nothing happened.',
   ],
+  highlights: ['zoneless', 'material-3', 'let'],
   features: [
     {
       id: 'zoneless',

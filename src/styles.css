@@ -17,6 +17,27 @@
   --color-ink: light-dark(#18202f, #eef2f8);
   --color-muted: light-dark(#4c586c, #adb8ca);
   --color-focus: light-dark(#1d5fc4, #8fbaff);
+  /* Hairline between rows. Decoration only, never the only edge of a control. */
+  --color-line: light-dark(#d5dce7, #364359);
+  /* Edge of fields, secondary buttons and checkboxes (3:1 or more on ground). */
+  --color-line-strong: light-dark(#75829a, #7d8ca7);
+  /* Text and icons on an era fill. */
+  --color-on-fill: #ffffff;
+  /* Text on an ink fill, such as the primary button. */
+  --color-on-ink: light-dark(#ffffff, #18202f);
+
+  /* Only these radii exist. The era rail and the version header are square (rounded-none). */
+  --radius-*: initial;
+  --radius-sm: 6px; /* Badges, inline code and small buttons. */
+  --radius-md: 10px; /* Fields, buttons and hovered rows. */
+  --radius-lg: 16px; /* Code blocks and panels. */
+
+  /* Only for what floats above the page, such as menus. The page itself is flat. */
+  --shadow-*: initial;
+  --shadow-popover: 0 12px 32px light-dark(rgb(24 32 47 / 0.18), rgb(0 0 0 / 0.5));
+
+  /* Widest content, without the page margins. */
+  --container-page: 1200px;
 
   --font-sans: 'Archivo', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
@@ -25,16 +46,89 @@
 /* Inline, so the utilities read the --era of the nearest [data-era] element. */
 @theme inline {
   --color-era: var(--era);
+  --color-era-fill: var(--era-fill);
+  --color-era-soft: var(--era-soft);
 }
 
 /* Text fields and lists of options. */
 @utility field {
   min-height: 2.75rem;
   width: 100%;
-  border: 1px solid var(--color-muted);
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
   background: var(--color-ground);
   padding: 0.5rem 0.75rem;
+
+  &:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* The page frame: content at most 1200px wide, with a 32px margin, or 16px on a phone. */
+@utility page-wrap {
+  width: 100%;
+  max-width: calc(var(--container-page) + 4rem);
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @variant max-sm {
+    padding-inline: 1rem;
+  }
+}
+
+/* Type styles from the design system. Archivo Expanded is Archivo stretched to 125%. */
+@utility type-display {
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+
+  @variant max-sm {
+    font-size: 44px;
+  }
+}
+
+@utility type-heading {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+
+  @variant max-sm {
+    font-size: 24px;
+  }
+}
+
+@utility type-subheading {
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+/* The line icons of the design system: a 20px grid, a 1.75px stroke and round ends. */
+@utility icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hides the triangle of a <summary>, for summaries that draw their own chevron. */
+@utility summary-plain {
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer base {
@@ -42,7 +136,17 @@
     color-scheme: light dark;
     /* Stops the layout shifting sideways between short and long pages. */
     scrollbar-gutter: stable;
+    /* Outside any [data-era], the era utilities use the neutral colours. */
     --era: var(--color-ink);
+    --era-fill: var(--color-ink);
+    --era-soft: var(--color-panel);
+  }
+
+  /* Below 960px the version page's contents bar sticks to the top, so a jump leaves room for it. */
+  @media (width < 60rem) {
+    :root {
+      scroll-padding-top: 3.5rem;
+    }
   }
 
   :root[data-theme='light'] {
@@ -67,7 +171,7 @@
 
   :focus-visible {
     outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   /* Focused by script after navigation, not by tabbing, so a ring would only confuse. */
@@ -76,25 +180,36 @@
   }
 
   /* Each era's colour has a reason: AngularJS is retired, Angular 2 shipped with the red shield,
-     and Ivy is green. */
+     and Ivy is green. Each era has three colours: text on the page, a solid fill that is the same
+     in both themes (with on-fill text), and a soft tint for the current or hovered item. */
   [data-era='angularjs'] {
     --era: light-dark(#56627a, #a9b6cc);
+    --era-fill: #56627a;
+    --era-soft: light-dark(#eef1f5, #263145);
   }
 
   [data-era='rewrite'] {
     --era: light-dark(#c3002f, #ff8095);
+    --era-fill: #c3002f;
+    --era-soft: light-dark(#fdeef1, #3a2233);
   }
 
   [data-era='ivy'] {
     --era: light-dark(#17713f, #6fd097);
+    --era-fill: #17713f;
+    --era-soft: light-dark(#e9f5ee, #1b3638);
   }
 
   [data-era='standalone'] {
     --era: light-dark(#1d5fc4, #8fbaff);
+    --era-fill: #1d5fc4;
+    --era-soft: light-dark(#eaf1fc, #1f3354);
   }
 
   [data-era='signals'] {
     --era: light-dark(#8420c4, #d7a3ff);
+    --era-fill: #8420c4;
+    --era-soft: light-dark(#f6edfc, #33284f);
   }
 }
 

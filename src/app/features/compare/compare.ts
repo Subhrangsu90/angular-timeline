@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { VERSION_IDS } from '../../content/models';
 import { loadDetails } from '../../content/version-content';
 import { findVersion, isVersionId, versionName } from '../../content/versions';
+import { EraRail } from '../../core/era-rail';
 import { count } from '../../shared/count';
 import { FeatureStatus } from '../../shared/feature-status';
 import { Prose } from '../../shared/prose';
@@ -12,7 +13,7 @@ import { groupFeatures, readRange, startFrom, VersionRange, versionsIn } from '.
 
 @Component({
   selector: 'app-compare',
-  imports: [ChangesByVersion, FeatureStatus, Prose, RouterLink],
+  imports: [ChangesByVersion, EraRail, FeatureStatus, Prose, RouterLink],
   templateUrl: './compare.html',
 })
 export class Compare {

@@ -28,6 +28,7 @@ export const v13: VersionDetail = {
     'Opening a component from code took two steps and a special object, a factory. Ivy no longer needed it, but the API did.',
     'Each build started from zero, even if only one file was different from yesterday.',
   ],
+  highlights: ['package-format', 'modern-only', 'create-component'],
   features: [
     {
       id: 'create-component',

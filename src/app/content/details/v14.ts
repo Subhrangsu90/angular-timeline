@@ -38,6 +38,7 @@ export const v14: VersionDetail = {
     'Every component had to be in an NgModule. You could not read a component alone and see what it uses.',
     'Guards had to be classes, even if the check was only one line.',
   ],
+  highlights: ['typed-forms', 'standalone', 'inject'],
   features: [
     {
       id: 'typed-forms',

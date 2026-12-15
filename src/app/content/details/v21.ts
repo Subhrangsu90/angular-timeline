@@ -63,6 +63,7 @@ export const v21: VersionDetail = {
     'Tests still ran with Karma, although its own team had stopped the work on it. Vitest was there as an experiment.',
     'Signals were now in components, queries and requests. Forms were the big part that was missing: they still had their own state, next to your signals.',
   ],
+  highlights: ['zoneless', 'signal-forms', 'vitest'],
   features: [
     {
       id: 'zoneless',

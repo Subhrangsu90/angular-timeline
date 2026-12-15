@@ -38,6 +38,7 @@ export const v11: VersionDetail = {
     'In development, every change reloaded the whole page. If you were working on the third step of a form, you had to fill in the first two again.',
     'Ivy was the default for apps, but libraries on npm and the help in your editor still used View Engine.',
   ],
+  highlights: ['hmr', 'font-inlining', 'language-service'],
   features: [
     {
       id: 'font-inlining',

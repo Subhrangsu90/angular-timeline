@@ -17,7 +17,7 @@ const labels: Record<Stability, string> = {
   selector: 'app-stability-badge',
   template: `{{ label() }}`,
   host: {
-    class: 'inline-block rounded-full border border-era px-3 py-0.5 text-sm font-semibold',
+    class: 'inline-block rounded-sm border border-era px-3 py-0.5 text-sm font-semibold',
     '[class.bg-era]': 'isStable()',
     '[class.text-ground]': 'isStable()',
     '[class.text-era]': '!isStable()',

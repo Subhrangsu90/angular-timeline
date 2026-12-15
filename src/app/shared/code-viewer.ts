@@ -20,7 +20,7 @@ const lineBreak: Token = ['plain', '\n'];
   // Whitespace inside <pre> is shown, so the code element is written without any.
   template: `
     <pre
-      class="h-full overflow-x-auto rounded-2xl bg-panel p-4 font-mono text-sm leading-relaxed sm:p-5"
+      class="h-full overflow-x-auto rounded-lg bg-panel p-4 font-mono text-sm leading-relaxed sm:p-5"
       tabindex="0"
       role="group"
       [attr.aria-label]="label()"

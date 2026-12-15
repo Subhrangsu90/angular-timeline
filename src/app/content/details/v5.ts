@@ -23,6 +23,7 @@ export const v5: VersionDetail = {
     'Dates and prices came from the `Intl` code of the browser. Browsers gave different results, and some had no `Intl` at all and needed a large extra file.',
     'Building a small app still took extra options. Angular 5 made the production build do more by itself.',
   ],
+  highlights: ['build-optimizer', 'update-on', 'service-worker'],
   features: [
     {
       id: 'update-on',

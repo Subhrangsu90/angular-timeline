@@ -53,6 +53,7 @@ export const v19: VersionDetail = {
     'Signals were good for values that are already there. For data from a server, or for a value that must start again, people wrote an `effect()` with many steps.',
     'Server rendering had few settings for a single page. But a page that never changes and a page for one user need different things.',
   ],
+  highlights: ['standalone-default', 'incremental-hydration', 'resource'],
   features: [
     {
       id: 'standalone-default',

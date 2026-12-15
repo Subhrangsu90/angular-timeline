@@ -23,6 +23,7 @@ export const v17: VersionDetail = {
     'Loading part of a page later took code: you had to import the component, create it and decide when. Server rendering came from a separate package, and builds ran on Webpack.',
     'Signals had arrived in Angular 16 as a preview. Angular 17 made the core of them stable and moved these other jobs into the framework and its CLI.',
   ],
+  highlights: ['control-flow', 'defer', 'build'],
   features: [
     {
       id: 'control-flow',

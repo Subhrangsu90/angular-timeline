@@ -1,65 +1,73 @@
-<h1
-  tabindex="-1"
-  class="max-w-3xl text-4xl font-extrabold text-balance font-stretch-125% sm:text-5xl"
->
-  How Angular changed, version by version
-</h1>
-<p class="mt-5 max-w-prose text-lg text-muted">
-  What each release introduced, and the problem it was meant to solve.
-</p>
+<div class="page-wrap pt-8">
+  <h1
+    tabindex="-1"
+    class="max-w-3xl text-4xl font-extrabold text-balance font-stretch-125% sm:text-5xl"
+  >
+    How Angular changed, version by version
+  </h1>
+  <p class="mt-5 max-w-prose text-lg text-muted">
+    What each release introduced, and the problem it was meant to solve.
+  </p>
+</div>
 
-<app-filter-bar class="mt-10 block" [status]="status()" [(filter)]="filter" />
-@if (index.error()) {
-  <button type="button" class="cursor-pointer font-semibold underline" (click)="index.reload()">
-    Try again
-  </button>
+@if (!isFiltered()) {
+  <app-era-rail tall class="mt-10" />
 }
 
-@for (era of eras(); track era.id) {
-  <section class="mt-10" [attr.data-era]="era.id" [attr.aria-labelledby]="'era-' + era.id">
-    <h2 [id]="'era-' + era.id" class="text-2xl font-bold text-era">{{ era.name }}</h2>
-    <p class="mt-1 text-muted">{{ era.summary }}</p>
+<div class="page-wrap">
+  <app-filter-bar class="mt-10 block" [status]="status()" [(filter)]="filter" />
+  @if (index.error()) {
+    <button type="button" class="cursor-pointer font-semibold underline" (click)="index.reload()">
+      Try again
+    </button>
+  }
 
-    <ol class="@container mt-5 border-l-8 border-era">
-      @for (version of era.versions; track version.id) {
-        <li>
-          <a
-            class="group grid items-baseline gap-x-4 rounded-r-2xl py-3 pr-4 pl-4 hover:bg-panel @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr_auto] @min-[36rem]:pl-6"
-            [routerLink]="['/version', version.id]"
-          >
-            <span
-              class="text-4xl leading-none font-black text-era tabular-nums font-stretch-125% sm:text-5xl"
-              aria-hidden="true"
-              >{{ version.id }}</span
+  @for (era of eras(); track era.id) {
+    <section class="mt-10" [attr.data-era]="era.id" [attr.aria-labelledby]="'era-' + era.id">
+      <h2 [id]="'era-' + era.id" class="text-2xl font-bold text-era">{{ era.name }}</h2>
+      <p class="mt-1 text-muted">{{ era.summary }}</p>
+
+      <ol class="@container mt-5 border-l-8 border-era">
+        @for (version of era.versions; track version.id) {
+          <li>
+            <a
+              class="group grid items-baseline gap-x-4 rounded-r-md py-3 pr-4 pl-4 hover:bg-panel @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr_auto] @min-[36rem]:pl-6"
+              [routerLink]="['/version', version.id]"
             >
-            <span class="text-lg group-hover:underline">
-              <span class="sr-only">{{ versionName(version.id) }}: </span>{{ version.theme }}
-            </span>
-            <time
-              class="text-sm text-muted @min-[14rem]:col-start-2 @min-[36rem]:col-start-3"
-              [attr.datetime]="version.released"
-              >{{ version.released | date: 'MMMM y' }}</time
-            >
-          </a>
-          @if (version.results?.length && version.results; as results) {
-            <div
-              class="grid gap-x-4 pr-4 pb-5 pl-4 @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr] @min-[36rem]:pl-6"
-            >
-              <app-result-list class="min-w-0 @min-[14rem]:col-start-2" [results]="results" />
-            </div>
-          }
-        </li>
-        @if (!version.results && version.note; as note) {
-          <li
-            class="grid gap-x-4 py-3 pr-4 pl-4 @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr] @min-[36rem]:pl-6"
-          >
-            <p class="max-w-prose text-muted @min-[14rem]:col-start-2">
-              {{ note.text }}
-              <a class="underline" [href]="note.source.url">{{ note.source.title }}</a>
-            </p>
+              <span
+                class="text-4xl leading-none font-black text-era tabular-nums font-stretch-125% sm:text-5xl"
+                aria-hidden="true"
+                >{{ version.id }}</span
+              >
+              <span class="text-lg group-hover:underline">
+                <span class="sr-only">{{ versionName(version.id) }}: </span>{{ version.theme }}
+              </span>
+              <time
+                class="text-sm text-muted @min-[14rem]:col-start-2 @min-[36rem]:col-start-3"
+                [attr.datetime]="version.released"
+                >{{ version.released | date: 'MMMM y' }}</time
+              >
+            </a>
+            @if (version.results?.length && version.results; as results) {
+              <div
+                class="grid gap-x-4 pr-4 pb-5 pl-4 @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr] @min-[36rem]:pl-6"
+              >
+                <app-result-list class="min-w-0 @min-[14rem]:col-start-2" [results]="results" />
+              </div>
+            }
           </li>
+          @if (!version.results && version.note; as note) {
+            <li
+              class="grid gap-x-4 py-3 pr-4 pl-4 @min-[14rem]:grid-cols-[4.5rem_1fr] @min-[36rem]:grid-cols-[7rem_1fr] @min-[36rem]:pl-6"
+            >
+              <p class="max-w-prose text-muted @min-[14rem]:col-start-2">
+                {{ note.text }}
+                <a class="underline" [href]="note.source.url">{{ note.source.title }}</a>
+              </p>
+            </li>
+          }
         }
-      }
-    </ol>
-  </section>
-}
+      </ol>
+    </section>
+  }
+</div>

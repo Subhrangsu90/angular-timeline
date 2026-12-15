@@ -33,6 +33,7 @@ export const v15: VersionDetail = {
     'A component could get shared behaviour only from a base class, and a class can have only one of those.',
     'A new project had many files that most people never opened.',
   ],
+  highlights: ['no-modules', 'host-directives', 'image-stable'],
   features: [
     {
       id: 'no-modules',

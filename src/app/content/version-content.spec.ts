@@ -6,6 +6,7 @@ import { VERSIONS } from './versions';
 /** IDs the version page gives to its own sections. A feature must not reuse one. */
 const pageSections = [
   'background',
+  'highlights',
   'whats-new',
   'small-apis',
   'breaking-changes',
@@ -77,6 +78,14 @@ describe.each(Object.keys(detailLoaders))('content of version %s', (id) => {
     const ids = [...pageSections, ...(await load()).detail.features.map((feature) => feature.id)];
 
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('highlights three different features of this version', async () => {
+    const { highlights, features } = (await load()).detail;
+    const ids = features.map((feature) => feature.id);
+
+    expect(new Set(highlights).size).toBe(3);
+    expect(highlights.filter((id) => !ids.includes(id))).toEqual([]);
   });
 
   it('gives every feature an official source', async () => {

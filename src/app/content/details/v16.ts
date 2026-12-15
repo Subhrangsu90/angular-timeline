@@ -53,6 +53,7 @@ export const v16: VersionDetail = {
     'A page from the server was thrown away in the browser and built again from the start.',
     'State that changes over time was often kept in RxJS. If you subscribed in code, you also had to stop it by hand.',
   ],
+  highlights: ['signals', 'hydration', 'required-inputs'],
   features: [
     {
       id: 'signals',

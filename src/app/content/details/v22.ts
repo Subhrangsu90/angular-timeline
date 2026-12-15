@@ -23,6 +23,7 @@ export const v22: VersionDetail = {
     'Several performance options were also off by default. You added `OnPush` to each component, and turned on Fetch and incremental hydration by hand.',
     'Angular 22 finishes those APIs and turns those options on by default.',
   ],
+  highlights: ['signal-forms', 'on-push', 'async-signals'],
   features: [
     {
       id: 'signal-forms',

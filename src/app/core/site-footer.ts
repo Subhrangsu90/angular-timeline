@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-site-footer',
   template: `
-    <footer class="mx-auto w-full max-w-6xl px-5 py-10 text-sm text-muted sm:px-8">
+    <footer class="page-wrap py-10 text-sm text-muted">
       <p class="max-w-prose">
         An independent guide, not run by the Angular team. Release dates come from the npm registry
         and the official

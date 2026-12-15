@@ -80,7 +80,7 @@ describe('App', () => {
   it('lists every version on the timeline', async () => {
     const { element } = await open('/');
 
-    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
+    expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(21);
   });
 
   it('searches while the visitor types, and keeps the search in the address', async () => {
@@ -119,7 +119,7 @@ describe('App', () => {
 
     expect(router.url).toBe('/');
     expect(document.activeElement).toBe(fields[0]);
-    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
+    expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(21);
   });
 
   it('starts again when the visitor opens the timeline from the menu', async () => {
@@ -131,14 +131,14 @@ describe('App', () => {
     await fixture.whenStable();
 
     expect(element.querySelector<HTMLInputElement>('input[type="search"]')?.value).toBe('');
-    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(21);
+    expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(21);
   });
 
   it('says so when a search finds nothing', async () => {
     const { element } = await open('/?q=xyzzy');
 
     expect(element.querySelector('search [role="status"]')?.textContent).toContain('Nothing found');
-    expect(element.querySelectorAll('main a[href^="/version/"]')).toHaveLength(0);
+    expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(0);
   });
 
   it('shows how a topic changed, step by step', async () => {
@@ -223,10 +223,10 @@ describe('App', () => {
 
   it('tags features that weren’t stable, and says what became of them', async () => {
     const { element } = await open('/version/17');
-    const link = element.querySelector('a[href="/version/17#view-transitions"]');
     const section = (id: string) => element.querySelector(`#${id}`)?.parentElement?.textContent;
 
-    expect(link?.parentElement?.textContent).toContain('Experimental');
+    // Built-in control flow is a highlight of 17. It was a preview, and stable in 18.
+    expect(section('highlights')).toContain('Stable since 18');
     expect(section('view-transitions')).toContain('Experimental in 17');
     expect(section('view-transitions')).toContain('Stable since 22.3');
     expect(section('web-test-runner')).toContain('Removed in 22');
@@ -247,6 +247,63 @@ describe('App', () => {
 
     expect(element.querySelector('#breaking-changes')).not.toBeNull();
     expect(element.querySelector('#deprecations')).toBeNull();
+  });
+
+  it('lists the sections of a version page, with how many items each one has', async () => {
+    const { element } = await open('/version/2');
+    const contents = element.querySelectorAll(
+      'nav[aria-label="On this page"] a, nav[aria-labelledby="contents-title"] a',
+    );
+    const lines = (from: number, to: number) =>
+      [...contents].slice(from, to).map((link) => link.textContent?.replace(/\s+/g, ' ').trim());
+
+    // The bar for narrow screens and the list next to the content have the same links.
+    // Version 2 has no deprecations, so that section isn't listed.
+    expect(contents).toHaveLength(14);
+    expect(lines(0, 7)).toEqual([
+      'Before this release',
+      'Highlights',
+      'All features , 13',
+      'Smaller unstable APIs , 12',
+      'Breaking changes , 1',
+      'How to upgrade',
+      'Sources',
+    ]);
+    expect(lines(7, 14)).toEqual(lines(0, 7));
+    expect(contents[2].getAttribute('href')).toBe('/version/2#whats-new');
+  });
+
+  it('shows three highlights, each with two sentences and a link to the feature', async () => {
+    const { element } = await open('/version/21');
+    const items = element.querySelectorAll('#highlights + * li');
+
+    expect([...items].map((item) => item.querySelector('a')?.getAttribute('href'))).toEqual([
+      '/version/21#zoneless',
+      '/version/21#signal-forms',
+      '/version/21#vitest',
+    ]);
+    expect(items[0].querySelector('p:last-child')?.textContent?.trim()).toBe(
+      'Angular now works without Zone.js from the start. A new app does not even install it.',
+    );
+  });
+
+  it('groups the features by part of Angular, with only the first group open', async () => {
+    const { element } = await open('/version/21');
+    const groups = [...element.querySelectorAll<HTMLDetailsElement>('#whats-new ~ * details')];
+    const summary = (group: HTMLDetailsElement) =>
+      group.querySelector('summary')?.textContent?.replace(/\s+/g, ' ').trim();
+
+    expect(summary(groups[0])).toBe('Components 4 features');
+    expect(groups.map((group) => group.open)).toEqual(groups.map((_, i) => i === 0));
+    expect(element.querySelectorAll('#whats-new ~ * h3[id]')).toHaveLength(36);
+  });
+
+  it('opens the group of a feature that a link points to', async () => {
+    const { element } = await open('/version/21#signal-forms');
+    const group = element.querySelector('#signal-forms')?.closest('details');
+
+    expect(group?.open).toBe(true);
+    expect(group?.querySelector('summary')?.textContent).toContain('Forms');
   });
 
   it('says so when the full story isn’t written', async () => {
@@ -278,11 +335,47 @@ describe('App', () => {
     expect(document.activeElement).toBe(heading());
   });
 
-  it('skips to the content', async () => {
-    const { element } = await open('/');
+  it('skips to the content, past the era rail', async () => {
+    const { element, heading } = await open('/version/17');
 
     element.querySelector<HTMLAnchorElement>('a[href="#main"]')?.click();
 
-    expect(document.activeElement).toBe(element.querySelector('main'));
+    expect(document.activeElement).toBe(heading());
+  });
+
+  it('opens the timeline with the tall era rail', async () => {
+    const { element } = await open('/');
+    const rail = element.querySelector('nav[aria-label="All versions"]');
+
+    expect(rail?.querySelectorAll('.name b')).toHaveLength(5);
+    expect(rail?.querySelectorAll('a')).toHaveLength(21);
+  });
+
+  it('hides the tall era rail during a search', async () => {
+    const { element } = await open('/?q=signals');
+
+    expect(element.querySelector('nav[aria-label="All versions"]')).toBeNull();
+  });
+
+  it('marks the open version on the era rail', async () => {
+    const { element } = await open('/version/17');
+    const current = element.querySelectorAll('nav[aria-label="All versions"] [aria-current]');
+
+    expect([...current].map((link) => link.getAttribute('aria-label'))).toEqual(['Angular 17']);
+  });
+
+  it('shows the comparison on the era rail', async () => {
+    const { element } = await open('/compare?from=14&to=17');
+    const rail = element.querySelector('nav[aria-label^="All versions"]')!;
+
+    expect(rail.getAttribute('aria-label')).toBe(
+      'All versions. Comparing Angular 14 with Angular 17',
+    );
+    expect(rail.querySelector('.is-from')?.textContent).toBe('14');
+    expect([...rail.querySelectorAll('.is-in')].map((link) => link.textContent)).toEqual([
+      '15',
+      '16',
+      '17',
+    ]);
   });
 });

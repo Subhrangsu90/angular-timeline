@@ -23,6 +23,7 @@ export const v4: VersionDetail = {
     'Templates had a condition but no “else”. You wrote the condition twice, once the right way round and once reversed.',
     'Angular 4 works with most Angular 2 code. The version jumped from 2 to 4 because the router package already had a number 3.',
   ],
+  highlights: ['view-engine', 'ng-if-else', 'http-client'],
   features: [
     {
       id: 'ng-if-else',

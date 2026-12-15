@@ -33,6 +33,7 @@ export const v6: VersionDetail = {
     'A module listed its services, so every service was in the bundle, used or not. The build could not see which ones were safe to leave out.',
     'From version 6 on, the framework, the CLI and Angular Material share one version number and come out together.',
   ],
+  highlights: ['ng-update', 'provided-in', 'elements'],
   features: [
     {
       id: 'provided-in',

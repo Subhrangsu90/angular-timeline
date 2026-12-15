@@ -16,7 +16,7 @@ import { SourceList } from '../../shared/source-list';
         Focusable, so a link to the feature also moves keyboard focus here. The padding leaves room
         above the text after the jump.
       -->
-      <h3 class="pt-6 text-2xl font-bold" tabindex="-1" [id]="feature().id">
+      <h3 class="pt-6 type-subheading" tabindex="-1" [id]="feature().id">
         {{ feature().title }}
       </h3>
       <p class="mt-3"><app-feature-status [status]="feature()" /></p>

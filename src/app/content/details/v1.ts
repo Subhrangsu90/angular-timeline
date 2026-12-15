@@ -23,6 +23,7 @@ export const v1: VersionDetail = {
     'Template libraries helped in one direction only. They merged data into HTML once. After that, your own code had to keep the page and the data in step.',
     'AngularJS 1.0 came out in June 2012. This page covers the whole 1.x series, up to 1.8 in 2020.',
   ],
+  highlights: ['two-way-binding', 'directives', 'dependency-injection'],
   features: [
     {
       id: 'two-way-binding',

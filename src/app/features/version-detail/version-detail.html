@@ -1,132 +1,154 @@
+<app-era-rail [current]="version()?.id" />
 @if (version(); as version) {
   <article [attr.data-era]="version.era">
-    <header class="border-l-8 border-era pl-5 sm:pl-8">
-      <h1
-        tabindex="-1"
-        class="text-4xl font-black text-balance text-era font-stretch-125% sm:text-7xl"
-      >
-        {{ versionName(version.id) }}
-      </h1>
-      <p class="mt-4 max-w-prose text-xl">{{ version.theme }}</p>
-      <p class="mt-2 text-muted">
-        Released
-        <time [attr.datetime]="version.released">{{ version.released | date: 'd MMMM y' }}</time>
-        in the {{ era()?.name }} era
-      </p>
+    <!-- The version header: a block of the era's colour, square and as wide as the window. -->
+    <header class="bg-era-fill text-on-fill">
+      <div class="page-wrap pt-14 pb-12 max-sm:pt-8 max-sm:pb-7">
+        <h1 tabindex="-1" class="type-display">{{ versionName(version.id) }}</h1>
+        <p
+          class="mt-4 max-w-[46ch] text-xl/[30px] text-balance max-sm:mt-2.5 max-sm:text-lg/[26px]"
+        >
+          {{ version.theme }}
+        </p>
+        <p class="mt-2 text-sm">
+          Released
+          <time [attr.datetime]="version.released">{{ version.released | date: 'd MMMM y' }}</time>
+          in the {{ era()?.name }} era
+        </p>
+      </div>
     </header>
 
     @if (content(); as content) {
-      <section class="mt-14" aria-labelledby="background">
-        <h2 id="background" class="text-3xl font-extrabold font-stretch-125%">
-          Before this release
-        </h2>
-        @for (paragraph of content.detail.background; track $index) {
-          <p class="mt-4 max-w-prose text-lg"><app-prose [text]="paragraph" /></p>
-        }
-      </section>
+      <app-contents
+        bar
+        class="sticky top-0 z-10 min-[60rem]:hidden"
+        [sections]="sections()"
+        [current]="currentSection()"
+      />
 
-      <section class="mt-16" aria-labelledby="whats-new">
-        <h2 id="whats-new" class="text-3xl font-extrabold font-stretch-125%">What’s new</h2>
-        <ul class="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-2">
-          @for (feature of content.detail.features; track feature.id) {
-            <li class="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <a class="underline" [routerLink]="[]" [fragment]="feature.id">{{ feature.title }}</a>
-              @if (feature.stability !== 'stable') {
-                <app-stability-badge [stability]="feature.stability" />
+      <div
+        class="page-wrap grid pt-12 max-sm:pt-8 min-[60rem]:grid-cols-[232px_minmax(0,1fr)] min-[60rem]:gap-x-16"
+      >
+        <app-contents
+          class="sticky top-6 self-start max-[60rem]:hidden"
+          [sections]="sections()"
+          [current]="currentSection()"
+        />
+
+        <div class="min-w-0 [&>section+section]:mt-18 max-sm:[&>section+section]:mt-14">
+          <section aria-labelledby="background">
+            <h2 id="background" class="type-heading">Before this release</h2>
+            @for (paragraph of content.detail.background; track $index) {
+              <p class="mt-4 max-w-prose text-lg"><app-prose [text]="paragraph" /></p>
+            }
+          </section>
+
+          <section aria-labelledby="highlights">
+            <h2 id="highlights" class="type-heading">Highlights</h2>
+            <app-highlights class="mt-7 block" [features]="highlights()" />
+          </section>
+
+          <section aria-labelledby="whats-new">
+            <h2 id="whats-new" class="type-heading">All features</h2>
+            <div class="mt-7 border-b border-line">
+              @for (group of groups(); track group.id) {
+                <app-feature-group
+                  [name]="group.name"
+                  [features]="group.features"
+                  [snippets]="content.snippets"
+                  [open]="openGroups().has(group.id)"
+                  (openChange)="setGroupOpen(group.id, $event)"
+                />
               }
-            </li>
+            </div>
+            @if (hasUnstableFeatures()) {
+              <p class="mt-6 max-w-prose text-muted">
+                A developer preview works fully, but can still change. An experimental feature can
+                change a lot, or never become stable.
+                <a class="underline" href="https://angular.dev/reference/releases#developer-preview"
+                  >How Angular defines these labels</a
+                >
+              </p>
+            }
+          </section>
+
+          @if (content.detail.smallApis.length) {
+            <section aria-labelledby="small-apis">
+              <h2 id="small-apis" class="type-heading">Smaller unstable APIs</h2>
+              <app-small-api-list class="mt-6 block" [apis]="content.detail.smallApis" />
+            </section>
           }
-        </ul>
-        @if (hasUnstableFeatures()) {
-          <p class="mt-5 max-w-prose text-muted">
-            A developer preview works fully, but can still change. An experimental feature can
-            change a lot, or never become stable.
-            <a class="underline" href="https://angular.dev/reference/releases#developer-preview"
-              >How Angular defines these labels</a
-            >
-          </p>
-        }
-        @for (feature of content.detail.features; track feature.id) {
-          <app-feature-section
-            class="mt-8 block"
-            [feature]="feature"
-            [snippets]="content.snippets"
-          />
-        }
-      </section>
 
-      @if (content.detail.smallApis.length) {
-        <section class="mt-20" aria-labelledby="small-apis">
-          <h2 id="small-apis" class="text-3xl font-extrabold font-stretch-125%">
-            Smaller unstable APIs
-          </h2>
-          <app-small-api-list class="mt-6 block" [apis]="content.detail.smallApis" />
-        </section>
-      }
+          @if (content.detail.breakingChanges.length) {
+            <section aria-labelledby="breaking-changes">
+              <h2 id="breaking-changes" class="type-heading">Breaking changes</h2>
+              <app-change-list class="mt-6 block" [changes]="content.detail.breakingChanges" />
+            </section>
+          }
 
-      @if (content.detail.breakingChanges.length) {
-        <section class="mt-20" aria-labelledby="breaking-changes">
-          <h2 id="breaking-changes" class="text-3xl font-extrabold font-stretch-125%">
-            Breaking changes
-          </h2>
-          <app-change-list class="mt-6 block" [changes]="content.detail.breakingChanges" />
-        </section>
-      }
+          @if (content.detail.deprecations.length) {
+            <section aria-labelledby="deprecations">
+              <h2 id="deprecations" class="type-heading">Deprecated</h2>
+              <app-change-list class="mt-6 block" [changes]="content.detail.deprecations" />
+            </section>
+          }
 
-      @if (content.detail.deprecations.length) {
-        <section class="mt-16" aria-labelledby="deprecations">
-          <h2 id="deprecations" class="text-3xl font-extrabold font-stretch-125%">Deprecated</h2>
-          <app-change-list class="mt-6 block" [changes]="content.detail.deprecations" />
-        </section>
-      }
+          <section aria-labelledby="upgrade">
+            <h2 id="upgrade" class="type-heading">How to upgrade</h2>
+            <p class="mt-4 max-w-prose"><app-prose [text]="content.detail.upgrade.summary" /></p>
+            @if (content.detail.upgrade.command; as command) {
+              <p class="mt-4 rounded-lg bg-panel p-4 sm:p-5">
+                <code class="font-mono text-sm">{{ command }}</code>
+              </p>
+            }
+            <p class="mt-4">
+              <a class="underline" [href]="content.detail.upgrade.guide.url">{{
+                content.detail.upgrade.guide.title
+              }}</a>
+            </p>
+          </section>
 
-      <section class="mt-16" aria-labelledby="upgrade">
-        <h2 id="upgrade" class="text-3xl font-extrabold font-stretch-125%">How to upgrade</h2>
-        <p class="mt-4 max-w-prose"><app-prose [text]="content.detail.upgrade.summary" /></p>
-        @if (content.detail.upgrade.command; as command) {
-          <p class="mt-4 rounded-2xl bg-panel p-4 sm:p-5">
-            <code class="font-mono text-sm">{{ command }}</code>
-          </p>
-        }
-        <p class="mt-4">
-          <a class="underline" [href]="content.detail.upgrade.guide.url">{{
-            content.detail.upgrade.guide.title
-          }}</a>
-        </p>
-      </section>
+          <section aria-labelledby="sources">
+            <h2 id="sources" class="type-heading">Sources</h2>
+            <app-source-list class="mt-4 block" [sources]="content.detail.sources" />
+          </section>
 
-      <section class="mt-16" aria-labelledby="sources">
-        <h2 id="sources" class="text-3xl font-extrabold font-stretch-125%">Sources</h2>
-        <app-source-list class="mt-4 block" [sources]="content.detail.sources" />
-      </section>
+          <ng-container *ngTemplateOutlet="pager" />
+        </div>
+      </div>
     } @else {
-      <p class="mt-10 max-w-prose rounded-2xl bg-panel p-5">
-        The full story of this version isn’t written yet. Until then, the
-        <a class="underline" routerLink="/">timeline</a> shows where it fits.
-      </p>
+      <div class="page-wrap pt-10">
+        <p class="max-w-prose rounded-lg bg-panel p-5">
+          The full story of this version isn’t written yet. Until then, the
+          <a class="underline" routerLink="/">timeline</a> shows where it fits.
+        </p>
+        <ng-container *ngTemplateOutlet="pager" />
+      </div>
     }
   </article>
 
-  <nav aria-label="Other versions" class="mt-12 flex flex-wrap justify-between gap-6">
-    @if (neighbours().previous; as previous) {
-      <a class="group" [attr.data-era]="previous.era" [routerLink]="['/version', previous.id]">
-        <span class="block text-sm text-muted">Previous version</span>
-        <span class="text-xl font-bold text-era group-hover:underline">{{
-          versionName(previous.id)
-        }}</span>
-      </a>
-    }
-    @if (neighbours().next; as next) {
-      <a
-        class="group ml-auto text-right"
-        [attr.data-era]="next.era"
-        [routerLink]="['/version', next.id]"
-      >
-        <span class="block text-sm text-muted">Next version</span>
-        <span class="text-xl font-bold text-era group-hover:underline">{{
-          versionName(next.id)
-        }}</span>
-      </a>
-    }
-  </nav>
+  <ng-template #pager>
+    <nav aria-label="Other versions" class="mt-16 flex flex-wrap justify-between gap-6">
+      @if (neighbours().previous; as previous) {
+        <a class="group" [attr.data-era]="previous.era" [routerLink]="['/version', previous.id]">
+          <span class="block text-sm text-muted">Previous version</span>
+          <span class="text-xl font-bold text-era group-hover:underline">{{
+            versionName(previous.id)
+          }}</span>
+        </a>
+      }
+      @if (neighbours().next; as next) {
+        <a
+          class="group ml-auto text-right"
+          [attr.data-era]="next.era"
+          [routerLink]="['/version', next.id]"
+        >
+          <span class="block text-sm text-muted">Next version</span>
+          <span class="text-xl font-bold text-era group-hover:underline">{{
+            versionName(next.id)
+          }}</span>
+        </a>
+      }
+    </nav>
+  </ng-template>
 }

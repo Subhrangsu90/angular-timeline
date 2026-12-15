@@ -28,6 +28,7 @@ export const v2: VersionDetail = {
     'AngularJS found changes by comparing every watched expression with its previous value. If your code ran outside AngularJS, you had to call `$scope.$apply()` yourself or the page stayed out of date.',
     'Angular 2 did not extend that design. It is a separate framework with its own way to build components, inject services and detect changes. From here on, “AngularJS” means 1.x and “Angular” means everything after it.',
   ],
+  highlights: ['components', 'change-detection', 'ngmodule'],
   features: [
     {
       id: 'components',

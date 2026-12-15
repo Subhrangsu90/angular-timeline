@@ -28,6 +28,7 @@ export const v12: VersionDetail = {
     'New projects started with loose settings. You had to know about `--strict` and `--prod`, and an app built without `--prod` was large and slow.',
     'Templates knew fewer JavaScript features than the code next to them.',
   ],
+  highlights: ['production-default', 'strict-default', 'nullish'],
   features: [
     {
       id: 'nullish',

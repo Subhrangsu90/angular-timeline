@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ERAS, VERSIONS, versionName } from '../../content/versions';
+import { EraRail } from '../../core/era-rail';
 import { count } from '../../shared/count';
 import { FilterBar } from './filter-bar';
 import { ResultList } from './result-list';
@@ -17,7 +18,7 @@ import {
 
 @Component({
   selector: 'app-timeline',
-  imports: [DatePipe, FilterBar, ResultList, RouterLink],
+  imports: [DatePipe, EraRail, FilterBar, ResultList, RouterLink],
   templateUrl: './timeline.html',
 })
 export class Timeline {
@@ -36,7 +37,7 @@ export class Timeline {
     computation: (urlFilter, previous) =>
       previous && isSameFilter(urlFilter, previous.value) ? previous.value : urlFilter,
   });
-  private readonly isFiltered = computed(() => isFiltered(this.filter()));
+  protected readonly isFiltered = computed(() => isFiltered(this.filter()));
 
   /** The index is loaded when somebody searches, because most visits don’t need it. */
   protected readonly index = resource({

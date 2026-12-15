@@ -58,6 +58,7 @@ export const v20: VersionDetail = {
     'Version 19 brought incremental hydration and a render mode for each page. Both were a preview too.',
     'A component made in code did not have the same comfort as a component in a template. You had to set each input and listen to each output yourself.',
   ],
+  highlights: ['stable-signals', 'zoneless', 'incremental-hydration'],
   features: [
     {
       id: 'stable-signals',

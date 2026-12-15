@@ -28,6 +28,7 @@ export const v10: VersionDetail = {
     'New apps still supported many old browsers by default, so most of them were built twice: once for modern and once for old browsers.',
     'Ivy had made strict checks possible, but you had to find and turn on each setting yourself.',
   ],
+  highlights: ['strict', 'modern-browsers', 'commonjs-warning'],
   features: [
     {
       id: 'strict',

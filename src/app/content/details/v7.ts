@@ -18,6 +18,7 @@ export const v7: VersionDetail = {
     'Some common parts of a user interface were still hard to build. A list with thousands of rows made the page slow, and drag and drop needed another library.',
     'The Component Dev Kit, or CDK, is a set of building blocks without a design of their own. Angular 7 filled it with the two parts that were missing most.',
   ],
+  highlights: ['cli-prompts', 'virtual-scroll', 'drag-drop'],
   features: [
     {
       id: 'virtual-scroll',

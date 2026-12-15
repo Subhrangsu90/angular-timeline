@@ -33,6 +33,7 @@ export const v8: VersionDetail = {
     'Every visitor downloaded code written for old browsers. People with a modern browser paid for support that they did not need.',
     'Ivy, the new engine, was almost ready. Version 8 prepared apps for it and let everyone try it.',
   ],
+  highlights: ['differential-loading', 'lazy-import', 'ivy-preview'],
   features: [
     {
       id: 'lazy-import',

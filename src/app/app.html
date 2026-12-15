@@ -1,11 +1,11 @@
 <a
   href="#main"
-  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ground"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-on-ink"
   (click)="skipToContent($event, main)"
   >Skip to content</a
 >
 <app-site-header />
-<main #main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl grow px-5 pt-8 pb-16 sm:px-8">
+<main #main id="main" tabindex="-1" class="grow pb-16">
   <router-outlet />
 </main>
 <app-site-footer />

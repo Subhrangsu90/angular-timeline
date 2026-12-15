@@ -71,6 +71,11 @@ export interface VersionDetail {
   readonly id: VersionId;
   /** Paragraphs that describe the situation before this release. */
   readonly background: readonly string[];
+  /**
+   * The IDs of the three features to know, picked by hand and in the order to show them. The page
+   * shows the first two sentences of each one’s `what`.
+   */
+  readonly highlights: readonly [string, string, string];
   /** Includes every experimental or preview feature that arrived in this version. */
   readonly features: readonly Feature[];
   /** Unstable APIs too small for a feature of their own. */
