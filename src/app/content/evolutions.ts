@@ -303,4 +303,32 @@ export const evolutions: Readonly<Record<TopicId, Evolution>> = {
     today:
       'There is nothing to choose. Ivy compiles every app and every library, both with `ng serve` and with `ng build`.',
   },
+
+  ai: {
+    steps: [
+      {
+        feature: '20/mcp-server',
+        title: 'Your AI tool can ask the CLI',
+        text: '`ng mcp` starts a server that the AI tool in your editor can call. It can search the Angular docs, read the best practices and list your projects, so it no longer depends on what it once learned about older Angular. The server starts as an experiment.',
+      },
+      {
+        feature: '20/ai-config',
+        title: 'Rules in the app itself',
+        text: 'Since 20.2, `ng new` asks which AI tool you use and adds a file with the Angular best practices for it. `ng generate ai-config` adds the same file to an app that you already have, so the tool knows the rules even without the server.',
+      },
+      {
+        version: '21',
+        section: 'small-apis',
+        title: 'Tools that do the work',
+        text: 'The server gets tools that act in your project. `ai_tutor` teaches you Angular step by step in your own code, and since 21.1 your AI tool can build, start and test the app. All of them are still experiments.',
+      },
+      {
+        feature: '22/webmcp',
+        title: 'Tools for agents in the browser',
+        text: 'So far, the tools helped the AI tool in your editor. WebMCP turns this around: your app lists actions, such as reading a cart or sending a form, that an AI agent in the browser may call directly. The proposed standard behind it still changes, and so does this API.',
+      },
+    ],
+    today:
+      'Add the MCP server to your AI tool with `npx -y @angular/cli mcp`, so it reads the docs and best practices of your version and can build and test your app. It is stable since 22. Keep the file from `ng generate ai-config` too, for tools without MCP. Use WebMCP only to try it out while the proposal still changes.',
+  },
 };

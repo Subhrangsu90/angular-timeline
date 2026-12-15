@@ -17,10 +17,11 @@ describe('evolutions', () => {
     expect(steps).toHaveLength(evolutions[id].steps.length);
     expect(steps.length).toBeGreaterThan(2);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    // A deprecation is the only step that can do without an example.
-    expect(steps.filter(({ snippet, anchor }) => !snippet && anchor !== 'deprecations')).toEqual(
-      [],
-    );
+    // Deprecations and smaller APIs have no example on their version page either.
+    const withoutCode = ['deprecations', 'small-apis'];
+    expect(
+      steps.filter(({ snippet, anchor }) => !snippet && !withoutCode.includes(anchor!)),
+    ).toEqual([]);
     expect([...steps.map(({ text }) => text), today].join('').split('`').length % 2).toBe(1);
   });
 

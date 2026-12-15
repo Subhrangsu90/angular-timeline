@@ -155,7 +155,8 @@ export type TopicId =
   | 'http'
   | 'services'
   | 'rendering'
-  | 'compiler';
+  | 'compiler'
+  | 'ai';
 
 /** How one part of Angular changed, as it is written in `evolutions.ts`. */
 export interface Evolution {
@@ -178,7 +179,7 @@ export type EvolutionStep = StepText &
     | {
         readonly version: VersionId;
         /** The section of the version page with more about it. */
-        readonly section?: 'breaking-changes' | 'deprecations';
+        readonly section?: 'small-apis' | 'breaking-changes' | 'deprecations';
         readonly code?: SnippetId;
       }
   );

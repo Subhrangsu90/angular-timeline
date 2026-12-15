@@ -22,6 +22,11 @@ export const TOPICS: readonly Topic[] = [
     summary: 'From the first page built on a server to incremental hydration.',
   },
   { id: 'compiler', title: 'Compiler', summary: 'From the first compiler to Ivy.' },
+  {
+    id: 'ai',
+    title: 'Working with AI',
+    summary: 'From an MCP server in your editor to tools for agents in the browser.',
+  },
 ];
 
 export function findTopic(id: string): Topic | undefined {

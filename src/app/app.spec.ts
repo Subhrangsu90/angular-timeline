@@ -230,6 +230,27 @@ describe('App', () => {
     expect(element.querySelector('#today')).not.toBeNull();
   });
 
+  it('follows working with AI from the MCP server to WebMCP', async () => {
+    const { element } = await open('/features/ai');
+    const steps = [...element.querySelectorAll('app-evolution-step')];
+
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe('Working with AI');
+    expect(element.querySelector('main')?.textContent).toContain(
+      'Changed in versions 20, 21 and 22',
+    );
+    expect(steps.map((step) => step.querySelector('h2')?.textContent?.trim())).toEqual([
+      'Angular 20: Your AI tool can ask the CLI',
+      'Angular 20: Rules in the app itself',
+      'Angular 21: Tools that do the work',
+      'Angular 22: Tools for agents in the browser',
+    ]);
+    expect(steps[0].textContent).toContain('Stable since 22');
+    // A smaller API has no example, and its link opens the list of smaller APIs.
+    expect(steps[2].querySelector('pre')).toBeNull();
+    expect(steps[2].querySelector('a[href="/version/21#small-apis"]')).not.toBeNull();
+    expect(steps[3].querySelector('pre')?.textContent).toContain('provideExperimentalWebMcpTools');
+  });
+
   it('compares two versions from the address', async () => {
     const { element } = await open('/compare?from=14&to=17');
     const headings = (selector: string) =>
@@ -428,7 +449,7 @@ describe('App', () => {
     const forms = element.querySelector('main a[href="/features/forms"]');
     const squares = forms?.querySelectorAll('app-version-path [aria-hidden] [data-era]');
 
-    expect(element.querySelectorAll('main ul a[href^="/features/"]')).toHaveLength(9);
+    expect(element.querySelectorAll('main ul a[href^="/features/"]')).toHaveLength(10);
     expect(forms?.textContent?.replace(/\s+/g, ' ')).toContain(
       'Forms From untyped form groups to Signal Forms. Changed in versions 2, 14, 21 and 22',
     );
