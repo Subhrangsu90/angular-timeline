@@ -1,21 +1,27 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, input, PLATFORM_ID, resource } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { VERSION_IDS } from '../../content/models';
+import { VERSION_IDS, VersionId } from '../../content/models';
 import { loadDetails } from '../../content/version-content';
-import { findVersion, isVersionId, versionName } from '../../content/versions';
+import { findVersion, versionName } from '../../content/versions';
 import { EraRail } from '../../core/era-rail';
 import { Command } from '../../shared/command';
 import { count } from '../../shared/count';
 import { FeatureStatus } from '../../shared/feature-status';
 import { Prose } from '../../shared/prose';
+import { Select, SelectOption } from '../../shared/select';
 import { Step } from '../../shared/step';
 import { ChangesByVersion } from './changes-by-version';
 import { groupFeatures, readRange, startFrom, VersionRange, versionsIn } from './comparison';
 
+const toOption = (id: VersionId): SelectOption<VersionId> => ({
+  value: id,
+  label: versionName(id),
+});
+
 @Component({
   selector: 'app-compare',
-  imports: [ChangesByVersion, Command, EraRail, FeatureStatus, Prose, RouterLink, Step],
+  imports: [ChangesByVersion, Command, EraRail, FeatureStatus, Prose, RouterLink, Select, Step],
   templateUrl: './compare.html',
 })
 export class Compare {
@@ -30,9 +36,9 @@ export class Compare {
   /** The address is the only place that holds the choice. */
   protected readonly range = computed(() => readRange(this.from(), this.to()));
 
-  protected readonly startOptions = VERSION_IDS.slice(0, -1);
+  protected readonly startOptions = VERSION_IDS.slice(0, -1).map(toOption);
   protected readonly endOptions = computed(() =>
-    VERSION_IDS.slice(VERSION_IDS.indexOf(this.range().from) + 1),
+    VERSION_IDS.slice(VERSION_IDS.indexOf(this.range().from) + 1).map(toOption),
   );
 
   protected readonly details = resource({
@@ -82,16 +88,12 @@ export class Compare {
   protected readonly findVersion = findVersion;
   protected readonly versionName = versionName;
 
-  protected chooseStart(value: string): void {
-    if (isVersionId(value)) {
-      this.choose(startFrom(this.range(), value));
-    }
+  protected chooseStart(value: VersionId): void {
+    this.choose(startFrom(this.range(), value));
   }
 
-  protected chooseEnd(value: string): void {
-    if (isVersionId(value)) {
-      this.choose({ from: this.range().from, to: value });
-    }
+  protected chooseEnd(value: VersionId): void {
+    this.choose({ from: this.range().from, to: value });
   }
 
   private choose(queryParams: VersionRange): void {

@@ -1,12 +1,14 @@
 import { Component, computed, ElementRef, input, model, viewChild } from '@angular/core';
 import { debounce, form, FormField } from '@angular/forms/signals';
 import { CATEGORIES } from '../../content/categories';
+import { Category } from '../../content/models';
+import { Select, SelectOption } from '../../shared/select';
 import { emptyFilter, isFiltered, TimelineFilter } from './search';
 
 /** The search field and filters above the timeline. */
 @Component({
   selector: 'app-filter-bar',
-  imports: [FormField],
+  imports: [FormField, Select],
   template: `
     <search class="block">
       <!-- In one line on a wide screen. The box of options is narrower below that. -->
@@ -37,24 +39,7 @@ import { emptyFilter, isFiltered, TimelineFilter } from './search';
             />
           </span>
         </label>
-        <label class="min-w-0">
-          <span class="mb-1.5 block text-[15px]/5 font-semibold">Part of Angular</span>
-          <span class="relative block">
-            <select class="field-select" [formField]="form.category">
-              <option value="">All parts</option>
-              @for (category of categories; track category.id) {
-                <option [value]="category.id">{{ category.name }}</option>
-              }
-            </select>
-            <svg
-              class="pointer-events-none absolute top-3.5 right-3 icon text-muted"
-              viewBox="0 0 20 20"
-              aria-hidden="true"
-            >
-              <path d="m5 8 5 5 5-5" />
-            </svg>
-          </span>
-        </label>
+        <app-select label="Part of Angular" [options]="categories" [formField]="form.category" />
         <label class="flex min-h-12 cursor-pointer items-center gap-2.5">
           <input type="checkbox" class="m-0 size-5 accent-focus" [formField]="form.unstable" />
           Only experimental and preview
@@ -83,7 +68,10 @@ export class FilterBar {
   /** The page shows its own message and button then. */
   readonly nothingFound = input(false);
 
-  protected readonly categories = CATEGORIES;
+  protected readonly categories: readonly SelectOption<Category | ''>[] = [
+    { value: '', label: 'All parts' },
+    ...CATEGORIES.map(({ id, name }) => ({ value: id, label: name })),
+  ];
   protected readonly isFiltered = computed(() => isFiltered(this.filter()));
 
   /** Waits until typing stops, so the results and the announcement don’t change with every key. */

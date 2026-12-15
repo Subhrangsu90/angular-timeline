@@ -34,31 +34,51 @@ describe('BeforeAfter', () => {
     ]);
   });
 
-  it('offers tabs for a phone, with the new code first', async () => {
+  it('offers Aria tabs for a phone, with the new code first', async () => {
     const fixture = TestBed.createComponent(BeforeAfter);
     fixture.componentRef.setInput('title', 'Signals');
     fixture.componentRef.setInput('before', before);
     fixture.componentRef.setInput('after', after);
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
-    const tabs = [...element.querySelectorAll<HTMLInputElement>('fieldset input[type="radio"]')];
+    const list = element.querySelector<HTMLElement>('[role="tablist"]')!;
+    const tabs = [...element.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const state = () =>
+      tabs.map((tab) => [tab.textContent?.trim(), tab.getAttribute('aria-selected')]);
     const hidden = () =>
       [...element.querySelectorAll('app-code-viewer')].map((block) =>
         block.classList.contains('max-sm:hidden'),
       );
 
-    expect(element.querySelector('legend')?.textContent).toBe('Show the code');
-    expect(tabs.map(({ value, checked }) => [value, checked])).toEqual([
-      ['Before', false],
-      ['After', true],
+    expect(list.getAttribute('aria-label')).toBe('Show the code');
+    expect(state()).toEqual([
+      ['Before', 'false'],
+      ['After', 'true'],
     ]);
-    expect(tabs[0].name).toBe(tabs[1].name);
+    // One stop for the Tab key, on the chosen tab.
+    expect(tabs.map((tab) => tab.tabIndex)).toEqual([-1, 0]);
     expect(hidden()).toEqual([true, false]);
 
     tabs[0].click();
     await fixture.whenStable();
-
+    expect(state()[0]).toEqual(['Before', 'true']);
     expect(hidden()).toEqual([false, true]);
+
+    tabs[0].focus();
+    tabs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await fixture.whenStable();
+    expect(state()[1]).toEqual(['After', 'true']);
+    expect(document.activeElement).toBe(tabs[1]);
+    expect(hidden()).toEqual([true, false]);
+  });
+
+  it('never hides a lone example', async () => {
+    const element = await render({ title: 'Signals', after });
+
+    expect(element.querySelector('[role="tablist"]')).toBeNull();
+    expect(element.querySelector('app-code-viewer')?.classList.contains('max-sm:hidden')).toBe(
+      false,
+    );
   });
 
   it('shows one example when there is nothing to compare with', async () => {

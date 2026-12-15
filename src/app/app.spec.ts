@@ -150,9 +150,10 @@ describe('App', () => {
 
   it('opens a search from the address, and clears it', async () => {
     const { element, fixture, router } = await open('/?category=forms&unstable=true');
-    const fields = element.querySelectorAll<HTMLInputElement>('search input, search select');
+    const fields = element.querySelectorAll<HTMLInputElement>('search input');
+    const category = element.querySelector('search [role="combobox"]');
 
-    expect([...fields].map(({ value }) => value)).toContain('forms');
+    expect(category?.textContent?.trim()).toBe('Forms');
     expect(element.querySelector<HTMLInputElement>('[type="checkbox"]')?.checked).toBe(true);
     expect(element.querySelector('main a[href="/version/21#signal-forms"]')).not.toBeNull();
     expect(element.querySelector('main a[href="/version/22#signal-forms"]')).toBeNull();
@@ -262,20 +263,36 @@ describe('App', () => {
 
   it('changes the comparison with the two lists', async () => {
     const { element, fixture, router } = await open('/compare?from=14&to=17');
-    const [from, to] = element.querySelectorAll('select');
-    expect([from.value, to.value]).toEqual(['14', '17']);
+    const [from, to] = element.querySelectorAll<HTMLElement>('[role="combobox"]');
+    const options = () => [...element.querySelectorAll<HTMLElement>('[role="option"]')];
+    const choose = async (field: HTMLElement, name: string) => {
+      field.click();
+      await fixture.whenStable();
+      options()
+        .find((option) => option.textContent?.trim() === name)!
+        .click();
+      await fixture.whenStable();
+    };
+    expect([from, to].map((field) => field.textContent?.trim())).toEqual([
+      'Angular 14',
+      'Angular 17',
+    ]);
 
-    from.value = '19';
-    from.dispatchEvent(new Event('change'));
-    await fixture.whenStable();
+    await choose(from, 'Angular 19');
 
     expect(router.url).toBe('/compare?from=19&to=22');
-    expect([...to.options].map(({ value }) => value)).toEqual(['20', '21', '22']);
-    expect(to.value).toBe('22');
-
-    to.value = '20';
-    to.dispatchEvent(new Event('change'));
+    expect(to.textContent?.trim()).toBe('Angular 22');
+    to.click();
     await fixture.whenStable();
+    expect(options().map((option) => option.textContent?.trim())).toEqual([
+      'Angular 20',
+      'Angular 21',
+      'Angular 22',
+    ]);
+    to.click();
+    await fixture.whenStable();
+
+    await choose(to, 'Angular 20');
 
     expect(router.url).toBe('/compare?from=19&to=20');
     expect(element.querySelector('[role="status"]')?.textContent).toContain(
