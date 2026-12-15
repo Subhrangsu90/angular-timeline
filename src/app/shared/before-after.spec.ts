@@ -34,11 +34,38 @@ describe('BeforeAfter', () => {
     ]);
   });
 
+  it('offers tabs for a phone, with the new code first', async () => {
+    const fixture = TestBed.createComponent(BeforeAfter);
+    fixture.componentRef.setInput('title', 'Signals');
+    fixture.componentRef.setInput('before', before);
+    fixture.componentRef.setInput('after', after);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const tabs = [...element.querySelectorAll<HTMLInputElement>('fieldset input[type="radio"]')];
+    const hidden = () =>
+      [...element.querySelectorAll('app-code-viewer')].map((block) =>
+        block.classList.contains('max-sm:hidden'),
+      );
+
+    expect(element.querySelector('legend')?.textContent).toBe('Show the code');
+    expect(tabs.map(({ value, checked }) => [value, checked])).toEqual([
+      ['Before', false],
+      ['After', true],
+    ]);
+    expect(tabs[0].name).toBe(tabs[1].name);
+    expect(hidden()).toEqual([true, false]);
+
+    tabs[0].click();
+    await fixture.whenStable();
+
+    expect(hidden()).toEqual([false, true]);
+  });
+
   it('shows one example when there is nothing to compare with', async () => {
     const element = await render({ title: 'Signals', after });
 
     expect(element.querySelectorAll('pre').length).toBe(1);
-    expect(element.querySelector('figcaption')?.textContent).toBe('Example');
+    expect(element.querySelector('figcaption')?.textContent?.trim()).toBe('Example');
   });
 
   it('keeps indentation and empty lines, and adds no other whitespace', async () => {

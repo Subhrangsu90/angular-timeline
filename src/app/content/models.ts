@@ -59,8 +59,14 @@ export interface VersionSummary {
   readonly released: string;
   readonly era: EraId;
   readonly theme: string;
-  /** Shown on the timeline after this version, for example to explain a skipped number. */
+  /** Shown on the timeline between this version and the next, for example to explain a skipped number. */
   readonly note?: { readonly text: string; readonly source: Source };
+}
+
+/** How big a release is. Built from the version pages by scripts/content-index.mjs. */
+export interface VersionCounts {
+  readonly features: number;
+  readonly breakingChanges: number;
 }
 
 /**

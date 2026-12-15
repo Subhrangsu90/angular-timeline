@@ -3,18 +3,36 @@
   <article [attr.data-era]="version.era">
     <!-- The version header: a block of the era's colour, square and as wide as the window. -->
     <header class="bg-era-fill text-on-fill">
-      <div class="page-wrap pt-14 pb-12 max-sm:pt-8 max-sm:pb-7">
-        <h1 tabindex="-1" class="type-display">{{ versionName(version.id) }}</h1>
-        <p
-          class="mt-4 max-w-[46ch] text-xl/[30px] text-balance max-sm:mt-2.5 max-sm:text-lg/[26px]"
-        >
-          {{ version.theme }}
-        </p>
-        <p class="mt-2 text-sm">
-          Released
-          <time [attr.datetime]="version.released">{{ version.released | date: 'd MMMM y' }}</time>
-          in the {{ era()?.name }} era
-        </p>
+      <div
+        class="page-wrap grid items-end gap-x-16 gap-y-8 pt-14 pb-12 max-sm:gap-y-6 max-sm:pt-8 max-sm:pb-7 min-[60rem]:grid-cols-[minmax(0,1fr)_minmax(0,420px)]"
+      >
+        <div>
+          <h1 tabindex="-1" class="type-display">{{ versionName(version.id) }}</h1>
+          <p
+            class="mt-4 max-w-[46ch] text-xl/[30px] text-balance max-sm:mt-2.5 max-sm:text-lg/[26px]"
+          >
+            {{ version.theme }}
+          </p>
+          <p class="mt-2 text-sm">
+            Released
+            <time [attr.datetime]="version.released">{{
+              version.released | date: 'd MMMM y'
+            }}</time>
+            in the {{ era()?.name }} era
+          </p>
+        </div>
+        @if (content()?.detail?.upgrade?.command; as command) {
+          <div>
+            <p class="mb-2 text-[15px]/5 font-semibold">
+              @if (neighbours().previous; as previous) {
+                Update from {{ versionName(previous.id) }}
+              } @else {
+                Install
+              }
+            </p>
+            <app-command [command]="command" />
+          </div>
+        }
       </div>
     </header>
 
@@ -82,14 +100,19 @@
           @if (content.detail.breakingChanges.length) {
             <section aria-labelledby="breaking-changes">
               <h2 id="breaking-changes" class="type-heading">Breaking changes</h2>
-              <app-change-list class="mt-6 block" [changes]="content.detail.breakingChanges" />
+              <app-change-list
+                class="mt-7"
+                noun="breaking change"
+                [changes]="content.detail.breakingChanges"
+                [limit]="breakingLimit()"
+              />
             </section>
           }
 
           @if (content.detail.deprecations.length) {
             <section aria-labelledby="deprecations">
               <h2 id="deprecations" class="type-heading">Deprecated</h2>
-              <app-change-list class="mt-6 block" [changes]="content.detail.deprecations" />
+              <app-change-list class="mt-7" [changes]="content.detail.deprecations" />
             </section>
           }
 
@@ -97,9 +120,7 @@
             <h2 id="upgrade" class="type-heading">How to upgrade</h2>
             <p class="mt-4 max-w-prose"><app-prose [text]="content.detail.upgrade.summary" /></p>
             @if (content.detail.upgrade.command; as command) {
-              <p class="mt-4 rounded-lg bg-panel p-4 sm:p-5">
-                <code class="font-mono text-sm">{{ command }}</code>
-              </p>
+              <app-command class="mt-5" [command]="command" />
             }
             <p class="mt-4">
               <a class="underline" [href]="content.detail.upgrade.guide.url">{{

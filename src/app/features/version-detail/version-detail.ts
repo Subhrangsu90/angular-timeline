@@ -8,6 +8,7 @@ import { VersionContent } from '../../content/version-content';
 import { ERAS, findVersion, neighboursOf, versionName } from '../../content/versions';
 import { EraRail } from '../../core/era-rail';
 import { ChangeList } from '../../shared/change-list';
+import { Command } from '../../shared/command';
 import { Prose } from '../../shared/prose';
 import { SourceList } from '../../shared/source-list';
 import { Contents, PageSection, watchCurrentSection } from './contents';
@@ -25,6 +26,7 @@ interface Group {
   selector: 'app-version-detail',
   imports: [
     ChangeList,
+    Command,
     Contents,
     DatePipe,
     EraRail,
@@ -46,6 +48,11 @@ export class VersionDetail {
   readonly content = input<VersionContent | null>(null);
 
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+
+  /** The first five breaking changes, or all of them when a link points to them. */
+  protected readonly breakingLimit = computed(() =>
+    this.fragment() === 'breaking-changes' ? null : 5,
+  );
 
   protected readonly versionName = versionName;
   protected readonly version = computed(() => findVersion(this.id()));

@@ -90,6 +90,19 @@
   }
 }
 
+@utility type-title {
+  font-size: 52px;
+  line-height: 1.06;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+
+  @variant max-sm {
+    font-size: 34px;
+  }
+}
+
 @utility type-heading {
   font-size: 30px;
   line-height: 1.15;
@@ -119,6 +132,43 @@
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/*
+ * Buttons, and links that look like buttons. Always ink, never an era colour, because an era
+ * colour means a time. At most one primary on a page.
+ */
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+@utility button-primary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+
+  &:hover {
+    background: var(--color-muted);
+  }
+}
+
+@utility button-secondary {
+  border-color: var(--color-line-strong);
+
+  &:hover {
+    background: var(--color-panel);
+  }
 }
 
 /* Hides the triangle of a <summary>, for summaries that draw their own chevron. */

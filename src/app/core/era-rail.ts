@@ -54,8 +54,7 @@ const positionOf = (id: VersionId) => VERSIONS.findIndex((version) => version.id
           @if (tall()) {
             <!-- &ngsp; keeps the space, so screen readers say “Rewrite 2016”, not “Rewrite2016”. -->
             <p class="name">
-              <b>{{ era.name }}</b
-              >&ngsp;<span>{{ era.years }}</span>
+              <b>{{ era.name }}</b>&ngsp;<span>{{ era.years }}</span>
             </p>
           }
           <div class="numbers">

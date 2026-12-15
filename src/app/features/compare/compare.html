@@ -1,15 +1,14 @@
 <app-era-rail [range]="range()" />
-<div class="page-wrap pt-8">
-  <h1 tabindex="-1" class="text-4xl font-extrabold font-stretch-125% sm:text-5xl">
-    Compare versions
-  </h1>
-  <p class="mt-5 max-w-prose text-lg text-muted">
+<div class="page-wrap pt-14 max-sm:pt-6">
+  <h1 tabindex="-1" class="type-title">Compare versions</h1>
+  <p class="mt-5 max-w-[60ch] text-xl/[30px] text-pretty text-muted max-sm:text-lg/[27px]">
     Pick two versions and see everything that changed between them.
   </p>
 
-  <div class="mt-8 grid max-w-xl grid-cols-2 gap-5">
+  <!-- A click on the rail above sets “To” as well. These stay for keyboards and screen readers. -->
+  <div class="mt-8 grid grid-cols-2 gap-4 max-sm:gap-3 sm:grid-cols-[repeat(2,minmax(0,260px))]">
     <label>
-      <span class="mb-1 block font-semibold">From</span>
+      <span class="mb-1.5 block text-[15px]/5 font-semibold">From</span>
       <select #start class="field" (change)="chooseStart(start.value)">
         @for (id of startOptions; track id) {
           <option [value]="id" [selected]="id === range().from">{{ versionName(id) }}</option>
@@ -17,7 +16,7 @@
       </select>
     </label>
     <label>
-      <span class="mb-1 block font-semibold">To</span>
+      <span class="mb-1.5 block text-[15px]/5 font-semibold">To</span>
       <select #end class="field" (change)="chooseEnd(end.value)">
         @for (id of endOptions(); track id) {
           <option [value]="id" [selected]="id === range().to">{{ versionName(id) }}</option>
@@ -26,7 +25,7 @@
     </label>
   </div>
 
-  <p role="status" class="mt-6 text-lg">{{ status() }}</p>
+  <p role="status" class="mt-7 text-xl/[30px] max-sm:text-lg/[27px]">{{ status() }}</p>
   @if (details.error()) {
     <button
       type="button"
@@ -81,29 +80,22 @@
         </ul>
       </nav>
 
-      <section class="mt-8" aria-labelledby="upgrade">
-        <h2 id="upgrade" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
-          How to upgrade
-        </h2>
+      <section class="mt-14" aria-labelledby="upgrade">
+        <h2 id="upgrade" tabindex="-1" class="type-heading">How to upgrade</h2>
         @if (comparison.upgrades.length > 1) {
-          <p class="mt-3 max-w-prose text-muted">
+          <p class="mt-3 max-w-[68ch] text-muted">
             Go one version at a time, and test your app after each step.
           </p>
         }
         <ol class="mt-6">
           @for (upgrade of comparison.upgrades; track upgrade.version) {
-            <li
-              class="border-l-8 border-era pb-8 pl-5 sm:pl-8"
-              [attr.data-era]="findVersion(upgrade.version)?.era"
-            >
-              <h3 class="text-xl font-bold text-era">{{ versionName(upgrade.version) }}</h3>
-              <p class="mt-2 max-w-prose"><app-prose [text]="upgrade.summary" /></p>
+            <li app-step [version]="upgrade.version">
+              <h3 class="type-subheading">Update to {{ versionName(upgrade.version) }}</h3>
+              <p class="mt-2.5 max-w-[68ch]"><app-prose [text]="upgrade.summary" /></p>
               @if (upgrade.command; as command) {
-                <p class="mt-3 max-w-prose rounded-lg bg-panel p-4">
-                  <code class="font-mono text-sm wrap-break-word">{{ command }}</code>
-                </p>
+                <app-command class="mt-4 max-w-[68ch]" [command]="command" />
               }
-              <p class="mt-3">
+              <p class="mt-4">
                 <a class="underline" [href]="upgrade.guide.url">{{ upgrade.guide.title }}</a>
               </p>
             </li>
@@ -112,37 +104,23 @@
       </section>
 
       @if (comparison.breakingChanges.length) {
-        <section class="mt-6" aria-labelledby="breaking-changes">
-          <h2
-            id="breaking-changes"
-            tabindex="-1"
-            class="pt-6 text-3xl font-extrabold font-stretch-125%"
-          >
-            Breaking changes
-          </h2>
-          <app-changes-by-version class="mt-6 block" [groups]="comparison.breakingChanges" />
+        <section class="mt-14" aria-labelledby="breaking-changes">
+          <h2 id="breaking-changes" tabindex="-1" class="type-heading">Breaking changes</h2>
+          <app-changes-by-version class="mt-6" [groups]="comparison.breakingChanges" />
         </section>
       }
 
       @if (comparison.deprecations.length) {
-        <section class="mt-6" aria-labelledby="deprecations">
-          <h2
-            id="deprecations"
-            tabindex="-1"
-            class="pt-6 text-3xl font-extrabold font-stretch-125%"
-          >
-            Deprecated
-          </h2>
-          <app-changes-by-version class="mt-6 block" [groups]="comparison.deprecations" />
+        <section class="mt-14" aria-labelledby="deprecations">
+          <h2 id="deprecations" tabindex="-1" class="type-heading">Deprecated</h2>
+          <app-changes-by-version class="mt-6" [groups]="comparison.deprecations" />
         </section>
       }
 
-      <section class="mt-6" aria-labelledby="whats-new">
-        <h2 id="whats-new" tabindex="-1" class="pt-6 text-3xl font-extrabold font-stretch-125%">
-          New features
-        </h2>
+      <section class="mt-14" aria-labelledby="whats-new">
+        <h2 id="whats-new" tabindex="-1" class="type-heading">New features</h2>
         @for (category of comparison.categories; track category.id) {
-          <h3 class="mt-8 text-xl font-bold">{{ category.name }}</h3>
+          <h3 class="mt-8 type-subheading">{{ category.name }}</h3>
           <ul class="mt-3 space-y-3">
             @for (item of category.features; track item.feature) {
               <li

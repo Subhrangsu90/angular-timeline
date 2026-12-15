@@ -1,34 +1,28 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EvolutionStepContent } from '../../content/models';
-import { findVersion, versionName } from '../../content/versions';
+import { versionName } from '../../content/versions';
 import { CodeViewer } from '../../shared/code-viewer';
 import { FeatureStatus } from '../../shared/feature-status';
 import { Prose } from '../../shared/prose';
 
-/** One step of a topic: the version, what changed in it, and how the code looked then. */
+/** What changed in one step of a topic, and how the code looked then. Sits inside a `Step`. */
 @Component({
   selector: 'app-evolution-step',
   imports: [CodeViewer, FeatureStatus, Prose, RouterLink],
   template: `
-    <h2
-      class="pt-6 @min-[14rem]:flex @min-[14rem]:items-baseline @min-[14rem]:gap-x-4"
-      tabindex="-1"
-      [id]="anchor()"
-    >
-      <span class="text-5xl leading-none font-black text-era tabular-nums font-stretch-125%">
-        <span class="sr-only">{{ versionName() }}: </span>
-        <span aria-hidden="true">{{ step().version }}</span>
-      </span>
-      <span class="block min-w-0 text-2xl font-bold">{{ step().title }}</span>
+    <!-- The step shows the version as a number that screen readers skip, so the heading names it. -->
+    <h2 class="type-subheading" tabindex="-1" [id]="anchor()">
+      <span class="sr-only">{{ versionName() }}: </span>{{ step().title }}
     </h2>
     @if (step().status; as status) {
-      <p class="mt-3"><app-feature-status [status]="status" /></p>
+      <p class="mt-2.5"><app-feature-status [status]="status" /></p>
     }
-    <p class="mt-4 max-w-prose"><app-prose [text]="step().text" /></p>
+    <p class="mt-2.5 max-w-[68ch]"><app-prose [text]="step().text" /></p>
     @if (step().snippet; as snippet) {
       <app-code-viewer
-        class="mt-5 block max-w-3xl"
+        class="mt-4 block max-w-3xl"
+        caption="Example"
         [snippet]="snippet"
         [label]="'Example: ' + step().title"
       />
@@ -40,10 +34,7 @@ import { Prose } from '../../shared/prose';
       >
     </p>
   `,
-  host: {
-    class: '@container block border-l-8 border-era pb-8 pl-5 sm:pl-8',
-    '[attr.data-era]': 'era()',
-  },
+  host: { class: 'block' },
 })
 export class EvolutionStep {
   readonly step = input.required<EvolutionStepContent>();
@@ -51,5 +42,4 @@ export class EvolutionStep {
   readonly anchor = input.required<string>();
 
   protected readonly versionName = computed(() => versionName(this.step().version));
-  protected readonly era = computed(() => findVersion(this.step().version)?.era);
 }

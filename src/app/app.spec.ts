@@ -83,6 +83,51 @@ describe('App', () => {
     expect(element.querySelectorAll('main section a[href^="/version/"]')).toHaveLength(21);
   });
 
+  it('lists the newest era and version first', async () => {
+    const { element } = await open('/');
+    const links = [...element.querySelectorAll('main section a[href^="/version/"]')];
+    const eras = [...element.querySelectorAll('main section h2')];
+
+    expect(links.map((link) => link.getAttribute('href')?.slice('/version/'.length))).toEqual([
+      ...['22', '21', '20', '19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '9'],
+      ...['8', '7', '6', '5', '4', '2', '1'],
+    ]);
+    expect(eras.map((heading) => heading.textContent?.trim())).toEqual([
+      'Signals',
+      'Standalone',
+      'Ivy',
+      'Rewrite',
+      'AngularJS',
+    ]);
+  });
+
+  it('says how big each release is, and explains the missing Angular 3 before Angular 2', async () => {
+    const { element } = await open('/');
+    const row = element.querySelector('main section a[href="/version/21"]');
+    const items = [...element.querySelectorAll('section[data-era="rewrite"] li')];
+    const note = items.findIndex((item) => item.textContent?.includes('There is no Angular 3'));
+
+    expect(row?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+      '21Angular 21: Zoneless by default, and the first Signal Forms . 36 features, 18 breaking changes November 2025',
+    );
+    expect(items[note - 1].querySelector('a')?.getAttribute('href')).toBe('/version/4');
+    expect(items[note + 1].querySelector('a')?.getAttribute('href')).toBe('/version/2');
+  });
+
+  it('opens the latest version from the introduction, and hides it during a search', async () => {
+    const { element, fixture, router } = await open('/');
+    const primary = () => element.querySelector('main a.button-primary');
+
+    expect(primary()?.textContent?.trim()).toBe('See what’s new in Angular 22');
+    expect(primary()?.getAttribute('href')).toBe('/version/22');
+
+    await router.navigateByUrl('/?q=signals');
+    await fixture.whenStable();
+
+    expect(primary()).toBeNull();
+    expect(element.querySelector('h1')?.textContent).toContain('How Angular changed');
+  });
+
   it('searches while the visitor types, and keeps the search in the address', async () => {
     const { element, fixture, router } = await open('/');
     const field = element.querySelector<HTMLInputElement>('input[type="search"]')!;
@@ -151,7 +196,15 @@ describe('App', () => {
       'step-3',
       'step-4',
     ]);
-    expect(element.querySelector('nav a[href="/features/forms#step-3"]')).not.toBeNull();
+    expect(steps.map((step) => step.querySelector('h2')?.textContent?.trim())[2]).toBe(
+      'Angular 21: A form around your own data',
+    );
+    expect(element.querySelector('main')?.textContent).toContain(
+      'Changed in versions 2, 14, 21 and 22',
+    );
+    // What to use today comes before the history.
+    const today = element.querySelector('#today')!;
+    expect(today.compareDocumentPosition(steps[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(steps[2].textContent).toContain('Experimental in 21');
     expect(steps[2].textContent).toContain('Stable since 22');
     expect(steps[2].querySelector('pre')?.textContent).toContain('form(this.booking');
@@ -168,6 +221,11 @@ describe('App', () => {
       /^From Angular 14 to Angular 17: \d+ new features, \d+ breaking changes and \d+ deprecations\.$/,
     );
     expect(headings('section[aria-labelledby="upgrade"] h3')).toEqual([
+      'Update to Angular 15',
+      'Update to Angular 16',
+      'Update to Angular 17',
+    ]);
+    expect(headings('section[aria-labelledby="breaking-changes"] h3:not([aria-level])')).toEqual([
       'Angular 15',
       'Angular 16',
       'Angular 17',
@@ -304,6 +362,69 @@ describe('App', () => {
 
     expect(group?.open).toBe(true);
     expect(group?.querySelector('summary')?.textContent).toContain('Forms');
+  });
+
+  it('shows the first five breaking changes, and the rest after a click', async () => {
+    const { element, fixture } = await open('/version/21');
+    const section = element.querySelector('section[aria-labelledby="breaking-changes"]')!;
+    const changes = () => section.querySelectorAll('li h3');
+    const button = section.querySelector<HTMLButtonElement>('button')!;
+
+    expect(changes()).toHaveLength(5);
+    expect(button.textContent?.trim()).toBe('Show all 18 breaking changes');
+
+    button.click();
+    await fixture.whenStable();
+
+    expect(changes()).toHaveLength(18);
+    expect(section.querySelector('button')).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(changes()[5]));
+  });
+
+  it('shows every breaking change when a link points to them', async () => {
+    const { element } = await open('/version/21#breaking-changes');
+    const section = element.querySelector('section[aria-labelledby="breaking-changes"]')!;
+
+    expect(section.querySelectorAll('li h3')).toHaveLength(18);
+    expect(section.querySelector('button')).toBeNull();
+  });
+
+  it('lists each topic with the versions that changed it', async () => {
+    const { element } = await open('/features');
+    const forms = element.querySelector('main a[href="/features/forms"]');
+    const squares = forms?.querySelectorAll('app-version-path [aria-hidden] [data-era]');
+
+    expect(element.querySelectorAll('main ul a[href^="/features/"]')).toHaveLength(9);
+    expect(forms?.textContent?.replace(/\s+/g, ' ')).toContain(
+      'Forms From untyped form groups to Signal Forms. Changed in versions 2, 14, 21 and 22',
+    );
+    expect([...(squares ?? [])].map((square) => square.getAttribute('style'))).toEqual([
+      'grid-column: 2;',
+      'grid-column: 13;',
+      'grid-column: 20;',
+      'grid-column: 21;',
+    ]);
+  });
+
+  it('puts the update command in the version header and in the upgrade section', async () => {
+    const { element } = await open('/version/21');
+    const header = element.querySelector('article > header')!;
+    const commands = [...element.querySelectorAll('app-command code')];
+
+    expect(header.textContent).toContain('Update from Angular 20');
+    expect(header.querySelector('app-command code')?.textContent).toBe(
+      'ng update @angular/core@21 @angular/cli@21',
+    );
+    expect(commands).toHaveLength(2);
+    expect(element.querySelector('section[aria-labelledby="upgrade"] app-command')).not.toBeNull();
+  });
+
+  it('offers to install AngularJS, because there is nothing to update from', async () => {
+    const { element } = await open('/version/1');
+    const header = element.querySelector('article > header')!;
+
+    expect(header.textContent).toContain('Install');
+    expect(header.querySelector('app-command code')?.textContent).toBe('npm install angular@1.8');
   });
 
   it('says so when the full story isn’t written', async () => {

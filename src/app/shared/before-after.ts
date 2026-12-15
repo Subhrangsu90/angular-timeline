@@ -1,22 +1,48 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { Snippet } from '../content/snippet';
 import { CodeViewer } from './code-viewer';
 
-/** Shows how code changed: side by side on wide screens, one above the other on narrow ones. */
+type Label = 'Before' | 'After' | 'Example';
+
+let nextId = 0;
+
+/**
+ * Shows how code changed. Side by side on wide screens. A phone has no room for both, so there two
+ * tabs choose one, and the new code comes first.
+ */
 @Component({
   selector: 'app-before-after',
   imports: [CodeViewer],
   template: `
-    <div class="grid gap-5" [class.lg:grid-cols-2]="examples().length > 1">
+    @if (examples().length > 1) {
+      <fieldset class="mb-2 flex gap-1 sm:hidden">
+        <legend class="sr-only">Show the code</legend>
+        @for (example of examples(); track example.label) {
+          <label
+            class="grid min-h-11 flex-1 cursor-pointer place-items-center rounded-md text-[15px]/5 font-semibold text-muted has-checked:bg-era-soft has-checked:text-era has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+          >
+            <input
+              type="radio"
+              class="sr-only"
+              [name]="name"
+              [value]="example.label"
+              [checked]="shown() === example.label"
+              (change)="shown.set(example.label)"
+            />
+            {{ example.label }}
+          </label>
+        }
+      </fieldset>
+    }
+    <div class="grid gap-4" [class.lg:grid-cols-2]="examples().length > 1">
       @for (example of examples(); track example.label) {
-        <figure class="flex min-w-0 flex-col">
-          <figcaption class="mb-2 font-semibold">{{ example.label }}</figcaption>
-          <app-code-viewer
-            class="block grow"
-            [snippet]="example.snippet"
-            [label]="example.label + ': ' + title()"
-          />
-        </figure>
+        <app-code-viewer
+          class="block min-w-0"
+          [class.max-sm:hidden]="shown() !== example.label"
+          [snippet]="example.snippet"
+          [caption]="example.label"
+          [label]="example.label + ': ' + title()"
+        />
       }
     </div>
   `,
@@ -27,7 +53,12 @@ export class BeforeAfter {
   readonly before = input<Snippet>();
   readonly after = input.required<Snippet>();
 
-  protected readonly examples = computed(() => {
+  /** Only matters on a phone. */
+  protected readonly shown = signal<Label>('After');
+  /** Each pair of tabs needs a name of its own. */
+  protected readonly name = `code-${nextId++}`;
+
+  protected readonly examples = computed((): { label: Label; snippet: Snippet }[] => {
     const before = this.before();
     const after = this.after();
     return before

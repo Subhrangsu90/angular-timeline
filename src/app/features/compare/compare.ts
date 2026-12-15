@@ -5,15 +5,17 @@ import { VERSION_IDS } from '../../content/models';
 import { loadDetails } from '../../content/version-content';
 import { findVersion, isVersionId, versionName } from '../../content/versions';
 import { EraRail } from '../../core/era-rail';
+import { Command } from '../../shared/command';
 import { count } from '../../shared/count';
 import { FeatureStatus } from '../../shared/feature-status';
 import { Prose } from '../../shared/prose';
+import { Step } from '../../shared/step';
 import { ChangesByVersion } from './changes-by-version';
 import { groupFeatures, readRange, startFrom, VersionRange, versionsIn } from './comparison';
 
 @Component({
   selector: 'app-compare',
-  imports: [ChangesByVersion, EraRail, FeatureStatus, Prose, RouterLink],
+  imports: [ChangesByVersion, Command, EraRail, FeatureStatus, Prose, RouterLink, Step],
   templateUrl: './compare.html',
 })
 export class Compare {

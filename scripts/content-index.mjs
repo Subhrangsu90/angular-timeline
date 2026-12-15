@@ -1,5 +1,6 @@
-// Builds two things from the content, so that no page has to load every version page:
+// Builds three things from the content, so that no page has to load every version page:
 // - search-index.ts: one short entry for each feature, small API and change
+// - version-counts.ts: the number of features and breaking changes in each version
 // - evolution-<topic>.ts: the steps of one topic, each with its status and code
 // Runs after highlight.mjs, because it reads the highlighted snippets.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
@@ -126,6 +127,18 @@ await writeFile(
   join(outputDir, 'search-index.ts'),
   `${banner}import type { SearchEntry } from '../models';\n\n` +
     `export const searchIndex: readonly SearchEntry[] = ${JSON.stringify(entries, null, 1)};\n`,
+);
+
+const counts = Object.fromEntries(
+  details.map(({ id, features, breakingChanges }) => [
+    id,
+    { features: features.length, breakingChanges: breakingChanges.length },
+  ]),
+);
+await writeFile(
+  join(outputDir, 'version-counts.ts'),
+  `${banner}import type { VersionCounts, VersionId } from '../models';\n\n` +
+    `export const versionCounts: Readonly<Record<VersionId, VersionCounts>> = ${JSON.stringify(counts, null, 1)};\n`,
 );
 
 const { evolutions } = await load('evolutions.ts');

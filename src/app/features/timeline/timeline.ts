@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { versionCounts } from '../../content/generated/version-counts';
 import { ERAS, VERSIONS, versionName } from '../../content/versions';
 import { EraRail } from '../../core/era-rail';
 import { count } from '../../shared/count';
@@ -15,6 +16,15 @@ import {
   TimelineFilter,
   toQueryParams,
 } from './search';
+
+const NEWEST_ERAS = [...ERAS].reverse();
+const NEWEST_VERSIONS = [...VERSIONS].reverse().map((version) => {
+  const { features, breakingChanges } = versionCounts[version.id];
+  return {
+    ...version,
+    counts: `${count(features, 'feature')}, ${count(breakingChanges, 'breaking change')}`,
+  };
+});
 
 @Component({
   selector: 'app-timeline',
@@ -53,11 +63,12 @@ export class Timeline {
       : undefined,
   );
 
+  /** Newest first, because most visitors want to know about recent releases. */
   protected readonly eras = computed(() => {
     const results = this.results();
-    return ERAS.map((era) => ({
+    return NEWEST_ERAS.map((era) => ({
       ...era,
-      versions: VERSIONS.filter((version) => version.era === era.id)
+      versions: NEWEST_VERSIONS.filter((version) => version.era === era.id)
         .map((version) => ({ ...version, results: results?.get(version.id) }))
         .filter((version) => !results || version.results),
     })).filter(({ versions }) => versions.length);
@@ -82,6 +93,7 @@ export class Timeline {
     return total ? `${count(total, 'result')} in ${versions}` : versions;
   });
 
+  protected readonly latest = VERSIONS[VERSIONS.length - 1];
   protected readonly versionName = versionName;
 
   constructor() {
