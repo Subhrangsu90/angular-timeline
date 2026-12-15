@@ -1,77 +1,86 @@
-# AngularTimeline
+# Angular Timeline
 
-The history of Angular, version by version: what each release introduced, why, and how the code changed. See [docs/PLAN.md](docs/PLAN.md) for the plan and its progress.
+[![CI](https://github.com/Subhrangsu90/angular-timeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Subhrangsu90/angular-timeline/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
-The site is online at <https://angular-timeline.vercel.app>. Vercel publishes every push to `master`.
+How Angular changed, version by version: what each release introduced, why it was needed, and how the code looked before and after.
 
-## Code examples
+**Live site: <https://angular-timeline.vercel.app>**
 
-Code examples are plain files named `content/snippets/v<version>/<name>.<before|after>.<html|ts|js|json|scss|sh>`. After adding or changing one, run:
+[![The Angular Timeline home page: the title “How Angular changed, version by version” above a band of versions 1 to 22, coloured by era](public/share.png)](https://angular-timeline.vercel.app)
 
-```bash
-npm run snippets
-```
+## What's on the site
 
-This highlights the code and writes typed data to `src/app/content/generated`, which is not committed. It also runs on `npm install` and before `npm start`, `npm run build` and `npm test`. If you call `ng` directly, run it yourself first.
+- **Timeline:** every major version from AngularJS to Angular 22, grouped into five eras. You can search it by feature, code or version number, and filter by part of Angular.
+- **Version pages:** what each version introduced and why, with code before and after. They also list the breaking changes, the deprecations and how to upgrade. Experimental and preview features say what happened to them later.
+- **Features:** how one part of Angular changed over the years, such as forms, templates or change detection.
+- **Compare:** everything that changed between any two versions.
 
-## About this project
+Every fact links to an official source, such as a changelog, a guide or a release post.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
+It's for developers who are learning Angular, upgrading an old app, or preparing for an interview.
 
-## Development server
+## Run it locally
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+You need [Node.js](https://nodejs.org) 22.22.3 or later, or 24.15 or later. The [.nvmrc](.nvmrc) file says which version to use.
 
 ```bash
-ng generate component component-name
+git clone https://github.com/Subhrangsu90/angular-timeline.git
+cd angular-timeline
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then open <http://localhost:4200>.
 
-```bash
-ng generate --help
+## Scripts
+
+| Command            | What it does                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm start`        | Starts the development server                                                                                                                                    |
+| `npm test`         | Runs the unit and content tests with Vitest. Add `-- --watch=false` to run them once                                                                             |
+| `npm run build`    | Prerenders every page to `dist/angular-timeline/browser`, with the 404 page, the sitemap and `robots.txt`                                                        |
+| `npm run a11y`     | Checks every built page with axe, at phone and desktop widths, in light and dark. Run `npm run build` first. `npm run a11y -- version/17` checks only some pages |
+| `npm run snippets` | Highlights the code examples and builds the search index. It runs by itself before `start`, `build` and `test`                                                   |
+
+The accessibility check needs a Chromium browser. It uses Playwright's Chromium if it's installed (`npx playwright install chromium`). Otherwise it uses Edge or Chrome.
+
+## How it's built
+
+- [Angular 22](https://angular.dev) without Zone.js, with signals and standalone components
+- Every page is prerendered to static HTML, then hydrated in the browser
+- [Tailwind CSS 4](https://tailwindcss.com) and [Angular Aria](https://www.npmjs.com/package/@angular/aria) for the selects and tabs
+- [Shiki](https://shiki.style) highlights the code when the site is built, so no highlighter runs in the browser
+- [Vitest](https://vitest.dev) for tests and [axe](https://github.com/dequelabs/axe-core) with [Playwright](https://playwright.dev) for accessibility
+- Hosted on [Vercel](https://vercel.com), which publishes every push to `master`
+
+```text
+content/snippets/       Code examples, one file for each side: v17/defer.before.ts, v17/defer.after.html
+src/app/content/        The history itself: versions, features, topics and sources
+src/app/core/           Layout, navigation, page titles and the era rail
+src/app/features/       One folder for each page: timeline, version detail, features, compare
+src/app/shared/         Small parts used on several pages: code viewer, select, status tags
+scripts/                Build steps and the accessibility check
+docs/PLAN.md            The plan, the data model and the quality checks
 ```
 
-## Building
+## Accessibility
 
-To build the site run:
+The site must meet WCAG 2.2 AA. axe finds no problems on any page, in either theme, at 390 and 1280 pixels wide. Everything works by keyboard. Pages work from 320 pixels wide, and in Windows high-contrast mode.
 
-```bash
-npm run build
-```
+If something doesn't work with your keyboard, screen reader or other assistive technology, please [open an issue](https://github.com/Subhrangsu90/angular-timeline/issues/new/choose). We treat that as a bug.
 
-This writes every page as a static file to `dist/angular-timeline/browser`, and adds the 404 page, the sitemap and `robots.txt`. Calling `ng build` directly leaves those three out.
+## Contributing
 
-If the address of the site changes, change it in `src/app/core/page-metadata.ts`.
+Corrections are the most useful help, especially a wrong date, a missing feature, or a code example that wouldn't compile in its version. Read [CONTRIBUTING.md](CONTRIBUTING.md) to see how the content is organised and which checks must pass.
 
-## Running unit tests
+Everyone who takes part agrees to the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## License
 
-```bash
-ng test
-```
+- The code, including the code examples, is under the [MIT License](LICENSE).
+- The written history is under [CC BY 4.0](LICENSE-CONTENT). You can reuse it if you give credit.
+- The Archivo font is under the [SIL Open Font License](public/fonts/archivo-LICENSE.txt).
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Angular is a trademark of Google LLC. This project isn't affiliated with or endorsed by Google or the Angular team.

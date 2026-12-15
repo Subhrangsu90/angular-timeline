@@ -1,0 +1,52 @@
+name: Bug
+description: Something on the site doesn't work, looks broken, or can't be used with a keyboard or assistive technology.
+title: 'fix: '
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://angular-timeline.vercel.app/compare?from=14&to=17
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the page on a phone
+        2. Open the "On this page" menu
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Add a screenshot if it helps.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device and assistive technology
+      placeholder: Safari 19 on iPhone, with VoiceOver
+    validations:
+      required: true
+  - type: dropdown
+    id: accessibility
+    attributes:
+      label: Is this an accessibility problem?
+      options:
+        - 'No'
+        - 'Yes'
+        - Not sure
+    validations:
+      required: true

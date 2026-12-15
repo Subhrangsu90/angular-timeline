@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/Subhrangsu90/angular-timeline/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Questions about Angular itself
+    url: https://github.com/angular/angular/discussions
+    about: This site only tells the history. For help with Angular, ask the Angular community.

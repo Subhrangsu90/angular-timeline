@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Angular packages must move together.
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*']
+      tooling:
+        patterns:
+          [
+            'tailwindcss',
+            '@tailwindcss/*',
+            'postcss',
+            'vitest',
+            'jsdom',
+            'prettier',
+            'shiki',
+            'typescript',
+          ]
+      a11y-checks:
+        patterns: ['playwright', '@axe-core/*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

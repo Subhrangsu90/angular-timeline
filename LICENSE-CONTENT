@@ -1,0 +1,30 @@
+Angular Timeline content license
+
+Copyright (c) 2026 Subhrangsu Bera
+
+The written history of Angular in this repository is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+This covers the text in these files:
+
+  - src/app/content/versions.ts
+  - src/app/content/evolutions.ts
+  - src/app/content/topics.ts
+  - src/app/content/categories.ts
+  - src/app/content/details/
+
+You may share and adapt it for any purpose, as long as you give credit, link
+to the license and say if you changed it. For example:
+
+  "Based on Angular Timeline (https://angular-timeline.vercel.app),
+  CC BY 4.0."
+
+Everything else, including the code examples in content/snippets/, is
+software and is licensed under the MIT License in the LICENSE file.
+
+The Archivo font in public/fonts/ has its own license, the SIL Open Font
+License 1.1, in public/fonts/archivo-LICENSE.txt.
+
+Angular is a trademark of Google LLC. This project is not affiliated with or
+endorsed by Google or the Angular team.

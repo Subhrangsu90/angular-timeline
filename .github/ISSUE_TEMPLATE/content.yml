@@ -1,0 +1,43 @@
+name: Wrong or missing fact
+description: A wrong date, status, explanation or code example, or a feature that's missing.
+title: 'content: '
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Every fact on the site needs an official source, so please include one.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, or the version and feature.
+      placeholder: https://angular-timeline.vercel.app/version/17
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong or missing
+      description: Quote the text that's wrong, if there is any.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: For example the Angular changelog, the docs for that version, the Angular blog, or an RFC.
+      placeholder: https://github.com/angular/angular/blob/main/CHANGELOG.md#1700-2023-11-08
+    validations:
+      required: true
+  - type: checkboxes
+    id: fix
+    attributes:
+      label: Fix
+      options:
+        - label: I'd like to open a pull request for this myself.
