@@ -79,8 +79,8 @@ Everyone who takes part agrees to the [Code of Conduct](CODE_OF_CONDUCT.md). To 
 
 ## License
 
-- The code, including the code examples, is under the [MIT License](LICENSE).
-- The written history is under [CC BY 4.0](LICENSE-CONTENT). You can reuse it if you give credit.
+- The code is under the [MIT License](LICENSE). This includes the code examples in `content/snippets/`.
+- The written history is under the [Creative Commons Attribution 4.0 International License](LICENSE-CONTENT) (CC BY 4.0). That's the text in `src/app/content/versions.ts`, `evolutions.ts`, `topics.ts`, `categories.ts` and `details/`. You can share and adapt it for any purpose, as long as you give credit, link to the license and say if you changed it. For example: “Based on [Angular Timeline](https://angular-timeline.vercel.app) by Subhrangsu Bera, CC BY 4.0.”
 - The Archivo font is under the [SIL Open Font License](public/fonts/archivo-LICENSE.txt).
 
 Angular is a trademark of Google LLC. This project isn't affiliated with or endorsed by Google or the Angular team.
