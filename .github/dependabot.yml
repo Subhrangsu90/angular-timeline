@@ -3,28 +3,26 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 3
+    ignore:
+      # The types must match the oldest Node.js the site supports, not the newest.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
-      # Angular packages must move together.
+      # Angular packages must move together, including across major versions.
       angular:
         patterns: ['@angular/*', '@angular-devkit/*']
-      tooling:
-        patterns:
-          [
-            'tailwindcss',
-            '@tailwindcss/*',
-            'postcss',
-            'vitest',
-            'jsdom',
-            'prettier',
-            'shiki',
-            'typescript',
-          ]
-      a11y-checks:
-        patterns: ['playwright', '@axe-core/*']
+      # Everything else in one pull request a month. Major updates still come one at a time,
+      # because they can break things.
+      dependencies:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
