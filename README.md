@@ -1,8 +1,14 @@
+<div align="center">
+
+<img src=".github/logo/angular-timeline-logo-light.svg" alt="" width="64" height="64">
+
 # Angular Timeline
 
 [![CI](https://github.com/Subhrangsu90/angular-timeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Subhrangsu90/angular-timeline/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
+
+</div>
 
 How Angular changed, version by version: what each release introduced, why it was needed, and how the code looked before and after.
 
@@ -82,5 +88,6 @@ Everyone who takes part agrees to the [Code of Conduct](CODE_OF_CONDUCT.md). To 
 - The code is under the [MIT License](LICENSE). This includes the code examples in `content/snippets/`.
 - The written history is under the [Creative Commons Attribution 4.0 International License](LICENSE-CONTENT) (CC BY 4.0). That's the text in `src/app/content/versions.ts`, `evolutions.ts`, `topics.ts`, `categories.ts` and `details/`. You can share and adapt it for any purpose, as long as you give credit, link to the license and say if you changed it. For example: “Based on [Angular Timeline](https://angular-timeline.vercel.app) by Subhrangsu Bera, CC BY 4.0.”
 - The Archivo font is under the [SIL Open Font License](public/fonts/archivo-LICENSE.txt).
+- The logo is adapted from the [Angular logo](https://angular.dev/press-kit), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Angular is a trademark of Google LLC. This project isn't affiliated with or endorsed by Google or the Angular team.

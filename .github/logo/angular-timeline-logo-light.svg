@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="99.6 99.8 760 760">
+  
+  <clipPath id="shape">
+    <polygon points="562.6,109.8 804.1,629.5 829.2,233.1"></polygon>
+    <polygon points="624.9,655.9 334.3,655.9 297.2,745.8 479.6,849.8 662,745.8"></polygon>
+    <polygon points="384.1,539.3 575.2,539.3 479.6,307"></polygon>
+    <polygon points="396.6,109.8 130,233.1 155.1,629.5"></polygon>
+  </clipPath>
+  <g clip-path="url(#shape)">
+    <rect x="99.6" y="99.8" width="760" height="102.2" fill="#56627a"></rect>
+    <rect x="99.6" y="196" width="760" height="182" fill="#c3002f"></rect>
+    <rect x="99.6" y="372" width="760" height="146" fill="#17713f"></rect>
+    <rect x="99.6" y="512" width="760" height="136" fill="#1d5fc4"></rect>
+    <rect x="99.6" y="642" width="760" height="217.8" fill="#8420c4"></rect>
+  </g>
+</svg>
