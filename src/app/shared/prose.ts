@@ -6,7 +6,7 @@ import { Component, computed, input } from '@angular/core';
   template: `
     @for (part of parts(); track $index) {
       @if ($odd) {
-        <code class="font-mono text-[0.9em] wrap-break-word">{{ part }}</code>
+        <code class="code-inline wrap-break-word">{{ part }}</code>
       } @else {
         <ng-container>{{ part }}</ng-container>
       }
